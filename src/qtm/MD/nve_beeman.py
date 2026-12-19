@@ -6,7 +6,6 @@ from qtm.crystal import BasisAtoms, Crystal
 from qtm.dft import DFTCommMod, scf
 
 from qtm import qtmconfig
-qtmconfig.fft_backend = 'pyfftw'
 
 from typing import TYPE_CHECKING
 
@@ -26,7 +25,7 @@ from qtm.pot.force import force
 from qtm.MD.common import EnergyData, IterPrinter, WfnInit, comm_world
 
 ## Max_t is the maximum time that can be elapsed, dt is the time steps, and the T_init is the initial temperature of the system.
-##If store_var is set to true then, the variables like energy and temperature are stored and 
+##If store_var is set to true then, the variables like energy and temperature are stored and
 # these can be plotted with respect to time if is_plot is set to true
 
 def NVE_BEEMAN(dftcomm: DFTCommMod,
@@ -50,7 +49,7 @@ def NVE_BEEMAN(dftcomm: DFTCommMod,
           occ_typ: Literal['fixed', 'smear'] = 'smear',
           smear_typ: Literal['gauss', 'fd', 'mv'] = 'gauss',
           e_temp: float = 1E-3,
-          conv_thr: float = 1E-6*RYDBERG, 
+          conv_thr: float = 1E-6*RYDBERG,
           maxiter: int = 100,
           diago_thr_init: float = 1E-2*RYDBERG,
           iter_printer: IterPrinter | None = None,
@@ -59,7 +58,7 @@ def NVE_BEEMAN(dftcomm: DFTCommMod,
           ret_vxc:bool=False,
           gamma_only:bool=False
           ):
-    
+
     with dftcomm.image_comm as comm:
         #region: Extract the crystal properties
         l_atoms = crystal.l_atoms
@@ -112,7 +111,7 @@ def NVE_BEEMAN(dftcomm: DFTCommMod,
         coords_cart_prev=coords_cart_all-vel*dt
 
         time_step=int(max_t/dt)
-        time_array = np.arange(time_step)   
+        time_array = np.arange(time_step)
         energy_array = np.empty(shape=time_step)
         temperature_array = np.empty(shape=time_step)
 
@@ -144,37 +143,37 @@ def NVE_BEEMAN(dftcomm: DFTCommMod,
                 else: rho_itr=rho
 
                 out = scf(
-                        dftcomm=dftcomm, 
-                        crystal=crystal_itr, 
-                        kpts=kpts, 
-                        grho=grho, 
+                        dftcomm=dftcomm,
+                        crystal=crystal_itr,
+                        kpts=kpts,
+                        grho=grho,
                         gwfn=gwfn,
-                        numbnd=numbnd, 
-                        is_spin=is_spin, 
-                        is_noncolin=is_noncolin, 
-                        symm_rho=symm_rho, 
-                        rho_start=rho_itr, 
-                        wfn_init=wfn_init, 
-                        libxc_func=libxc_func, 
-                        occ_typ=occ_typ, 
-                        smear_typ=smear_typ, 
-                        e_temp=e_temp,  
-                        conv_thr=conv_thr, 
-                        maxiter=maxiter, 
-                        diago_thr_init=diago_thr_init, 
-                        iter_printer=iter_printer, 
-                        mix_beta=mix_beta, 
-                        mix_dim=mix_dim, 
-                        dftconfig=dftconfig, 
+                        numbnd=numbnd,
+                        is_spin=is_spin,
+                        is_noncolin=is_noncolin,
+                        symm_rho=symm_rho,
+                        rho_start=rho_itr,
+                        wfn_init=wfn_init,
+                        libxc_func=libxc_func,
+                        occ_typ=occ_typ,
+                        smear_typ=smear_typ,
+                        e_temp=e_temp,
+                        conv_thr=conv_thr,
+                        maxiter=maxiter,
+                        diago_thr_init=diago_thr_init,
+                        iter_printer=iter_printer,
+                        mix_beta=mix_beta,
+                        mix_dim=mix_dim,
+                        dftconfig=dftconfig,
                         ret_vxc=ret_vxc,
                         force_stress=True
                         )
-                
+
                 scf_converged, rho, l_wfn_kgrp, en, v_loc, nloc, xc_compute = out
                 #region of calculation of the jacobian i.e the force
                 force_itr= force(dftcomm=dftcomm,
                                     numbnd=numbnd,
-                                    wavefun=l_wfn_kgrp, 
+                                    wavefun=l_wfn_kgrp,
                                     crystal=crystal_itr,
                                     gspc=gwfn,
                                     rho=rho,
@@ -246,7 +245,7 @@ def NVE_BEEMAN(dftcomm: DFTCommMod,
             accl_prev=accl_present
             del accl_present, coords_new
             accl_present=acc_new
-            
+
             ##New Kinetic Energy
             ke_new=0.5*np.sum(mass_all*(vel_new.T)**2)
             ##New Temperature
@@ -256,7 +255,7 @@ def NVE_BEEMAN(dftcomm: DFTCommMod,
 
             ##Total Energy
             en_total=en_new+ke_new
-        
+
             time_step=int(time/dt)
             time_array[time_step]=time
             temperature_array[time_step]=T_new
@@ -264,7 +263,7 @@ def NVE_BEEMAN(dftcomm: DFTCommMod,
 
             Har_to_eV=27.211386245988
             energy_array[time_step]=en_total
-            
+
 
             if dftcomm.image_comm.rank==0:
                 print("The total energy of the system is", en_total*Har_to_eV, "eV")
@@ -281,12 +280,10 @@ def NVE_BEEMAN(dftcomm: DFTCommMod,
         time_array=np.array(time_array)
         temperature_array=np.array(temperature_array)
         energy_array=np.array(energy_array)
-        
+
         comm.Bcast(time_array)
         comm.Bcast(temperature_array)
         comm.Bcast(energy_array)
         comm.Bcast(coords_cart_all)
-        
-    return coords_cart_all, time_array, temperature_array , energy_array
 
-    
+    return coords_cart_all, time_array, temperature_array , energy_array

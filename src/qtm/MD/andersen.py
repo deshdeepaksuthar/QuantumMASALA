@@ -2,16 +2,13 @@ from __future__ import annotations
 
 from qtm.constants import RYDBERG, BOLTZMANN_RYD, M_NUC_RYD
 from qtm.crystal import BasisAtoms, Crystal
-from qtm.dft import DFTCommMod, scf
 
 from qtm import qtmconfig
-qtmconfig.fft_backend = 'mkl_fft'
 
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from typing import Literal
-__all__ = ['scf', 'EnergyData', 'IterPrinter']
 
 import numpy as np
 
@@ -19,14 +16,14 @@ from qtm.kpts import KList
 from qtm.gspace import GSpace
 from qtm.containers import FieldGType, get_FieldG
 
-from qtm.dft import DFTCommMod, DFTConfig, KSWfn
+from qtm.dft import DFTCommMod, DFTConfig, KSWfn, scf
 
 from qtm.pot.force import force
 from qtm.MD.rdist import RDist
 from qtm.MD.common import EnergyData, IterPrinter, WfnInit, comm_world
 
 ## Max_t is the maximum time that can be elapsed, dt is the time steps, and the T_init is the initial temperature of the system.
-##If store_var is set to true then, the variables like energy and temperature are stored and 
+##If store_var is set to true then, the variables like energy and temperature are stored and
 # these can be plotted with respect to time if is_plot is set to true
 def Andersen_MD(dftcomm: DFTCommMod,
           crystal: Crystal,
@@ -49,7 +46,7 @@ def Andersen_MD(dftcomm: DFTCommMod,
           occ_typ: Literal['fixed', 'smear'] = 'smear',
           smear_typ: Literal['gauss', 'fd', 'mv'] = 'gauss',
           e_temp: float = 1E-3,
-          conv_thr: float = 1E-6*RYDBERG, 
+          conv_thr: float = 1E-6*RYDBERG,
           maxiter: int = 100,
           diago_thr_init: float = 1E-2*RYDBERG,
           iter_printer: IterPrinter | None = None,
@@ -58,7 +55,7 @@ def Andersen_MD(dftcomm: DFTCommMod,
           ret_vxc:bool=False,
           gamma_only:bool=False
           ):
-    
+
     with dftcomm.image_comm as comm:
         l_atoms = crystal.l_atoms
         tot_num = np.sum([sp.numatoms for sp in l_atoms])
@@ -75,7 +72,7 @@ def Andersen_MD(dftcomm: DFTCommMod,
 
         ##INIT-MD
         ##First we assign velocities to the atoms
-        if type(vel_init) is None:
+        if type(vel_init) is None or vel_init is None:
             vel=np.random.rand(tot_num, 3)-0.5
             vel=comm.allreduce(vel)
             vel/=comm.size
@@ -97,7 +94,7 @@ def Andersen_MD(dftcomm: DFTCommMod,
             ##Calculate the temperature
             T=2*ke_init/(3*tot_num*BOLTZMANN_RYD)
 
-            print("Initially the temperature from the random velocities are", T, "K")  
+            print("Initially the temperature from the random velocities are", T, "K")
 
             ##Rescale the velocities
             # to the desired temperature
@@ -117,7 +114,7 @@ def Andersen_MD(dftcomm: DFTCommMod,
         Rdist_array=[]
         bins=1000
         rmax=np.array([0.5, 0.5, 0.5])
-        r_in, rdist_in=RDist(crystal, coords_cart_all, rmax, bins) 
+        r_in, rdist_in=RDist(crystal, coords_cart_all, rmax, bins)
         Rdist_array.append(rdist_in)
 
         ##This computes the forces on the molecules
@@ -147,49 +144,50 @@ def Andersen_MD(dftcomm: DFTCommMod,
                 else: rho_itr=rho
 
                 out = scf(
-                        dftcomm=dftcomm, 
-                        crystal=crystal_itr, 
-                        kpts=kpts, 
-                        grho=grho, 
+                        dftcomm=dftcomm,
+                        crystal=crystal_itr,
+                        kpts=kpts,
+                        grho=grho,
                         gwfn=gwfn,
-                        numbnd=numbnd, 
-                        is_spin=is_spin, 
-                        is_noncolin=is_noncolin, 
-                        symm_rho=symm_rho, 
-                        rho_start=rho_itr, 
-                        wfn_init=wfn, 
-                        libxc_func=libxc_func, 
-                        occ_typ=occ_typ, 
-                        smear_typ=smear_typ, 
-                        e_temp=e_temp,  
-                        conv_thr=conv_thr, 
-                        maxiter=maxiter, 
-                        diago_thr_init=diago_thr_init, 
-                        iter_printer=iter_printer, 
-                        mix_beta=mix_beta, 
-                        mix_dim=mix_dim, 
-                        dftconfig=dftconfig, 
+                        numbnd=numbnd,
+                        is_spin=is_spin,
+                        is_noncolin=is_noncolin,
+                        symm_rho=symm_rho,
+                        rho_start=rho_itr,
+                        wfn_init=wfn,
+                        libxc_func=libxc_func,
+                        occ_typ=occ_typ,
+                        smear_typ=smear_typ,
+                        e_temp=e_temp,
+                        conv_thr=conv_thr,
+                        maxiter=maxiter,
+                        diago_thr_init=diago_thr_init,
+                        iter_printer=iter_printer,
+                        mix_beta=mix_beta,
+                        mix_dim=mix_dim,
+                        dftconfig=dftconfig,
                         ret_vxc=ret_vxc,
-                        force_stress=True
+                        force_stress=True,
+                        verbose=False,
                         )
-                
+
                 scf_converged, rho, l_wfn_kgrp, en, v_loc, rho_core,  nloc, xc_compute = out
                 #region of calculation of the jacobian i.e the force
                 force_itr= force(dftcomm=dftcomm,
                                     numbnd=numbnd,
-                                    wavefun=l_wfn_kgrp, 
+                                    wavefun=l_wfn_kgrp,
                                     crystal=crystal_itr,
                                     gspc=gwfn,
                                     rho=rho,
                                     vloc=v_loc,
                                     nloc_dij_vkb=nloc,
                                     gamma_only=False,
-                                    verbosity=True)[0]
+                                    verbosity=False)[0]
 
                 del v_loc, nloc, xc_compute, crystal_itr, FieldG_rho_itr
                 energy=en.total/RYDBERG
             return energy, force_itr, rho, l_wfn_kgrp
-        
+
         #Initial configuration of the system
         en, force_coord, rho, wfn_in=compute_en_force(dftcomm, coords_cart_all, rho_start, wfn=wfn_init)
         force_coord
@@ -197,6 +195,7 @@ def Andersen_MD(dftcomm: DFTCommMod,
         wfn_md=WfnInit(wfn_in)
         time=0
         while time<max_t:
+            print(f"TIme :{time}")
             ## Starting of the Iterartion
             ## Calculating accelaration
             accelaration=force_coord.T/mass_all
@@ -283,7 +282,7 @@ def Andersen_MD(dftcomm: DFTCommMod,
         pe_array=np.array(pe_array)
         msd_array=np.array(msd_array)
 
-        ##Make the Radial Distribution function an numpy array 
+        ##Make the Radial Distribution function an numpy array
         Rdist_array=np.array(Rdist_array)
         RDF_data=(r_in, Rdist_array)
 
@@ -294,5 +293,3 @@ def Andersen_MD(dftcomm: DFTCommMod,
         comm.Bcast(coords_cart_all)
 
     return coords_cart_all, time_array, temperature_array , energy_array, ke_array, pe_array, msd_array, vel, RDF_data
-
-    

@@ -3,15 +3,16 @@ import numpy as np
 from qtm.containers import FieldGType
 from qtm.crystal import Crystal
 
-from qtm.pseudo import loc_generate_rhoatomic_interpolate
+# TODO
+# from qtm.pseudo import loc_generate_rhoatomic_interpolate
 
 from qtm.gspace import GSpace
 from qtm.dft import DFTCommMod
 
 def force_scf(del_vhxc: FieldGType,
               dftcomm: DFTCommMod,
-                cryst:Crystal,
-                grho:GSpace,
+                cryst: Crystal,
+                grho: GSpace,
                 )->np.ndarray:
 
     l_atoms=cryst.l_atoms
@@ -43,7 +44,7 @@ def force_scf(del_vhxc: FieldGType,
 
     if cart_g.ndim==3:
         force_scf=force_scf[0]
-    
+
     if dftcomm.pwgrp_intra!=None:
         force_scf=dftcomm.pwgrp_intra.allreduce(force_scf)
 

@@ -6,7 +6,6 @@ from qtm.crystal import BasisAtoms, Crystal
 from qtm.dft import DFTCommMod, scf
 
 from qtm import qtmconfig
-qtmconfig.fft_backend = 'mkl_fft'
 
 from typing import TYPE_CHECKING
 
@@ -104,7 +103,7 @@ def lammps_NVE(dftcomm,
     mass_cryst=np.array([sp.mass for sp in l_atoms])*M_NUC_HART
     mass_all=np.repeat([sp.mass for sp in l_atoms], [sp.numatoms for sp in l_atoms])*M_NUC_HART
     num_typ = len(l_atoms)
-    coords_cart_all = np.concatenate([sp.r_cart for sp in l_atoms], axis=1).T 
+    coords_cart_all = np.concatenate([sp.r_cart for sp in l_atoms], axis=1).T
     coords_cryst_all = np.concatenate([sp.r_cryst for sp in l_atoms], axis=1).T
     reallat=crystal.reallat # (num_atoms, 3)
 
@@ -142,37 +141,37 @@ def lammps_NVE(dftcomm,
                 else: rho_itr=rho
 
                 out = scf(
-                        dftcomm=dftcomm, 
-                        crystal=crystal_itr, 
-                        kpts=kpts, 
-                        grho=grho, 
+                        dftcomm=dftcomm,
+                        crystal=crystal_itr,
+                        kpts=kpts,
+                        grho=grho,
                         gwfn=gwfn,
-                        numbnd=numbnd, 
-                        is_spin=is_spin, 
-                        is_noncolin=is_noncolin, 
-                        symm_rho=symm_rho, 
-                        rho_start=rho_itr, 
-                        wfn_init=wfn_init, 
-                        libxc_func=libxc_func, 
-                        occ_typ=occ_typ, 
-                        smear_typ=smear_typ, 
-                        e_temp=e_temp,  
-                        conv_thr=conv_thr, 
-                        maxiter=maxiter, 
-                        diago_thr_init=diago_thr_init, 
-                        iter_printer=iter_printer, 
-                        mix_beta=mix_beta, 
-                        mix_dim=mix_dim, 
-                        dftconfig=dftconfig, 
+                        numbnd=numbnd,
+                        is_spin=is_spin,
+                        is_noncolin=is_noncolin,
+                        symm_rho=symm_rho,
+                        rho_start=rho_itr,
+                        wfn_init=wfn_init,
+                        libxc_func=libxc_func,
+                        occ_typ=occ_typ,
+                        smear_typ=smear_typ,
+                        e_temp=e_temp,
+                        conv_thr=conv_thr,
+                        maxiter=maxiter,
+                        diago_thr_init=diago_thr_init,
+                        iter_printer=iter_printer,
+                        mix_beta=mix_beta,
+                        mix_dim=mix_dim,
+                        dftconfig=dftconfig,
                         ret_vxc=ret_vxc,
                         force_stress=True
                         )
-                
+
                 scf_converged, rho, l_wfn_kgrp, en, v_loc, nloc, xc_compute = out
                 #region of calculation of the jacobian i.e the force
                 force_itr= force(dftcomm=dftcomm,
                                     numbnd=numbnd,
-                                    wavefun=l_wfn_kgrp, 
+                                    wavefun=l_wfn_kgrp,
                                     crystal=crystal_itr,
                                     gspc=gwfn,
                                     rho=rho,

@@ -7,13 +7,11 @@ from qtm.dft import DFTCommMod, scf
 from qtm.MD.rdist import RDist
 
 from qtm import qtmconfig
-qtmconfig.fft_backend = 'mkl_fft'
 
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from typing import Literal
-__all__ = ['scf', 'EnergyData', 'IterPrinter']
 
 import numpy as np
 
@@ -27,7 +25,7 @@ from qtm.pot.force import force
 from qtm.MD.common import EnergyData, IterPrinter, WfnInit, comm_world
 
 ## Max_t is the maximum time that can be elapsed, dt is the time steps, and the T_init is the initial temperature of the system.
-##If store_var is set to true then, the variables like energy and temperature are stored and 
+##If store_var is set to true then, the variables like energy and temperature are stored and
 # these can be plotted with respect to time if is_plot is set to true
 
 def NVE_MD(dftcomm: DFTCommMod,
@@ -51,7 +49,7 @@ def NVE_MD(dftcomm: DFTCommMod,
           occ_typ: Literal['fixed', 'smear'] = 'smear',
           smear_typ: Literal['gauss', 'fd', 'mv'] = 'gauss',
           e_temp: float = 1E-3,
-          conv_thr: float = 1E-6*RYDBERG, 
+          conv_thr: float = 1E-6*RYDBERG,
           maxiter: int = 100,
           diago_thr_init: float = 1E-2*RYDBERG,
           iter_printer: IterPrinter | None = None,
@@ -60,7 +58,7 @@ def NVE_MD(dftcomm: DFTCommMod,
           ret_vxc:bool=False,
           gamma_only:bool=False
           ):
-    
+
     with dftcomm.image_comm as comm:
         #region: Extract the crystal properties
         l_atoms = crystal.l_atoms
@@ -84,9 +82,9 @@ def NVE_MD(dftcomm: DFTCommMod,
         ##First we assign velocities to the atoms
         vel=np.zeros((tot_num, 3))
         np.random.seed(None)
-        if type(vel_init)==None:
+        if type(vel_init)==None or vel_init is None:
             vel=np.random.rand(tot_num, 3)-0.5
-            vel=comm.allreduce(vel)  
+            vel=comm.allreduce(vel)
             vel/=comm.size              ##mean of the velocities across the processors
             momentum=mass_all*vel.T
             momentum_T=momentum.T
@@ -94,18 +92,18 @@ def NVE_MD(dftcomm: DFTCommMod,
             vel=momentum_T.T/mass_all
             ke=0.5*np.sum(mass_all*(vel)**2)          ##kinetic energy and temperature are calculated
             del momentum, momentum_T
-            T=2*ke/(3*tot_num*BOLTZMANN_RYD)           
+            T=2*ke/(3*tot_num*BOLTZMANN_RYD)
             vel*=np.sqrt(T_init/T)     ##velocity is rescaled to match the desired temperature.
         else:
             vel=vel_init.T
         vel_ref=vel.T
         norm_factor=np.mean(np.sum(vel**2, axis=1))     ##Calcualtion of VACF pre requisites
         ke_scale=0.5*np.sum(mass_all*(vel**2))          ##kinetic energy after initializing the velocity
-        T_scale=2*ke_scale/(3*tot_num*BOLTZMANN_RYD) 
+        T_scale=2*ke_scale/(3*tot_num*BOLTZMANN_RYD)
         if type(coords_prev) is np.ndarray:
             coords_cart_prev=coords_prev   ## temperature after initializing the velocity
         else:
-            coords_cart_prev=coords_cart_all-vel.T*dt  
+            coords_cart_prev=coords_cart_all-vel.T*dt
            ## THis is required to initialize the Verlet algorithm
         if dftcomm.image_comm.rank==0: print("the temperature after rescaling is", T_scale, "K")
         del vel
@@ -116,7 +114,7 @@ def NVE_MD(dftcomm: DFTCommMod,
         temperature_array = np.empty(time_step)
         msd_array= np.empty(time_step)
         vacf_array= np.empty(time_step)
-        
+
 
         ##Defining the radial distributiob function
         bins=1000
@@ -148,43 +146,44 @@ def NVE_MD(dftcomm: DFTCommMod,
                     l_atoms_itr.append(Basis_atoms_sp)
                 crystal_itr=Crystal(reallat, l_atoms_itr)
                 kpts.recilat= crystal_itr.recilat  ##This is just to circumvent the error message
-                
+
                 FieldG_rho_itr: FieldGType= get_FieldG(grho)
                 if rho is not None: rho_itr=FieldG_rho_itr(rho.data)
                 else: rho_itr=rho
 
                 out = scf(
-                        dftcomm=dftcomm, 
-                        crystal=crystal_itr, 
-                        kpts=kpts, 
-                        grho=grho, 
+                        dftcomm=dftcomm,
+                        crystal=crystal_itr,
+                        kpts=kpts,
+                        grho=grho,
                         gwfn=gwfn,
-                        numbnd=numbnd, 
-                        is_spin=is_spin, 
-                        is_noncolin=is_noncolin, 
-                        symm_rho=symm_rho, 
-                        rho_start=rho_itr, 
-                        wfn_init=wfn, 
-                        libxc_func=libxc_func, 
-                        occ_typ=occ_typ, 
-                        smear_typ=smear_typ, 
-                        e_temp=e_temp,  
-                        conv_thr=conv_thr, 
-                        maxiter=maxiter, 
-                        diago_thr_init=diago_thr_init, 
-                        iter_printer=iter_printer, 
-                        mix_beta=mix_beta, 
-                        mix_dim=mix_dim, 
-                        dftconfig=dftconfig, 
+                        numbnd=numbnd,
+                        is_spin=is_spin,
+                        is_noncolin=is_noncolin,
+                        symm_rho=symm_rho,
+                        rho_start=rho_itr,
+                        wfn_init=wfn,
+                        libxc_func=libxc_func,
+                        occ_typ=occ_typ,
+                        smear_typ=smear_typ,
+                        e_temp=e_temp,
+                        conv_thr=conv_thr,
+                        maxiter=maxiter,
+                        diago_thr_init=diago_thr_init,
+                        iter_printer=iter_printer,
+                        mix_beta=mix_beta,
+                        mix_dim=mix_dim,
+                        dftconfig=dftconfig,
                         ret_vxc=ret_vxc,
-                        force_stress=True
+                        force_stress=True,
+                        verbose=False
                         )
-                
+
                 scf_converged, rho, l_wfn_kgrp, en, v_loc, rho_core, nloc, xc_compute = out
                 #region of calculation of the jacobian i.e the force
                 force_itr= force(dftcomm=dftcomm,
                                     numbnd=numbnd,
-                                    wavefun=l_wfn_kgrp, 
+                                    wavefun=l_wfn_kgrp,
                                     crystal=crystal_itr,
                                     gspc=gwfn,
                                     rho=rho,
@@ -197,7 +196,7 @@ def NVE_MD(dftcomm: DFTCommMod,
                 del v_loc, nloc, xc_compute, crystal_itr, FieldG_rho_itr
             return en.total, force_itr, rho, l_wfn_kgrp
         time=0
-        
+
         rho_md=rho_start
         wfn_md=wfn_init
         ##This is the main loop, all the quantities are in atomic units
@@ -236,7 +235,7 @@ def NVE_MD(dftcomm: DFTCommMod,
 
             ##Total Energy
             en_total=en+ke_new
-        
+
             time_step=int(time/dt)
             time_array[time_step]=time
             temperature_array[time_step]=T_new
@@ -249,7 +248,7 @@ def NVE_MD(dftcomm: DFTCommMod,
             msd_array[time_step]=np.sum(d_coord_ref**2)/tot_num
 
             del d_coord, d_COM
-            
+
             if dftcomm.image_comm.rank==0:
                 print("The total energy of the system is", en_total*Ryd_to_eV, "eV")
                 print("The kinetic energy of the system is", ke_new*Ryd_to_eV, "eV")
@@ -262,7 +261,7 @@ def NVE_MD(dftcomm: DFTCommMod,
             del ke_new, T_new, en_total
 
             ##printing the energy and the temperature
-            
+
             del coords_cart_prev
             coords_cart_prev=coords_cart_all
             del coords_cart_all
@@ -271,7 +270,7 @@ def NVE_MD(dftcomm: DFTCommMod,
 
             gc.collect()
             time+=dt
-        
+
 
         ##End of the iteration
         comm.Bcast(time_array)
@@ -286,6 +285,6 @@ def NVE_MD(dftcomm: DFTCommMod,
         RDF_mean=np.mean(RDF_array, axis=0)
         RDF_std=np.std(RDF_array, axis=0)
         RDF_data=(r_in, RDF_mean, RDF_std, RDF_array)
-        
+
     return coords_cart_all, time_array, temperature_array , energy_array, msd_array, vacf_array, vel_new, RDF_data
 ## We have to make a dictionary of the data we want to return.

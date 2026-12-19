@@ -10,19 +10,19 @@ from qtm.dft import DFTCommMod
 
 
 def force(dftcomm: DFTCommMod,
-        numbnd:int,
+        numbnd: int,
         wavefun: tuple,
         crystal: Crystal,
-        gspc: GSpace, 
+        gspc: GSpace,
         rho: FieldGType,
-        vloc:list,
-        nloc_dij_vkb:list,
+        vloc: list,
+        nloc_dij_vkb: list,
         del_v_hxc: Optional[FieldGType | None]=None,
-        gamma_only:bool=False,
-        remove_torque:bool=False,
-        verbosity:bool=False) -> NDArray:
+        gamma_only: bool=False,
+        remove_torque: bool=False,
+        verbosity: bool=False) -> NDArray:
     """This routine calculates the forces in Rydberg units"""
-    
+
     l_atoms=crystal.l_atoms
     coords_cart_all = np.concatenate([sp.r_cart for sp in l_atoms], axis=1).T
     mass_cryst=np.repeat([sp.mass for sp in l_atoms], [sp.numatoms for sp in l_atoms]).reshape(-1,1)

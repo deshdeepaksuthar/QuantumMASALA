@@ -6,11 +6,11 @@ from qtm.config import NDArray
 from qtm.dft import DFTCommMod
 from qtm.mpi import scatter_slice
 
-def force_nonloc(dftcomm:DFTCommMod,
+def force_nonloc(dftcomm: DFTCommMod,
                  numbnd: int,
                  wavefun: tuple,
                  crystal: Crystal,
-                 nloc_dij_vkb:list
+                 nloc_dij_vkb: list
                  ) -> NDArray:
     """Calculate the nonlocal force on the atoma from the upf potential"""
 

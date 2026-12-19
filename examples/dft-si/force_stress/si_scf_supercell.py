@@ -1,30 +1,4 @@
-
 import numpy as np
-"""
-This example file demonstrates the usage of G-space parallelization in QuantumMASALA.
-
-The code performs a self-consistent field (SCF) calculation for a silicon supercell.
-
-The main steps of the code are as follows:
-1. Import necessary modules and libraries.
-2. Set up the communication world for parallelization.
-3. Define the lattice and atom basis for the crystal.
-4. Generate the supercell based on the specified size.
-5. Generate k-points using a Monkhorst Pack grid.
-6. Set up the G-Space for the calculation.
-7. Perform the SCF calculation using the specified parameters.
-8. Print the SCF convergence status and results.
-
-Example usage:
-python si_scf_supercell.py <supercell_size>
-
-Parameters:
-- supercell_size: The size of the supercell in each dimension.
-
-Output:
-- SCF convergence status and results.
-
-"""
 from qtm.constants import RYDBERG
 from qtm.lattice import RealLattice
 from qtm.crystal import BasisAtoms, Crystal
@@ -47,7 +21,6 @@ from qtm import qtmconfig
 from qtm.logger import qtmlogger
 
 # qtmconfig.fft_backend = "pyfftw"
-qtmconfig.set_gpu(False)
 
 from qtm.config import MPI4PY_INSTALLED
 if MPI4PY_INSTALLED:
@@ -97,7 +70,7 @@ ecut_rho = 4 * ecut_wfn
 grho_serial = GSpace(crystal.recilat, ecut_rho)
 
 # If G-space parallelization is not required, use the serial G-space object
-if dftcomm.n_pwgrp == dftcomm.image_comm.size:  
+if dftcomm.n_pwgrp == dftcomm.image_comm.size:
     grho = grho_serial
 else:
     grho = DistGSpace(comm_world, grho_serial)
@@ -122,17 +95,16 @@ out = scf(
     conv_thr=conv_thr,
     diago_thr_init=diago_thr_init,
     iter_printer=print_scf_status,
-    force_stress=True
 )
 
-scf_converged, rho, l_wfn_kgrp, en, v_loc, nloc, xc_compute=out
+scf_converged, rho, l_wfn_kgrp, en = out
 
-initial_time=time.time()
-
+initial_time = time.time()
 start_time = time.time()
+
 force_ewa=force_ewald(dftcomm=dftcomm,
                       crystal=crystal,
-                      gspc=gwfn, 
+                      gspc=gwfn,
                       gamma_only=False)
 
 if dftcomm.image_comm.rank==0:
@@ -141,9 +113,31 @@ if dftcomm.image_comm.rank==0:
 
 ##Calculation time of Local Forces
 start_time = time.time()
+
+# XXX manually compute v_loc
+from qtm.pot import hartree, xc, ewald
+from qtm.pseudo import loc_generate_pot_rhocore
+from qtm.containers import FieldGType, FieldRType, get_FieldG
+FieldG_rho: FieldGType = get_FieldG(grho)
+v_ion, rho_core = FieldG_rho.zeros(()), FieldG_rho.zeros(1)
+
+v_hart, e_hartree = hartree.compute(rho)
+for sp in crystal.l_atoms:
+    v_ion_sp, rho_core_sp = loc_generate_pot_rhocore(sp, grho)
+    v_ion += v_ion_sp
+    rho_core += rho_core_sp
+v_ion = v_ion.to_r()
+libxc_func = xc.get_libxc_func(crystal)
+print(libxc_func)
+v_xc, e_xc = xc.compute(rho, rho_core, *libxc_func)
+v_loc = v_ion + v_hart + v_xc
+v_loc /= np.prod(gwfn.grid_shape)
+# XXX end compute v_loc
+
 force_loc=force_local(dftcomm=dftcomm,
-                      cryst=crystal, 
-                      gspc=gwfn, rho=rho, 
+                      cryst=crystal,
+                      gspc=gwfn,
+                      rho=rho,
                       vloc=v_loc,
                       gamma_only=False)
 
@@ -155,7 +149,7 @@ if dftcomm.image_comm.rank==0:
 start_time = time.time()
 force_nloc=force_nonloc(dftcomm=dftcomm,
                           numbnd=numbnd,
-                          wavefun=l_wfn_kgrp, 
+                          wavefun=l_wfn_kgrp,
                           crystal=crystal,
                           nloc_dij_vkb=nloc)
 
@@ -168,7 +162,7 @@ force_total, force_norm=force(dftcomm=dftcomm,
                             numbnd=numbnd,
                             wavefun=l_wfn_kgrp,
                             crystal=crystal,
-                            gspc=gwfn, 
+                            gspc=gwfn,
                             rho=rho,
                             vloc=v_loc,
                             nloc_dij_vkb=nloc,
@@ -185,7 +179,7 @@ if comm_world.rank == 0:
     print("SCF Routine has exited")
     print(qtmlogger)
 
-final_time=time.time() 
+final_time=time.time()
 
 if dftcomm.image_comm.rank==0:
     print("Total time taken for the calculation", final_time-initial_time)

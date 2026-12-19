@@ -1,31 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
 import time
-"""
-This example file demonstrates the usage of G-space parallelization in QuantumMASALA.
-
-The code performs a self-consistent field (SCF) calculation for a silicon supercell.
-
-The main steps of the code are as follows:
-1. Import necessary modules and libraries.
-2. Set up the communication world for parallelization.
-3. Define the lattice and atom basis for the crystal.
-4. Generate the supercell based on the specified size.
-5. Generate k-points using a Monkhorst Pack grid.
-6. Set up the G-Space for the calculation.
-7. Perform the SCF calculation using the specified parameters.
-8. Print the SCF convergence status and results.
-
-Example usage:
-python si_scf_supercell.py <supercell_size>
-
-Parameters:
-- supercell_size: The size of the supercell in each dimension.
-
-Output:
-- SCF convergence status and results.
-
-"""
 from qtm.constants import RYDBERG
 from qtm.lattice import RealLattice
 from qtm.crystal import BasisAtoms, Crystal
@@ -196,7 +171,7 @@ vel_init=np.array([
 smear_print=1 if smear_typ=='gauss' else 0
 occ_print=1 if occ_typ=='smear' else 0
 
-if dftcomm.image_comm.rank==0: 
+if dftcomm.image_comm.rank==0:
     print("nstep=", steps)
     print("\ndt=", dt)
     print("\necutwfc=", ecut_wfn)

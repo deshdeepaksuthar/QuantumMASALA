@@ -3,8 +3,16 @@ from __future__ import annotations
 __all__ = ["NonlocGenerator"]
 
 import numpy as np
-from scipy.special import sph_harm
 from scipy.linalg import block_diag
+from scipy import __version__ as sc_version
+
+if int(str(sc_version).split(".")[1]) >= 15:
+    from scipy.special import sph_harm_y
+else:
+    from scipy.special import sph_harm
+
+    def sph_harm_y(l, m, theta, phi):
+        return sph_harm(m, l, phi, theta)
 
 from qtm.crystal.basis_atoms import BasisAtoms
 from qtm.gspace import GSpace, GkSpace
@@ -281,7 +289,7 @@ class NonlocGenerator:
             # Applying angular part using spherical harmonics
             l = self.beta_l[idxbeta]
             for abs_m in range(l + 1):
-                ylm = sph_harm(abs_m, l, phi, theta)
+                ylm = sph_harm_y(l, abs_m, theta, phi)
                 if abs_m == 0:
                     l_vkb_atom[idxvkb] = ylm * beta_gk
                 else:
@@ -406,8 +414,8 @@ class NonlocGenerator:
             theta_high[where_gk_norm_nonzero] = np.arccos(gkz_high[where_gk_norm_nonzero] / gk_norm_high[where_gk_norm_nonzero])
             phi_high = np.arctan2(gky_high, gkx_high)
 
-            Ylm_high=sph_harm(abs_m, l, phi_high, theta_high)
-            Ylm_low=sph_harm(abs_m, l, phi_low, theta_low)
+            Ylm_high=sph_harm_y(l, abs_m, theta_high, phi_high)
+            Ylm_low=sph_harm_y(l, abs_m, theta_low, phi_low)
 
             diff=(Ylm_high - Ylm_low)*dgk_norm_inv*0.5
 
@@ -468,7 +476,7 @@ class NonlocGenerator:
             # Applying angular part using spherical harmonics
             l = self.beta_l[idxbeta]
             for abs_m in range(l + 1):
-                ylm = sph_harm(abs_m, l, phi, theta)
+                ylm = sph_harm_y(l, abs_m, theta, phi)
                 dy_lm=np.array([dylm(abs_m, l, ipol) for ipol in [0,1,2]])
                 if abs_m == 0:
                      l_djvkb_atom[idxvkb] = ylm * djbeta_gk

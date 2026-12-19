@@ -10,7 +10,7 @@ def force_nonloc(dftcomm: DFTCommMod,
                  numbnd: int,
                  wavefun: tuple,
                  crystal: Crystal,
-                 nloc_dij_vkb: list
+                 # nloc_dij_vkb: list
                  ) -> NDArray:
     """Calculate the nonlocal force on the atoma from the upf potential"""
 

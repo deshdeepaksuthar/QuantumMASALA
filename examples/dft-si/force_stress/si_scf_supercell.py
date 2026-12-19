@@ -131,7 +131,7 @@ force_nloc=force_nonloc(dftcomm=dftcomm,
                           numbnd=numbnd,
                           wavefun=l_wfn_kgrp,
                           crystal=crystal,
-                          nloc_dij_vkb=nloc)
+                          )
 
 if dftcomm.image_comm.rank==0:
     print("force non local", force_nloc)

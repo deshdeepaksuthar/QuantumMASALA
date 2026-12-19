@@ -114,31 +114,11 @@ if dftcomm.image_comm.rank==0:
 ##Calculation time of Local Forces
 start_time = time.time()
 
-# XXX manually compute v_loc
-from qtm.pot import hartree, xc, ewald
-from qtm.pseudo import loc_generate_pot_rhocore
-from qtm.containers import FieldGType, FieldRType, get_FieldG
-FieldG_rho: FieldGType = get_FieldG(grho)
-v_ion, rho_core = FieldG_rho.zeros(()), FieldG_rho.zeros(1)
-
-v_hart, e_hartree = hartree.compute(rho)
-for sp in crystal.l_atoms:
-    v_ion_sp, rho_core_sp = loc_generate_pot_rhocore(sp, grho)
-    v_ion += v_ion_sp
-    rho_core += rho_core_sp
-v_ion = v_ion.to_r()
-libxc_func = xc.get_libxc_func(crystal)
-print(libxc_func)
-v_xc, e_xc = xc.compute(rho, rho_core, *libxc_func)
-v_loc = v_ion + v_hart + v_xc
-v_loc /= np.prod(gwfn.grid_shape)
-# XXX end compute v_loc
 
 force_loc=force_local(dftcomm=dftcomm,
-                      cryst=crystal,
+                      crystal=crystal,
                       gspc=gwfn,
                       rho=rho,
-                      vloc=v_loc,
                       gamma_only=False)
 
 if dftcomm.image_comm.rank==0:

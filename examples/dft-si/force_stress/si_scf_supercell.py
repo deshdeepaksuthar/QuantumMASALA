@@ -144,8 +144,6 @@ force_total, force_norm=force(dftcomm=dftcomm,
                             crystal=crystal,
                             gspc=gwfn,
                             rho=rho,
-                            vloc=v_loc,
-                            nloc_dij_vkb=nloc,
                             gamma_only=False,
                             verbosity=True)
 

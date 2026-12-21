@@ -15,8 +15,6 @@ def force(dftcomm: DFTCommMod,
         crystal: Crystal,
         gspc: GSpace,
         rho: FieldGType,
-        vloc: list,
-        nloc_dij_vkb: list,
         del_v_hxc: Optional[FieldGType | None]=None,
         gamma_only: bool=False,
         remove_torque: bool=False,
@@ -37,10 +35,9 @@ def force(dftcomm: DFTCommMod,
 
     ##Local force
     local_force=force_local(dftcomm=dftcomm,
-                            cryst=crystal,
+                            crystal=crystal,
                            gspc=gspc,
                            rho=rho,
-                           vloc=vloc,
                            gamma_only=gamma_only)
 
     ##Non-Local force
@@ -48,7 +45,7 @@ def force(dftcomm: DFTCommMod,
                                 numbnd=numbnd,
                                 wavefun=wavefun,
                                crystal=crystal,
-                               nloc_dij_vkb=nloc_dij_vkb)
+                               )
 
     with dftcomm.image_comm as comm:
         if comm.rank==0 and verbosity:

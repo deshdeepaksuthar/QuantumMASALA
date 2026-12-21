@@ -52,6 +52,9 @@ def force_local(dftcomm: DFTCommMod,
             struct_fac += np.exp(-2j * np.pi * (sp.r_cryst[:, i] @ g_cryst))
         v_ion_sp, rho_core_sp = loc_generate_pot_rhocore(sp, grho)
         v_ion += v_ion_sp
+        print(np.shape(struct_fac.data))
+        print(np.shape(v_ion_sp.data))
+        assert(False)
         l_v_ion.append(v_ion_sp*struct_fac*np.prod(grho.grid_shape))
         rho_core += rho_core_sp
     v_ion = v_ion.to_r()

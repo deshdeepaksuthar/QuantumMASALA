@@ -5,14 +5,14 @@ from qtm.constants import RYDBERG_HART
 from qtm.config import NDArray
 from qtm.dft import DFTCommMod
 from qtm.mpi import scatter_slice
+from qtm.pseudo import NonlocGenerator
 
 def force_nonloc(dftcomm: DFTCommMod,
                  numbnd: int,
                  wavefun: tuple,
                  crystal: Crystal,
-                 # nloc_dij_vkb: list
                  ) -> NDArray:
-    """Calculate the nonlocal force on the atoma from the upf potential"""
+    """Calculate the nonlocal force on the atoms from the upf potential"""
 
     ##Starting of the parallelization over bands
     assert isinstance(numbnd, int)
@@ -40,22 +40,18 @@ def force_nonloc(dftcomm: DFTCommMod,
             gkspace = k_wfn.gkspc
             k_weight = k_wfn.k_weight
             gkcart = gkspace.gk_cart.T
-            # XXX for each k point
-            # XXX start nloc generator
+
             l_nloc = []
-            from qtm.pseudo import NonlocGenerator
             for sp in l_atoms:
                 l_nloc.append(NonlocGenerator(sp, gkspace.gwfn))
-            # end nloc generator
             l_vkb_dij = []
+
             vnl_diag = 0
             for nloc in l_nloc:
                 vkb, dij, vkb_diag = nloc.gen_vkb_dij(gkspace)
                 l_vkb_dij.append((vkb, dij))
             dij_vkb = l_vkb_dij
             # end for each kpoint
-            # dij_vkb = nloc_dij_vkb[k_counter]
-
 
             ##Getting the occupation number
             occ_num = k_wfn.occ[band_slice]

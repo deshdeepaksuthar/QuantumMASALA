@@ -1,3 +1,4 @@
+# TODO: Maybe change from some numpy arrays to Gspace buffers
 import numpy as np
 
 from qtm.crystal import Crystal
@@ -5,6 +6,8 @@ from qtm.gspace import GSpace
 from qtm.containers.field import FieldGType
 from qtm.constants import RYDBERG
 from qtm.dft import DFTCommMod
+from qtm.pseudo import loc_generate_pot_rhocore
+from qtm.containers import FieldGType, FieldRType, get_FieldG
 
 ###### The energy scale is in RYDbergs, all the potentials are half that of Quantum Espresso.
 def force_local(dftcomm: DFTCommMod,
@@ -21,44 +24,22 @@ def force_local(dftcomm: DFTCommMod,
     labels = np.repeat([np.arange(num_typ)], [sp.numatoms for sp in l_atoms])
     coords_cart_all = np.concatenate([sp.r_cart for sp in l_atoms], axis=1)
 
-    #setting up G space characteristics
     idxsort = gspc.idxsort
     numg = gspc.size_g
     cart_g = gspc.g_cart[:, idxsort]
+
     if cart_g.ndim == 3:
         cart_g = cart_g.reshape(cart_g.shape[0], cart_g.shape[-1])
     gtau = coords_cart_all.T @ cart_g
     omega = gspc.reallat_cellvol
 
-
-    # XXX manually compute v_loc
-    grho = gspc
-    gwfn = grho
-    from qtm.pot import hartree, xc, ewald
-    from qtm.pseudo import loc_generate_pot_rhocore
-    from qtm.containers import FieldGType, FieldRType, get_FieldG
-    FieldG_rho: FieldGType = get_FieldG(grho)
-    v_ion, rho_core = FieldG_rho.zeros(()), FieldG_rho.zeros(1)
-
-    v_hart, e_hartree = hartree.compute(rho)
     l_v_ion = []
-
-    g_cryst = grho.g_cryst
-    FieldG: type[FieldGType] = get_FieldG(grho)
-    cellvol = grho.reallat_cellvol
-    _4pibv = 4 * np.pi / cellvol
-    N = np.prod(grho.grid_shape)
-
     for sp in crystal.l_atoms:
-        struct_fac_ = FieldG(np.zeros(g_cryst.shape[1], dtype=np.complex128))
-        for i in range(sp.r_cryst.shape[1]):
-            struct_fac_ += np.exp(+2j * np.pi * (sp.r_cryst[:, i] @ g_cryst))
-        v_ion_sp, rho_core_sp = loc_generate_pot_rhocore(sp, grho, multiply_sf=False)
+        v_ion_sp, rho_core_sp = loc_generate_pot_rhocore(sp, gspc, multiply_sf=False)
         l_v_ion.append(v_ion_sp)
-        # l_v_ion.append(v_ion_sp)
 
-
-    rho = rho._data[0, rho.gspc.idxsort]/np.prod(rho.gspc.grid_shape)
+    rho_tot = rho._data.sum(axis=0)
+    rho = rho_tot[rho.gspc.idxsort] / np.prod(rho.gspc.grid_shape)
 
     v_loc = np.zeros((tot_num, numg))
     for isp in range(num_typ):
@@ -67,6 +48,7 @@ def force_local(dftcomm: DFTCommMod,
     fact = 2 if gamma_only else 1
     vrho = np.multiply(v_loc, (np.imag(np.exp(1j*gtau)*rho)/RYDBERG))
     l_force = np.real(vrho@cart_g.T*omega*fact)
+
     if l_force.ndim==3:
         l_force = l_force[0]
     if dftcomm.pwgrp_intra!=None:

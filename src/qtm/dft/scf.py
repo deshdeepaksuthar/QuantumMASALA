@@ -105,6 +105,7 @@ def scf(
     mix_dim: int = 8,
     dftconfig: DFTConfig | None = None,
     ret_vxc: bool = False,
+    verbose: bool = True,
 ) -> (
     tuple[bool, FieldGType, list[list[KSWfn]], EnergyData, np.ndarray]
     | tuple[bool, FieldGType, list[list[KSWfn]], EnergyData]
@@ -222,7 +223,7 @@ def scf(
         kpts.numkpts >= dftcomm.n_kgrp
     ), "Number of k-points must be greater than or equal to the number of k-groups"
 
-    if dftcomm.image_comm.rank == 0:
+    if dftcomm.image_comm.rank == 0 and verbose :
         print_scf_parameters(
             dftcomm,
             crystal,
@@ -513,7 +514,7 @@ def scf(
             scf_converged = image_comm.bcast(scf_converged)
             diago_thr = image_comm.bcast(diago_thr)
             image_comm.barrier()
-            if iter_printer is not None and image_comm.rank == 0:
+            if iter_printer is not None and image_comm.rank == 0 and verbose:
                 iter_printer(
                     idxiter,
                     perf_counter() - start_time,
@@ -524,7 +525,7 @@ def scf(
                     en,
                 )
             if scf_converged:
-                if image_comm.rank == 0:
+                if image_comm.rank == 0 and verbose:
                     print("SCF Converged.")
                     if is_spin:
                         # Total magnetization = int rho_up(r)-rho_down(r) dr

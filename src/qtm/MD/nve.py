@@ -175,11 +175,10 @@ def NVE_MD(dftcomm: DFTCommMod,
                         mix_dim=mix_dim,
                         dftconfig=dftconfig,
                         ret_vxc=ret_vxc,
-                        force_stress=True,
                         verbose=False
                         )
 
-                scf_converged, rho, l_wfn_kgrp, en, v_loc, rho_core, nloc, xc_compute = out
+                scf_converged, rho, l_wfn_kgrp, en = out
                 #region of calculation of the jacobian i.e the force
                 force_itr= force(dftcomm=dftcomm,
                                     numbnd=numbnd,
@@ -187,8 +186,6 @@ def NVE_MD(dftcomm: DFTCommMod,
                                     crystal=crystal_itr,
                                     gspc=gwfn,
                                     rho=rho,
-                                    vloc=v_loc,
-                                    nloc_dij_vkb=nloc,
                                     gamma_only=False,
                                     remove_torque=False,
                                     verbosity=True)[0]

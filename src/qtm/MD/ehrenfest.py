@@ -15,8 +15,6 @@ from qtm.pot.force import force
 from qtm.dft.config import DFTCommMod
 from qtm.constants import BOLTZMANN_RYD, M_NUC_RYD, MASS_SI
 
-__all__ = ["scf", "EnergyData", "Iterprinter"]
-
 def Ehrenfest(
     dftcomm: DFTCommMod,
     crystal: Crystal,
@@ -69,7 +67,7 @@ def Ehrenfest(
     momentum_T=momentum.T
     momentum_T-=np.mean(momentum, axis=1)
     ##Calculate the new velocity after subtracting the momentum of the center of mass
-    
+
     vel=momentum_T.T/mass_all
 
     ##Calculate the kinetic energy
@@ -130,13 +128,13 @@ def Ehrenfest(
             v_loc = v_ion + v_hart + v_xc
             v_loc *= 1 / np.prod(gspc_wfn.grid_shape)
             return v_loc
-        
+
         v_loc=compute_v_local(rho_start)
         v_loc=v_loc.to_g()
-        
+
         force_calc=force(dftcomm=dftcomm,
                         numbnd=numbnd,
-                        wavefun=wfn_gamma, 
+                        wavefun=wfn_gamma,
                         crystal=crystal,
                         gspc=gspc_wfn,
                         rho=rho_start,
@@ -145,7 +143,7 @@ def Ehrenfest(
                         gamma_only=gamma_only,
                         verbosity=verbosity)[0]
         return force_calc
-    
+
     def dipole_updater(
         step: int,
         rho: FieldGType
@@ -159,17 +157,17 @@ def Ehrenfest(
     ##Making the Hamiltonian Propagator  from the crystal:
     sp=crystal.l_atoms[0]
     for istep in range(numstep):
-        
+
         ##First propagate the nuclear coordinates
         ##Half Step
         force_0=force_wrapper(dftcomm=dftcomm,
-                        wfn_gamma=wfn_gamma, 
+                        wfn_gamma=wfn_gamma,
                         crystal=crystal,
                         rho_start=rho_start,
                         gamma_only=False,
                         verbosity=False,
                         libxc_func=libxc_func)
-        
+
         acc_0=(force_0.T/mass_all)
         coords_cart_all+=vel.T*time_step_N+0.5*acc_0.T*time_step_N**2
         vel+=0.5*acc_0*time_step_N
@@ -195,7 +193,7 @@ def Ehrenfest(
         crystal=Crystal(reallat, updated_sp)
 
         force_1by4=force_wrapper(dftcomm=dftcomm,
-                        wfn_gamma=wfn_gamma, 
+                        wfn_gamma=wfn_gamma,
                         crystal=crystal,
                         rho_start=rho_start,
                         gamma_only=False,
@@ -239,18 +237,18 @@ def Ehrenfest(
                     numstep=1,
                     dipole_updater=dipole_updater,
                     libxc_func=libxc_func)
-        
+
         rho_start = (wfn_gamma[0][0].k_weight * wfn_gamma[0][0].compute_rho(ret_raw=True).to_g())
 
         ##Now again we update the nuclear coordinates
         force_1by2=force_wrapper(dftcomm=dftcomm,
-                        wfn_gamma=wfn_gamma, 
+                        wfn_gamma=wfn_gamma,
                         crystal=crystal,
                         rho_start=rho_start,
                         gamma_only=False,
                         verbosity=False,
                         libxc_func=libxc_func)
-        
+
         acc_1by2=(force_1by2.T/mass_all)
         coords_cart_all+=vel.T*time_step_N+0.5*acc_1by2.T*time_step_N**2
         vel+=0.5*acc_0*time_step_N
@@ -273,7 +271,7 @@ def Ehrenfest(
         crystal=Crystal(reallat, updated_sp)
 
         force_3by4=force_wrapper(dftcomm=dftcomm,
-                        wfn_gamma=wfn_gamma, 
+                        wfn_gamma=wfn_gamma,
                         crystal=crystal,
                         rho_start=rho_start,
                         gamma_only=False,
@@ -298,5 +296,3 @@ def Ehrenfest(
         crystal=Crystal(reallat, updated_sp)
 
     return coords_cart_all
-
-

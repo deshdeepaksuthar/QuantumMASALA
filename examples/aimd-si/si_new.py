@@ -22,7 +22,6 @@ if MPI4PY_INSTALLED:
 else:
     COMM_WORLD = None
 
-print(COMM_WORLD)
 comm_world = QTMComm(COMM_WORLD)
 
 # Only k-pt parallelization:
@@ -63,7 +62,7 @@ numbnd = crystal.numel // 2  # Ensure adequate # of bands if system is not an in
 conv_thr = 1e-8 * RYDBERG
 diago_thr_init = 1e-2 * RYDBERG
 
-steps = 2
+steps = 50
 dt = 30 # units?
 max_t = steps*dt
 T_init = 300

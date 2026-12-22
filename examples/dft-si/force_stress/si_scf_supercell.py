@@ -8,7 +8,7 @@ from qtm.kpts import gen_monkhorst_pack_grid
 from qtm.gspace import GSpace
 from qtm.mpi import QTMComm
 from qtm.dft import DFTCommMod, scf
-from qtm.pot.force import force, force_ewald, force_local, force_nonloc
+from qtm.pot.force import force, force_local, force_ewald, force_nonloc
 
 from qtm.io_utils.dft_printers import print_scf_status
 
@@ -46,7 +46,8 @@ si_atoms = BasisAtoms(
     si_oncv,
     28.086,
     reallat,
-    np.array([[0.875, 0.875, 0.875], [0.125, 0.125, 0.125]]).T,
+    np.array([[0.875, 0.875, 0.875],
+              [0.125, 0.125, 0.125]]).T,
 )
 
 crystal = Crystal(reallat, [si_atoms])  # Represents the crystal
@@ -107,23 +108,12 @@ force_ewa=force_ewald(dftcomm=dftcomm,
                       gspc=gwfn,
                       gamma_only=False)
 
-if dftcomm.image_comm.rank==0:
-    print("force ewald", force_ewa)
-    print("Time taken for ewald force: ", time.time() - start_time)
-
-##Calculation time of Local Forces
 start_time = time.time()
-
-
 force_loc=force_local(dftcomm=dftcomm,
                       crystal=crystal,
                       gspc=gwfn,
                       rho=rho,
                       gamma_only=False)
-
-if dftcomm.image_comm.rank==0:
-    print("force local", force_loc)
-    print("Time taken for local force: ", time.time() - start_time)
 
 ##Calculation time of Non Local Forces
 start_time = time.time()
@@ -133,11 +123,17 @@ force_nloc=force_nonloc(dftcomm=dftcomm,
                           crystal=crystal,
                           )
 
-if dftcomm.image_comm.rank==0:
-    print("force non local", force_nloc)
-    print("Time taken for non local force: ", time.time() - start_time)
-
 start_time = time.time()
+
+print("N")
+print(force_nloc)
+print("L")
+print(force_loc)
+print("E")
+print(force_ewa)
+print("T")
+print(force_loc + force_nloc + force_ewa)
+
 force_total, force_norm=force(dftcomm=dftcomm,
                             numbnd=numbnd,
                             wavefun=l_wfn_kgrp,
@@ -145,13 +141,8 @@ force_total, force_norm=force(dftcomm=dftcomm,
                             gspc=gwfn,
                             rho=rho,
                             gamma_only=False,
-                            verbosity=True)
+                            verbosity=False)
 
-
-if dftcomm.image_comm.rank==0:
-    print("force total", force_total)
-    print("force norm", force_norm)
-    print("Time taken for force: ", time.time() - start_time)
 
 if comm_world.rank == 0:
     print("SCF Routine has exited")

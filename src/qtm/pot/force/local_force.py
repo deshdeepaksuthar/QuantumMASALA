@@ -45,27 +45,17 @@ def force_local(dftcomm: DFTCommMod,
 
     g_cryst = grho.g_cryst
     FieldG: type[FieldGType] = get_FieldG(grho)
+    cellvol = grho.reallat_cellvol
+    _4pibv = 4 * np.pi / cellvol
+    N = np.prod(grho.grid_shape)
 
     for sp in crystal.l_atoms:
-        struct_fac = FieldG(np.zeros(g_cryst.shape[1], dtype=np.complex128))
+        struct_fac_ = FieldG(np.zeros(g_cryst.shape[1], dtype=np.complex128))
         for i in range(sp.r_cryst.shape[1]):
-            struct_fac += np.exp(-2j * np.pi * (sp.r_cryst[:, i] @ g_cryst))
-        v_ion_sp, rho_core_sp = loc_generate_pot_rhocore(sp, grho)
-        v_ion += v_ion_sp
-        print(np.shape(struct_fac.data))
-        print(np.shape(v_ion_sp.data))
-        assert(False)
-        l_v_ion.append(v_ion_sp*struct_fac*np.prod(grho.grid_shape))
-        rho_core += rho_core_sp
-    v_ion = v_ion.to_r()
-    libxc_func = xc.get_libxc_func(crystal)
-    print(libxc_func)
-    v_xc, e_xc = xc.compute(rho, rho_core, *libxc_func)
-    v_loc = v_ion + v_hart + v_xc
-    v_loc /= np.prod(gwfn.grid_shape)
-    print(v_loc.shape)
-    # XXX end compute v_loc
-    vloc = v_loc
+            struct_fac_ += np.exp(+2j * np.pi * (sp.r_cryst[:, i] @ g_cryst))
+        v_ion_sp, rho_core_sp = loc_generate_pot_rhocore(sp, grho, multiply_sf=False)
+        l_v_ion.append(v_ion_sp)
+        # l_v_ion.append(v_ion_sp)
 
 
     rho = rho._data[0, rho.gspc.idxsort]/np.prod(rho.gspc.grid_shape)

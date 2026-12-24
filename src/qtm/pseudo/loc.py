@@ -259,6 +259,8 @@ def loc_generate_dpot(sp: BasisAtoms, grho: GSpace) -> FieldGType:
 
     g_norm2 = grho.g_norm2[grho.idxsort]
     g_norm=grho.g_norm[grho.idxsort]
+    if g_norm.ndim==2:
+        g_norm = g_norm[0]
     FieldG: type[FieldGType] = get_FieldG(grho)
 
     valence = upfdata.z_valence

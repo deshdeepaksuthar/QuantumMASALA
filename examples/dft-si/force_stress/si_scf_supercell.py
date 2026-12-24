@@ -150,5 +150,9 @@ if comm_world.rank == 0:
 
 final_time=time.time()
 
+# stress
+from qtm.pot.stress import stress
+stress(dftcomm, crystal, rho, numbnd, l_wfn_kgrp, verbose=True)
+
 if dftcomm.image_comm.rank==0:
     print("Total time taken for the calculation", final_time-initial_time)

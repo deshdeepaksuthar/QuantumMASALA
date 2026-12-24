@@ -8,11 +8,10 @@ from qtm.mpi import scatter_slice
 
 TOL=1e-5
 
-def stress_nonloc(dftcomm:DFTCommMod,
-                  numbnd:int,
-                  wavefun:tuple,
-                   cryst: Crystal,
-                   nloc_dij_vkb:list
+def stress_nl(dftcomm:DFTCommMod,
+                    crystal: Crystal,
+                    numbnd:int,
+                    wavefun:tuple,
                    ) -> NDArray:
     assert isinstance(numbnd, int)
     with dftcomm.kgrp_intra as comm:
@@ -20,8 +19,8 @@ def stress_nonloc(dftcomm:DFTCommMod,
         else: band_slice=np.arange(numbnd)
 
     ##Getting the characteristics of the crystal
-    omega=cryst.reallat.cellvol
-    l_atoms = cryst.l_atoms
+    omega=crystal.reallat.cellvol
+    l_atoms = crystal.l_atoms
     num_typ=len(l_atoms)
 
     ##Initializing the stress tensor
@@ -46,7 +45,8 @@ def stress_nonloc(dftcomm:DFTCommMod,
                 ## Getting the non-local beta projectors and dij matrices from the wavefun
                 k_nonloc= NonlocGenerator(sp=sp,
                                           gwfn=gkspace.gwfn)
-                vkb, dij=nloc_dij_vkb[k_counter][ityp]
+                # vkb, dij = nloc_dij_vkb[k_counter][ityp]
+                vkb, dij, vkb_diag = k_nonloc.gen_vkb_dij(gkspace)
                 dj_vkb, dy_vkb = k_nonloc.gen_vkb_dij_deriv(k_wfn.gkspc)
                 vkb=vkb.data
                 dj_vkb=dj_vkb.data
@@ -99,5 +99,5 @@ def stress_nonloc(dftcomm:DFTCommMod,
 
     stress_nl/=omega
     stress_nl=np.real(stress_nl)
-    stress_nl=cryst.symm.symmetrize_matrix(stress_nl)
+    stress_nl=crystal.symm.symmetrize_matrix(stress_nl)
     return stress_nl*RY_KBAR

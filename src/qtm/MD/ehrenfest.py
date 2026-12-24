@@ -13,7 +13,7 @@ from qtm.pseudo.nloc import NonlocGenerator
 from qtm.tddft_gamma.propagate import propagate
 from qtm.pot.force import force
 from qtm.dft.config import DFTCommMod
-from qtm.constants import BOLTZMANN_RYD, M_NUC_RYD, MASS_SI
+from qtm.constants import BOLTZMANN_HART, M_NUC_HART, MASS_SI
 
 def Ehrenfest(
     dftcomm: DFTCommMod,
@@ -34,8 +34,8 @@ def Ehrenfest(
     num_in_types=np.array([sp.numatoms for sp in l_atoms])
     ppdat_cryst=np.array([sp.ppdata for sp in l_atoms])
     label_cryst=np.array([sp.label for sp in l_atoms])
-    mass_cryst=np.array([sp.mass for sp in l_atoms])*M_NUC_RYD
-    mass_all=np.repeat([sp.mass for sp in l_atoms], [sp.numatoms for sp in l_atoms])*M_NUC_RYD
+    mass_cryst=np.array([sp.mass for sp in l_atoms])*M_NUC_HART
+    mass_all=np.repeat([sp.mass for sp in l_atoms], [sp.numatoms for sp in l_atoms])*M_NUC_HART
     tot_mass=np.sum(mass_all)
     num_typ = len(l_atoms)
     coords_cart_all = np.concatenate([sp.r_cart for sp in l_atoms], axis =1).T
@@ -73,7 +73,7 @@ def Ehrenfest(
     ##Calculate the kinetic energy
     ke=0.5*np.sum(mass_all*(vel)**2)
     ##Calculate the temperature
-    T=2*ke/(3*tot_num*BOLTZMANN_RYD)
+    T=2*ke/(3*tot_num*BOLTZMANN_HART)
     ##Rescale the velocities to the desired temperature
     vel*=np.sqrt(T_init/T)
     if type(vel_start)==np.ndarray:

@@ -1,95 +1,81 @@
+from typing import Sequence
+
 import numpy as np
 
 from qtm.crystal import Crystal
-from qtm.constants import RYDBERG_HART
 from qtm.config import NDArray
 from qtm.dft import DFTCommMod
 from qtm.mpi import scatter_slice
 from qtm.pseudo import NonlocGenerator
+from qtm.logger import qtmlogger
 
+
+@qtmlogger.time("force:nonlocal")
 def force_nonloc(dftcomm: DFTCommMod,
                  numbnd: int,
                  wavefun: tuple,
                  crystal: Crystal,
+                 l_nloc: Sequence[NonlocGenerator] | None = None,
                  ) -> NDArray:
-    """Calculate the nonlocal force on the atoms from the upf potential"""
+    """Nonlocal pseudopotential force, shape (numatoms, 3), in Hartree/Bohr.
 
-    ##Starting of the parallelization over bands
+    ``l_nloc``, if given, is one ``NonlocGenerator`` per species of
+    ``crystal.l_atoms`` (e.g. the ones built for the SCF), used instead of
+    building them here. ``None`` (default) builds them.
+    """
     assert isinstance(numbnd, int)
+    l_atoms = crystal.l_atoms
+    tot_atom = sum(sp.numatoms for sp in l_atoms)
 
-    ##No G space parallelization
-    if dftcomm.pwgrp_intra == None:
+    ## Band parallelization only without G-space parallelization
+    if dftcomm.pwgrp_intra is None:
         with dftcomm.kgrp_intra as comm:
             band_slice = scatter_slice(numbnd, comm.size, comm.rank)
     else:
         band_slice = np.arange(numbnd)
 
-    ##Getting the characteristics of the crystal
-    l_atoms = crystal.l_atoms
-    num_typ = len(l_atoms)
-    tot_atom = np.sum([sp.numatoms for sp in l_atoms])
+    ## The generators depend only on the species and the wavefunction G-space
+    ## (shared by all k-points), so they are built once.
+    if l_nloc is None:
+        gwfn = wavefun[0][0].gkspc.gwfn
+        l_nloc = [NonlocGenerator(sp, gwfn) for sp in l_atoms]
+    elif len(l_nloc) != len(l_atoms):
+        raise ValueError(f"'l_nloc' must have one entry per species: got {len(l_nloc)}, "
+                         f"expected {len(l_atoms)}")
 
-
-    ##Initializing the force array
     force_nl = np.zeros((tot_atom, 3))
-    k_counter = 0
     for wfn in wavefun:
         for k_wfn in wfn:
-            ## Getting the evc and gk-space characteristics form the wavefunctio
-            evc = k_wfn.evc_gk[band_slice]
             gkspace = k_wfn.gkspc
-            k_weight = k_wfn.k_weight
-            gkcart = gkspace.gk_cart.T
+            evc = k_wfn.evc_gk[band_slice].data.T          # (ngk, nbnd)
+            occ = k_wfn.occ[band_slice]
 
-            l_nloc = []
-            for sp in l_atoms:
-                l_nloc.append(NonlocGenerator(sp, gkspace.gwfn))
-            l_vkb_dij = []
+            ## conj((k+G)_x psi(k+G)) for x = 0, 1, 2: shape (3, ngk, nbnd), same for all species
+            conj_gk_evc = np.conj(gkspace.gk_cart[:, :, None] * evc[None, :, :])
 
-            vnl_diag = 0
-            for nloc in l_nloc:
-                vkb, dij, vkb_diag = nloc.gen_vkb_dij(gkspace)
-                l_vkb_dij.append((vkb, dij))
-            dij_vkb = l_vkb_dij
-            # end for each kpoint
+            atom_start = 0
+            for sp, nloc in zip(l_atoms, l_nloc):
+                nat = sp.numatoms
+                vkb, dij = nloc.gen_vkb_dij(gkspace)[:2]
+                vkb = vkb.data                                # (nat * nproj, ngk)
+                nproj = vkb.shape[0] // nat
 
-            ##Getting the occupation number
-            occ_num = k_wfn.occ[band_slice]
-            atom_counter = 0
-            ## Getting the non-local beta projectors and dij matrices from the wavefun
-            ##It is being calculated in the root and then broadcasted over to other processors in same k group according to band parallelization
-            for ityp in range(num_typ):
-                sp = l_atoms[ityp]
-                vkb, dij = dij_vkb[ityp]
-                row_vkb = int(vkb.data.shape[0]/sp.numatoms)
-                dij_sp = np.concatenate([dij[i*row_vkb:(i+1)*row_vkb, i*row_vkb:(i+1)*row_vkb] for i in range(sp.numatoms)], axis=0).T
-                dij_sp = dij_sp.reshape(-1, sp.numatoms, row_vkb)
-                dij_sp = dij_sp.swapaxes(0,1)
-
-                vkb = vkb.data
-                ##Constructing the G\beta\psi
-                gkcart_struc = gkcart.reshape(-1,1,3)
-                evc_sp = evc.data.T
-                Kc = gkcart_struc*evc_sp[:,:,None]
-                GbetaPsi = np.einsum("ij, jkl->ikl", vkb, np.conj(Kc))
+                ## <beta|(k+G)|psi>: shape (nat * nproj, nbnd, 3), as three BLAS matmuls
+                GbetaPsi = np.stack([vkb @ conj_gk_evc[x] for x in range(3)], axis=-1)
                 GbetaPsi = dftcomm.image_comm.allreduce(GbetaPsi)
-                ##Constructing the \beta\psi
-                betaPsi = np.conj(vkb)@(evc_sp*occ_num.reshape(1,-1))
-                betaPsi = betaPsi.reshape(sp.numatoms, row_vkb, -1)
-                betaPsi = dij_sp@betaPsi
-                betaPsi = dftcomm.image_comm.allreduce(betaPsi)
-                betaPsi = betaPsi.reshape(betaPsi.shape[0]*betaPsi.shape[1], -1)
-                ##Multiplying Together
-                V_NL_Psi = GbetaPsi*betaPsi.reshape(*betaPsi.shape, 1)
-                V_NL_Psi = V_NL_Psi.reshape(sp.numatoms, row_vkb, V_NL_Psi.shape[1], V_NL_Psi.shape[2])
-                V_NL_Psi = np.sum(V_NL_Psi, axis=(1,2))
-                trace = -2*np.imag(V_NL_Psi)
-                ##Multiply by Weight
-                trace = trace * k_weight
-                force_nl[atom_counter:atom_counter+sp.numatoms]+=trace
-                atom_counter += sp.numatoms
-        k_counter +=1
-    force_nl /= RYDBERG_HART
+
+                ## sum_j D_ij <beta_j|psi> f_n, with each atom's own (nproj x nproj) block of D
+                dij_atoms = np.stack([dij[a*nproj:(a+1)*nproj, a*nproj:(a+1)*nproj].T
+                                      for a in range(nat)])
+                betaPsi = (np.conj(vkb) @ (evc * occ)).reshape(nat, nproj, -1)
+                betaPsi = dftcomm.image_comm.allreduce(dij_atoms @ betaPsi)
+                betaPsi = betaPsi.reshape(nat * nproj, -1)
+
+                ## Sum over projectors and bands of each atom
+                V_NL_Psi = (GbetaPsi * betaPsi[:, :, None]).reshape(nat, -1, 3).sum(axis=1)
+                force_nl[atom_start:atom_start + nat] -= 2 * k_wfn.k_weight * np.imag(V_NL_Psi)
+                atom_start += nat
+
     force_nl = dftcomm.image_comm.allreduce(force_nl)
     force_nl /= dftcomm.image_comm.size
     return force_nl

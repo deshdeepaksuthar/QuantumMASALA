@@ -1,6 +1,6 @@
 import matplotlib.pyplot as plt
 import numpy as np
-from qtm.constants import RYDBERG
+from qtm.constants import RYDBERG, t_HART
 from qtm.lattice import RealLattice
 from qtm.crystal import BasisAtoms, Crystal
 from qtm.pseudo import UPFv2Data
@@ -64,7 +64,7 @@ conv_thr = 1e-8 * RYDBERG
 diago_thr_init = 1e-2 * RYDBERG
 
 steps = 500
-dt = 30 # units?
+dt = 30  # Hartree atomic time units (~0.0242 fs)
 max_t = steps*dt
 T_init = 300
 e_temp = 1e-2
@@ -93,13 +93,11 @@ with open(f"{datadir}/andersen_{nu}.txt", "w") as f:
 final_time=perf_counter()
 print("The time taken is", final_time-initial_time)
 print("Approx time per iteration", (final_time-initial_time)/steps)
-au_to_ps=0.024188845
-step_to_ps=dt*au_to_ps
-time_MD*=step_to_ps
+time_MD = time_MD * t_HART * 1e12  # time_MD is in Hartree atomic time units; convert to ps
 
 ##PLotting the Temperature
 plt.plot(time_MD, temperature)
-plt.xlabel('Time')
+plt.xlabel('Time (ps)')
 plt.ylabel('Temperature')
 plt.title('Temperature vs Time')
 plt.legend(f"each time step represents {dt} atomic units")
@@ -111,7 +109,7 @@ plt.figure()
 plt.plot(time_MD, energy)
 plt.plot(time_MD, ke)
 plt.plot(time_MD, pe)
-plt.xlabel('Time')
+plt.xlabel('Time (ps)')
 plt.ylabel('Energy')
 plt.title('Energy vs Time')
 plt.legend(f"each time step represents {dt} atomic units")
@@ -120,7 +118,7 @@ plt.savefig(f'{datadir}/Energy_vs_Time_{nu}.png')
 ##Plotting the MSD
 plt.figure()
 plt.plot(time_MD, msd)
-plt.xlabel('Time')
+plt.xlabel('Time (ps)')
 plt.ylabel('MSD')
 plt.title('Mean Square Displacement vs Time')
 plt.legend(f"each time step represents {dt} atomic units")

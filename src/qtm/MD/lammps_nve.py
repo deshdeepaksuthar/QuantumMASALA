@@ -233,7 +233,7 @@ def lammps_NVE(dftcomm,
         # Compute energy and forces using DFT
         with dftcomm.image_comm as comm: en, force_coord, rho_md = compute_en_force(dftcomm,coords_cart_all, rho_md)
         # Convert forces to LAMMPS units (eV/Angstrom)
-        f_lmp = force_coord * force_conv * RYDBERG  # en and force_coord in Hartree, convert to eV/Angstrom
+        f_lmp = force_coord * force_conv  # force_coord in Hartree/Bohr, convert to eV/Angstrom
         ID= lmp.numpy.extract_atom("id")-1
         if len(ID)>0:
             f = lmp.numpy.extract_atom("f")

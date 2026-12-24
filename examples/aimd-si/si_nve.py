@@ -1,6 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
-from qtm.constants import RYDBERG
+from qtm.constants import RYDBERG, t_HART
 from qtm.lattice import RealLattice
 from qtm.crystal import BasisAtoms, Crystal
 from qtm.pseudo import UPFv2Data
@@ -64,7 +64,7 @@ conv_thr = 1e-8 * RYDBERG
 diago_thr_init = 1e-2 * RYDBERG
 
 steps = 500
-dt = 10 # units?
+dt = 10  # Hartree atomic time units (~0.0242 fs)
 max_t = steps*dt
 T_init = 300
 e_temp = 1e-2
@@ -84,9 +84,7 @@ out = NVE_MD(dftcomm, crystal, max_t, dt, T_init, vel_init,
 coords, time_MD, temperature, energy, msd, vacf, vel, RDF_data= out
 # print(out)
 print("done")
-au_to_ps=0.0241888426*1e-3
-# Convert time to picosecond
-time_MD*=dt*au_to_ps
+time_MD = time_MD * t_HART * 1e12  # time_MD is in Hartree atomic time units; convert to ps
 
 r, g_r=RDist(crystal, coords, rmax, 1000)
 plt.figure()
@@ -105,7 +103,7 @@ print("Approx time per iteration", (final_time-initial_time)/steps)
 
 ##PLotting the Temperature
 plt.plot(time_MD, temperature)
-plt.xlabel('Time')
+plt.xlabel('Time (ps)')
 plt.ylabel('Temperature')
 plt.title('Temperature vs Time')
 plt.legend(f"each time step represents {dt} atomic units")
@@ -115,7 +113,7 @@ plt.savefig('Temperature_vs_Time_big.png')
 ##new plot
 plt.figure()
 plt.plot(time_MD, energy)
-plt.xlabel('Time')
+plt.xlabel('Time (ps)')
 plt.ylabel('Energy')
 plt.title('Total Energy vs Time')
 plt.legend(f"each time step represents {dt} atomic units")
@@ -124,7 +122,7 @@ plt.savefig('Energy_vs_Time_big.png')
 ##Plotting the MSD
 plt.figure()
 plt.plot(time_MD, msd)
-plt.xlabel('Time')
+plt.xlabel('Time (ps)')
 plt.ylabel('MSD')
 plt.title('Mean Square Displacement vs Time')
 plt.legend(f"each time step represents {dt} atomic units")
@@ -133,7 +131,7 @@ plt.savefig('MSD_vs_Time_big.png')
 ##Plotting the VACF
 plt.figure()
 plt.plot(time_MD, vacf)
-plt.xlabel('Time')
+plt.xlabel('Time (ps)')
 plt.ylabel('VACF')
 plt.title('Velocity Autocorrelation Function vs Time')
 plt.legend(f"each time step represents {dt} atomic units")

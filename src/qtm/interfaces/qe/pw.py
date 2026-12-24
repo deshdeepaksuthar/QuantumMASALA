@@ -165,7 +165,7 @@ if __name__ == "__main__":
     if pwin.control.tprnfor:
         from qtm.pot.force import force
 
-        # Forces are returned in Rydberg atomic units (Ry/Bohr), same as QE
+        # force() returns Hartree/Bohr; converted below to Ry/Bohr as printed by QE
         force_total, force_norm = force(
             dftcomm=dftcomm,
             numbnd=numbnd,
@@ -176,6 +176,8 @@ if __name__ == "__main__":
             gamma_only=False,
             verbosity=pwin.control.verbosity == "high",
         )
+        force_total = force_total / RYDBERG_HART
+        force_norm = force_norm / RYDBERG_HART
 
         if comm_world.rank == 0:
             print()

@@ -1,117 +1,114 @@
 from scipy.special import erfc
-
 import numpy as np
-
 from qtm.crystal import Crystal
 from qtm.gspace import GSpace
-from qtm.constants import ELECTRON_RYD, PI, RYDBERG_HART
+from qtm.constants import PI
 from qtm.dft import DFTCommMod
-from qtm.pot.ewald_rvecs import transgen, rgen
+from qtm.pot.ewald_rvecs import transgen
+from qtm.logger import qtmlogger
 
 EWALD_ERR_THR = 1e-6  # TODO: In quantum masala ewald energy code it is set to 1e-7
 
 
+@qtmlogger.time('force:ewald')
 def force_ewald(
         dftcomm: DFTCommMod,
         crystal: Crystal,
         gspc: GSpace,
         gamma_only: bool = False) -> np.ndarray:
-    r"""This code implements ewald forces given the crystal structure and Gspace.
+    r"""Ewald (ion-ion) force on each atom, shape (numatoms, 3), in Hartree/Bohr.
 
-        Input:
-        crystal: The crystal structure of the substance. Type crystal
-        gspc: The G space characteristics. Type GSpace
+    The sum is split with a Gaussian of width set by ``alpha`` (``eta = sqrt(alpha)``)
+    into a reciprocal-space part,
 
-        Note: Quantum Espresso uses alat units. Quantum MASALA uses cryst units.
-        The Ewald forces are given as:
+    $$F^L_i = \frac{4\pi}{\Omega} Z_i \sum_{G\neq 0} G \frac{e^{-G^2/4\alpha}}{G^2}
+              \,\mathrm{Im}\big(e^{iG\cdot\tau_i} \sum_j Z_j e^{-iG\cdot\tau_j}\big),$$
 
-        $$-\sum_{\vec{L},n }\sum_{j}'Z_iZ_j\frac{\vec{r}_i-\vec{r}_j+\vec{L}n}{|\vec{r}_i-\vec{r}_j+\vec{L}n|\sqrt{2}\sigma	}H(\frac{|\vec{r}_i-\vec{r}_j+\vec{L}n|}{\sqrt{2}\sigma})+\sum_{\vec{k}\neq 0}\sum_jZ_jZ_i\frac{\vec{k}}{2V\epsilon_0k^2}\exp(-\frac{\sigma^2k^2}{2})\sin(\vec{k}.(\vec{r}_j-\vec{r}_i))$$
-        where $H(x)$ is given by:
-        $$H(x)=\frac{\partial \text{erfc}(x)}{\partial x}-\frac{\text{erfc}(x)}{x}$$
-        The first part is calculated in the real-space and the second term is calculated in the reciprocal space. First, in the code all the necessary information
-        is extracted from the crystal. 
+    and a real-space part over neighbours within ``rmax``,
 
-        In the subsequent part, a parameter named $\alpha$ is defined which is defined $\alpha=2\sigma^2$ and $\eta=\sqrt{2}\sigma$
-
-        In the later part first the reciprocal part of the force is calculated and then the real space part is calculated. In calculating the real part,
-        use of complimentary functions are used. 
-        
-        Output:
-        An array of shape (3, numatom) depicting ewald forces acting on each atom.
-        numatom being the number of atoms in the crystal
-
-        Primvec of Gspc.recilat: The columns represent the reciprocal lattice vectors"""
-    # getting the characteristic of the g_vectors:
-    gcart_nonzero = gspc.g_cart.T[np.linalg.norm(gspc.g_cart.T, axis=1) > 1e-5]
-    gg_nonzero = np.linalg.norm(gcart_nonzero, axis=1)**2
-    gcart_nonzero = gcart_nonzero.T
-
-    # getting the crystal characteristics
+    $$F^S_i = -\sum_{j,L}' Z_i Z_j \Big(\frac{\mathrm{erfc}(\eta r)}{r}
+              + \frac{2\eta}{\sqrt{\pi}} e^{-\eta^2 r^2}\Big) \frac{\vec r}{r^2},
+              \quad \vec r = L - (\tau_i - \tau_j).$$
+    """
     l_atoms = crystal.l_atoms
     reallat = crystal.reallat
     alat = reallat.alat
-    omega = reallat.cellvol
-
     latvec = np.array(reallat.axes_alat)
     valence_all = np.repeat([sp.ppdata.valence for sp in l_atoms], [sp.numatoms for sp in l_atoms])
     coords_cart_all = np.concatenate([sp.r_cart for sp in l_atoms], axis=1)
-    tot_atom = np.sum([sp.numatoms for sp in l_atoms])
-    str_arg = coords_cart_all.T @ gcart_nonzero
+    tot_atom = coords_cart_all.shape[1]
 
-    # calculating the analogous structure factor:
-    ##This is actually the conjugate of the structure factor. For optimization reasons 
-    #it is calculated directly. Put a -1j in the exponential to get the structure factor.
-    str_fac = np.sum(np.exp(1j * str_arg) * valence_all.reshape(-1, 1), axis=0)
+    ## Largest alpha (in steps of 0.1 from 2.8) whose error bound is below the threshold
     alpha = 2.8
-
-    def err_bounds(_alpha):
-        return (
-                2
-                * np.sum(valence_all) ** 2
-                * np.sqrt(_alpha / np.pi)
-                * erfc(np.sqrt( gspc.ecut / 2/_alpha))
-        )
-    
-    while err_bounds(alpha) > EWALD_ERR_THR:
+    while 2 * np.sum(valence_all)**2 * np.sqrt(alpha / PI) * erfc(np.sqrt(gspc.ecut / 2 / alpha)) > EWALD_ERR_THR:
         alpha -= 0.1
         if alpha < 0:
-            raise ValueError(
-                f"'alpha' cannot be set for ewald energy calculation; estimated error too large"
-            )
+            raise ValueError("'alpha' cannot be set for ewald energy calculation; estimated error too large")
     eta = np.sqrt(alpha)
+
+    ## ----- Reciprocal-space part -----
+    g_cart = np.asarray(gspc.g_cart)
+    use_g = np.linalg.norm(g_cart, axis=0) > 1e-5
     fact = 4 if gamma_only else 2
-    
-    str_fac *= np.exp(-gg_nonzero / 4 / alpha) / gg_nonzero
-    sumnb = np.cos(str_arg) * np.imag(str_fac) - np.sin(str_arg) * np.real(str_fac)
-    F_L = gcart_nonzero @ sumnb.T
-    F_L *= - valence_all.T
-    F_L *= 2 * PI / omega
-    F_L *= fact/RYDBERG_HART
-    ##If the intra-pwgrp size is not 1, then we need to sum the forces over the intra-pwgrp
-    if dftcomm.pwgrp_intra!=None: F_L=dftcomm.pwgrp_intra.allreduce(F_L)
+    ## G and -G contribute equally to the force. On a full (serial) G-sphere,
+    ## keep one G of each pair and double its weight, as is done for gamma_only.
+    if not gamma_only and dftcomm.pwgrp_intra is None:
+        m1, m2, m3 = np.asarray(gspc.g_cryst)
+        half = (m3 > 0) | ((m3 == 0) & (m2 > 0)) | ((m3 == 0) & (m2 == 0) & (m1 > 0))
+        if 2 * np.count_nonzero(half) == np.count_nonzero(use_g):
+            use_g = half
+            fact *= 2
+    g_cart = g_cart[:, use_g]
+    gg = np.sum(g_cart**2, axis=0)
 
+    ## Phases exp(i G.tau_a), computed in chunks of atoms to bound memory; kept
+    ## for the second pass if they fit in 1 GiB, otherwise recomputed.
+    atom_chunk = max(1, 2**28 // (16 * max(g_cart.shape[1], 1)))
+    chunks = [slice(i, min(i + atom_chunk, tot_atom)) for i in range(0, tot_atom, atom_chunk)]
+    keep = 16 * tot_atom * g_cart.shape[1] <= 2**30
+
+    def phases(sl):
+        return np.exp(1j * (coords_cart_all[:, sl].T @ g_cart))
+
+    ## Conjugate structure factor sum_j Z_j exp(i G.tau_j), times the Gaussian factor
+    str_fac = np.zeros(g_cart.shape[1], dtype=np.complex128)
+    kept = []
+    for sl in chunks:
+        ph = phases(sl)
+        str_fac += valence_all[sl] @ ph
+        if keep:
+            kept.append(ph)
+    str_fac *= np.exp(-gg / 4 / alpha) / gg
+
+    F_L = np.zeros((3, tot_atom))
+    for ichunk, sl in enumerate(chunks):
+        ph = kept[ichunk] if keep else phases(sl)
+        F_L[:, sl] = g_cart @ np.imag(ph * np.conj(str_fac)).T
+    del kept
+    F_L *= valence_all * fact * 2 * PI / reallat.cellvol
+    if dftcomm.pwgrp_intra is not None:
+        F_L = dftcomm.pwgrp_intra.allreduce(F_L)
+
+    ## ----- Real-space part -----
     rmax = 5 / eta / alat
-    max_num = 100
-    trans=transgen(latvec=latvec, rmax=rmax)
+    trans = transgen(latvec=latvec, rmax=rmax)
 
+    ## Pair separations tau_1 - tau_2 wrapped into the cell, cartesian in alat units: (3, N, N)
+    frac = np.array(gspc.recilat.axes_tpiba) @ (coords_cart_all / alat)
+    dfrac = frac[:, :, None] - frac[:, None, :]
+    dfrac -= np.round(dfrac)
+    dtau0 = np.tensordot(latvec, dfrac, axes=([0], [0]))
+
+    ## One atom1 at a time, vectorized over atom2 and lattice vectors
     F_S = np.zeros((3, tot_atom))
     for atom1 in range(tot_atom):
-        for atom2 in range(tot_atom):
-            dtau = (coords_cart_all[:, atom1] - coords_cart_all[:, atom2]) / alat
-            recvec=np.array(gspc.recilat.axes_tpiba)
-            dtau@=recvec.T
-            dtau_frac=dtau-np.round(dtau)
-            dtau0=latvec.T@dtau_frac
-            r, r_norm, vec_num = rgen(trans=trans,
-                             dtau=dtau0,
-                             max_num=max_num,
-                             rmax=rmax
-                             )
-            if vec_num!=0:
-                rr=r_norm*alat
-                fact=2*valence_all[atom1] * valence_all[atom2] * ELECTRON_RYD ** 2 /2* (
-                                erfc(eta * rr) / rr + 2 * eta / np.sqrt(PI) * np.exp(-eta ** 2 * rr ** 2)) / rr ** 2
-                r_eff_vec = r * alat
-                F_S[:, atom1] -= np.sum(fact * r_eff_vec, axis=1)
-    Force = (F_S + F_L).T
-    return Force
+        r = trans[None, :, :] - dtau0[:, atom1, :].T[:, None, :]   # (N, ntrans, 3)
+        r_norm = np.linalg.norm(r, axis=2)
+        mask = (r_norm < rmax) & (r_norm**2 > 1e-5)
+        atom2 = np.nonzero(mask)[0]
+        rr = r_norm[mask] * alat
+        pair = valence_all[atom1] * valence_all[atom2] * (
+            erfc(eta * rr) / rr + 2 * eta / np.sqrt(PI) * np.exp(-eta**2 * rr**2)) / rr**2
+        F_S[:, atom1] = -pair @ (r[mask] * alat)
+
+    return (F_S + F_L).T

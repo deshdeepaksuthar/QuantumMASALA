@@ -1,7 +1,7 @@
 from __future__ import annotations
 import gc
 
-from qtm.constants import RYDBERG, BOLTZMANN_RYD, M_NUC_RYD
+from qtm.constants import RYDBERG, BOLTZMANN_HART, M_NUC_HART, ELECTRONVOLT
 from qtm.crystal import BasisAtoms, Crystal
 from qtm.dft import DFTCommMod, scf
 from qtm.utils.rdist import RDist
@@ -27,6 +27,8 @@ from qtm.MD.common import EnergyData, IterPrinter, WfnInit, comm_world
 ## Max_t is the maximum time that can be elapsed, dt is the time steps, and the T_init is the initial temperature of the system.
 ##If store_var is set to true then, the variables like energy and temperature are stored and
 # these can be plotted with respect to time if is_plot is set to true
+## All quantities are in Hartree atomic units: time in hbar/Hartree (~0.0242 fs), velocities in
+## Bohr per that time, energies in Hartree (energy_array too); T_init in Kelvin.
 
 def NVE_MD(dftcomm: DFTCommMod,
           crystal: Crystal,
@@ -66,8 +68,8 @@ def NVE_MD(dftcomm: DFTCommMod,
         num_in_types=np.array([sp.numatoms for sp in l_atoms])
         ppdat_cryst=np.array([sp.ppdata for sp in l_atoms])
         label_cryst=np.array([sp.label for sp in l_atoms])
-        mass_cryst=np.array([sp.mass for sp in l_atoms])*M_NUC_RYD
-        mass_all=np.repeat([sp.mass for sp in l_atoms], [sp.numatoms for sp in l_atoms])*M_NUC_RYD
+        mass_cryst=np.array([sp.mass for sp in l_atoms])*M_NUC_HART
+        mass_all=np.repeat([sp.mass for sp in l_atoms], [sp.numatoms for sp in l_atoms])*M_NUC_HART
         num_typ = len(l_atoms)
         reallat=crystal.reallat
         coords_cart_all = np.concatenate([sp.r_cart for sp in l_atoms], axis =1).T
@@ -92,14 +94,14 @@ def NVE_MD(dftcomm: DFTCommMod,
             vel=momentum_T.T/mass_all
             ke=0.5*np.sum(mass_all*(vel)**2)          ##kinetic energy and temperature are calculated
             del momentum, momentum_T
-            T=2*ke/(3*tot_num*BOLTZMANN_RYD)
+            T=2*ke/(3*tot_num*BOLTZMANN_HART)
             vel*=np.sqrt(T_init/T)     ##velocity is rescaled to match the desired temperature.
         else:
             vel=vel_init.T
         vel_ref=vel.T
         norm_factor=np.mean(np.sum(vel**2, axis=1))     ##Calcualtion of VACF pre requisites
         ke_scale=0.5*np.sum(mass_all*(vel**2))          ##kinetic energy after initializing the velocity
-        T_scale=2*ke_scale/(3*tot_num*BOLTZMANN_RYD)
+        T_scale=2*ke_scale/(3*tot_num*BOLTZMANN_HART)
         if type(coords_prev) is np.ndarray:
             coords_cart_prev=coords_prev   ## temperature after initializing the velocity
         else:
@@ -190,7 +192,7 @@ def NVE_MD(dftcomm: DFTCommMod,
                                     remove_torque=False,
                                     verbosity=True)[0]
 
-                del v_loc, nloc, xc_compute, crystal_itr, FieldG_rho_itr
+                del crystal_itr, FieldG_rho_itr
             return en.total, force_itr, rho, l_wfn_kgrp
         time=0
 
@@ -200,7 +202,6 @@ def NVE_MD(dftcomm: DFTCommMod,
         while time<max_t:
             ## Starting of the Iterartion
             en, force_coord, rho_itr, wfn_itr=compute_en_force(dftcomm, coords_cart_all, rho_md, wfn_md)
-            en/=RYDBERG
             time_step=int(time/dt)
             if dftcomm.image_comm.rank==0: print("this is iteration", time/dt, "and the force is", force_coord)
             rho_md=rho_itr
@@ -226,7 +227,7 @@ def NVE_MD(dftcomm: DFTCommMod,
             ##New Kinetic Energy
             ke_new=0.5*np.sum(mass_all*(vel_new.T)**2)
             ##New Temperature
-            T_new=2*ke_new/(3*tot_num*BOLTZMANN_RYD)
+            T_new=2*ke_new/(3*tot_num*BOLTZMANN_HART)
 
             del accelaration, force_coord
 
@@ -238,7 +239,7 @@ def NVE_MD(dftcomm: DFTCommMod,
             temperature_array[time_step]=T_new
             vacf_array[time_step]=vacf
 
-            Ryd_to_eV=27.211386245988/2
+            Hart_to_eV=1/ELECTRONVOLT
 
             energy_array[time_step]=en_total
             d_coord_ref=coords_new-coords_ref*reallat.alat
@@ -247,9 +248,9 @@ def NVE_MD(dftcomm: DFTCommMod,
             del d_coord, d_COM
 
             if dftcomm.image_comm.rank==0:
-                print("The total energy of the system is", en_total*Ryd_to_eV, "eV")
-                print("The kinetic energy of the system is", ke_new*Ryd_to_eV, "eV")
-                print("The potential energy of the system is", en*Ryd_to_eV, "eV")
+                print("The total energy of the system is", en_total*Hart_to_eV, "eV")
+                print("The kinetic energy of the system is", ke_new*Hart_to_eV, "eV")
+                print("The potential energy of the system is", en*Hart_to_eV, "eV")
                 print("The temperature of the system is", T_new, "K")
                 print("The new coordinates are", coords_new/reallat.alat)
                 print("The new MSD is", msd_array[time_step])

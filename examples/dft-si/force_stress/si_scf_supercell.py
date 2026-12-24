@@ -100,39 +100,39 @@ out = scf(
 
 scf_converged, rho, l_wfn_kgrp, en = out
 
-initial_time = time.time()
-start_time = time.time()
-
-force_ewa=force_ewald(dftcomm=dftcomm,
-                      crystal=crystal,
-                      gspc=gwfn,
-                      gamma_only=False)
-
-start_time = time.time()
-force_loc=force_local(dftcomm=dftcomm,
-                      crystal=crystal,
-                      gspc=gwfn,
-                      rho=rho,
-                      gamma_only=False)
-
-##Calculation time of Non Local Forces
-start_time = time.time()
-force_nloc=force_nonloc(dftcomm=dftcomm,
-                          numbnd=numbnd,
-                          wavefun=l_wfn_kgrp,
-                          crystal=crystal,
-                          )
-
-start_time = time.time()
-
-print("N")
-print(force_nloc)
-print("L")
-print(force_loc)
-print("E")
-print(force_ewa)
-print("T")
-print(force_loc + force_nloc + force_ewa)
+# initial_time = time.time()
+# start_time = time.time()
+#
+# force_ewa=force_ewald(dftcomm=dftcomm,
+#                       crystal=crystal,
+#                       gspc=gwfn,
+#                       gamma_only=False)
+#
+# start_time = time.time()
+# force_loc=force_local(dftcomm=dftcomm,
+#                       crystal=crystal,
+#                       gspc=gwfn,
+#                       rho=rho,
+#                       gamma_only=False)
+#
+# ##Calculation time of Non Local Forces
+# start_time = time.time()
+# force_nloc=force_nonloc(dftcomm=dftcomm,
+#                           numbnd=numbnd,
+#                           wavefun=l_wfn_kgrp,
+#                           crystal=crystal,
+#                           )
+#
+# start_time = time.time()
+#
+# print("N")
+# print(force_nloc)
+# print("L")
+# print(force_loc)
+# print("E")
+# print(force_ewa)
+# print("T")
+# print(force_loc + force_nloc + force_ewa)
 
 force_total, force_norm=force(dftcomm=dftcomm,
                             numbnd=numbnd,
@@ -148,11 +148,7 @@ if comm_world.rank == 0:
     print("SCF Routine has exited")
     print(qtmlogger)
 
-final_time=time.time()
 
 # stress
-from qtm.pot.stress import stress
-stress(dftcomm, crystal, rho, numbnd, l_wfn_kgrp, verbose=True)
-
-if dftcomm.image_comm.rank==0:
-    print("Total time taken for the calculation", final_time-initial_time)
+# from qtm.pot.stress import stress
+# stress(dftcomm, crystal, rho, numbnd, l_wfn_kgrp, verbose=True)

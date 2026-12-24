@@ -189,15 +189,12 @@ def NVE_BEEMAN(dftcomm: DFTCommMod,
         ##Energy, acceleration in the previous step
         rho_md=rho_start
         en_prev, force_prev, rho_prev=compute_en_force(dftcomm, coords_cart_prev, rho_md)
-        force_prev*=RYDBERG
         accl_prev=force_prev.T/mass_all
         rho_md=rho_prev
         del force_prev, rho_prev
 
         ##Energy, acceleration in the current time step
         en_present, force_present, rho_present=compute_en_force(dftcomm, coords_cart_all, rho_md)
-          ##Energy and force are calculated in Rydberg units, convert these to Hartree units
-        force_present*=RYDBERG
         accl_present=force_present.T/mass_all  ## Calculating accelaration
         rho_md=rho_present
         vel_present=vel
@@ -226,8 +223,6 @@ def NVE_BEEMAN(dftcomm: DFTCommMod,
             del rho_md
             rho_md=rho_new
             del rho_new
-            ##Energy and force are calculated in Rydberg units, convert these to Hartree units
-            force_new*=RYDBERG
             acc_new=force_new.T/mass_all
 
             ##Corrector step

@@ -26,7 +26,7 @@ Output:
 - SCF convergence status and results.
 
 """
-from qtm.constants import RYDBERG
+from qtm.constants import RYDBERG, t_HART
 from qtm.lattice import RealLattice
 from qtm.crystal import BasisAtoms, Crystal
 from qtm.mpi.gspace import DistGSpace
@@ -124,72 +124,7 @@ T_init=300
 smear_typ='gauss'
 e_temp=1E-2 * RYDBERG
 occ_typ='smear'
-vel_init=np.array([
-    [-2.34750948e-04,  1.82331329e-04, -6.19270033e-05],
-    [ 3.63748441e-04, -2.87815496e-04,  5.40517365e-05],
-    [-5.05165158e-04,  1.78049563e-04,  9.38352961e-05],
-    [ 5.12264684e-04,  7.17466474e-04,  3.03161264e-04],
-    [ 4.53145733e-04, -1.85746395e-04, -2.39916694e-04],
-    [ 9.06840609e-05, -3.42811524e-05, -1.97946061e-04],
-    [ 4.13981671e-04, -3.87588446e-04, -6.63613668e-04],
-    [ 7.45518294e-05,  1.18854878e-04,  6.71739183e-05],
-    [ 1.38684327e-04, -3.22553183e-04,  3.11349468e-04],
-    [-5.10550434e-04, -1.91596313e-04,  2.25387106e-04],
-    [-1.99613229e-04, -1.13174222e-04,  1.87212996e-04],
-    [-6.22400908e-04, -9.97806001e-05,  3.28728913e-04],
-    [ 4.40218330e-04, -4.66622249e-05,  1.24021589e-04],
-    [-7.05563591e-04, -3.56000547e-04, -1.50592590e-04],
-    [-2.72046097e-04,  1.24704568e-04,  1.64648673e-04],
-    [ 5.82564772e-05,  3.09413316e-04,  1.01551189e-04],
-    [-4.62730546e-04, -9.51864670e-06, -4.84343084e-04],
-    [-8.76044635e-05,  2.50984893e-04, -1.57079885e-04],
-    [-2.23834220e-04,  2.87483039e-04,  1.53726345e-04],
-    [-1.38918835e-04,  1.45132682e-04, -5.63358807e-05],
-    [ 3.12550551e-04, -1.50889428e-04,  7.23809556e-04],
-    [ 1.49375054e-04,  3.86128059e-05, -9.43399260e-05],
-    [-2.18101558e-04,  8.37867603e-05,  2.38038500e-05],
-    [-6.91348733e-05,  3.09844747e-04, -1.14098488e-04],
-    [-1.48930410e-04, -2.64001790e-04,  4.87608181e-06],
-    [ 2.22984671e-04, -4.87332459e-05, -1.03114184e-05],
-    [-7.05569218e-05, -3.12384274e-04, -3.70256479e-04],
-    [-3.17962126e-04,  2.23999235e-04, -2.55229061e-04],
-    [-1.65387228e-04, -2.50323515e-04,  1.45774723e-04],
-    [ 3.85175297e-04, -5.53088282e-04,  1.92647473e-04],
-    [-3.90103159e-04, -1.14189081e-04,  4.09097102e-04],
-    [ 1.73325355e-04,  3.82902633e-04, -1.23066420e-04],
-    [ 2.90928947e-04,  4.70735841e-05, -1.01049527e-04],
-    [-3.54037296e-04, -3.07962101e-05,  1.70518996e-04],
-    [ 7.18929590e-05,  6.35114546e-05,  2.40382615e-05],
-    [ 1.64905462e-04, -1.86869209e-04, -4.65828002e-06],
-    [-4.06905765e-05, -2.40808994e-04,  1.69176475e-04],
-    [ 1.42299363e-05,  3.22396862e-04,  1.51752238e-04],
-    [ 8.88697946e-05, -1.73059268e-04, -1.89686436e-04],
-    [ 5.73104040e-05,  4.14151583e-05,  2.90122594e-04],
-    [-1.59947470e-04, -9.05486707e-05,  2.11963845e-04],
-    [-2.94399937e-04,  4.81312460e-04, -8.03242933e-05],
-    [ 2.50693908e-04,  3.28130349e-04,  2.14775050e-04],
-    [ 4.54556817e-04,  1.74207353e-04,  1.23843127e-04],
-    [ 4.77101969e-04, -8.28056243e-05,  2.98566868e-04],
-    [-9.45586515e-05,  5.12531225e-04, -2.66466457e-04],
-    [ 6.15684655e-05,  9.02169311e-05, -1.08419484e-04],
-    [ 5.83968394e-05, -5.09424214e-04, -1.96786637e-04],
-    [-6.68246906e-05, -8.85716697e-05,  6.45388956e-04],
-    [ 2.48480487e-04, -2.34578916e-04, -2.23260684e-04],
-    [ 2.14638409e-05,  1.33137599e-04,  2.22307171e-05],
-    [-1.01534449e-04, -2.63264330e-04,  1.81070813e-04],
-    [ 2.92445000e-04,  1.97821542e-04, -4.17701643e-04],
-    [ 4.30100938e-04, -2.90598277e-05,  9.27063261e-05],
-    [-3.62600555e-04, -3.15790333e-04,  3.30797634e-04],
-    [ 2.51765726e-04,  1.30565729e-04, -1.02216739e-04],
-    [-2.12512145e-04,  1.89058704e-04, -6.93907977e-05],
-    [-1.78396193e-06, -2.91304174e-04,  2.85471540e-04],
-    [-5.53589616e-05, -2.92804105e-04, -2.70111523e-04],
-    [ 2.46521022e-04, -1.35057704e-04,  1.38470036e-04],
-    [-3.38005511e-04, -6.97214539e-05,  3.74961461e-04],
-    [ 7.66632343e-05, -5.35226323e-04, -6.05655092e-04],
-    [ 4.53362845e-05,  4.39629074e-04, -3.06132268e-04],
-    [-7.09185577e-05, -2.52966849e-04, -2.69036977e-04]
-])
+vel_init = None  # random velocities, rescaled by the MD driver to T_init
 
 
 smear_print=1 if smear_typ=='gauss' else 0
@@ -233,9 +168,7 @@ out = NVE_MD(dftcomm, crystal, max_t, dt, T_init, vel_init, kpts, grho, gwfn, ec
 coords, time_MD, temperature, energy, msd, vacf, vel, RDF_data= out
 
 
-au_to_ps=0.0241888426*1e-3
-# Convert time to picosecond
-time_MD*=dt*au_to_ps
+time_MD = time_MD * t_HART * 1e12  # time_MD is in Hartree atomic time units; convert to ps
 
 r, g_r=RDist(crystal, coords, rmax, 1000)
 plt.figure()
@@ -254,7 +187,7 @@ print("Approx time per iteration", (final_time-initial_time)/steps)
 
 ##PLotting the Temperature
 plt.plot(time_MD, temperature)
-plt.xlabel('Time')
+plt.xlabel('Time (ps)')
 plt.ylabel('Temperature')
 plt.title('Temperature vs Time')
 plt.legend(f"each time step represents {dt} atomic units")
@@ -264,7 +197,7 @@ plt.savefig('Temperature_vs_Time_big.png')
 ##new plot
 plt.figure()
 plt.plot(time_MD, energy)
-plt.xlabel('Time')
+plt.xlabel('Time (ps)')
 plt.ylabel('Energy')
 plt.title('Total Energy vs Time')
 plt.legend(f"each time step represents {dt} atomic units")
@@ -273,7 +206,7 @@ plt.savefig('Energy_vs_Time_big.png')
 ##Plotting the MSD
 plt.figure()
 plt.plot(time_MD, msd)
-plt.xlabel('Time')
+plt.xlabel('Time (ps)')
 plt.ylabel('MSD')
 plt.title('Mean Square Displacement vs Time')
 plt.legend(f"each time step represents {dt} atomic units")
@@ -282,7 +215,7 @@ plt.savefig('MSD_vs_Time_big.png')
 ##Plotting the VACF
 plt.figure()
 plt.plot(time_MD, vacf)
-plt.xlabel('Time')
+plt.xlabel('Time (ps)')
 plt.ylabel('VACF')
 plt.title('Velocity Autocorrelation Function vs Time')
 plt.legend(f"each time step represents {dt} atomic units")

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from qtm.constants import RYDBERG, BOLTZMANN_RYD, M_NUC_RYD
+from qtm.constants import RYDBERG, BOLTZMANN_HART, M_NUC_HART, ELECTRONVOLT
 from qtm.crystal import BasisAtoms, Crystal
 
 from qtm import qtmconfig
@@ -23,6 +23,8 @@ from qtm.utils.rdist import RDist
 from qtm.MD.common import EnergyData, IterPrinter, WfnInit, comm_world
 
 ## Max_t is the maximum time that can be elapsed, dt is the time steps, and the T_init is the initial temperature of the system.
+## All quantities are in Hartree atomic units: time in hbar/Hartree (~0.0242 fs), velocities in
+## Bohr per that time, energies in Hartree, nu in 1/(Hartree time); T_init in Kelvin.
 ##If store_var is set to true then, the variables like energy and temperature are stored and
 # these can be plotted with respect to time if is_plot is set to true
 def Andersen_MD(dftcomm: DFTCommMod,
@@ -62,8 +64,8 @@ def Andersen_MD(dftcomm: DFTCommMod,
         num_in_types=np.array([sp.numatoms for sp in l_atoms])
         ppdat_cryst=np.array([sp.ppdata for sp in l_atoms])
         label_cryst=np.array([sp.label for sp in l_atoms])
-        mass_cryst=np.array([sp.mass for sp in l_atoms])*M_NUC_RYD
-        mass_all=np.repeat([sp.mass for sp in l_atoms], [sp.numatoms for sp in l_atoms])*M_NUC_RYD
+        mass_cryst=np.array([sp.mass for sp in l_atoms])*M_NUC_HART
+        mass_all=np.repeat([sp.mass for sp in l_atoms], [sp.numatoms for sp in l_atoms])*M_NUC_HART
         num_typ = len(l_atoms)
         reallat=crystal.reallat
         coords_cart_all = np.concatenate([sp.r_cart for sp in l_atoms], axis =1).T
@@ -92,7 +94,7 @@ def Andersen_MD(dftcomm: DFTCommMod,
             ke_init=0.5*np.sum(mass_all*vel.T**2)
             del momentum, momentum_T
             ##Calculate the temperature
-            T=2*ke_init/(3*tot_num*BOLTZMANN_RYD)
+            T=2*ke_init/(3*tot_num*BOLTZMANN_HART)
 
             print("Initially the temperature from the random velocities are", T, "K")
 
@@ -181,8 +183,7 @@ def Andersen_MD(dftcomm: DFTCommMod,
                                     gamma_only=False,
                                     verbosity=False)[0]
 
-                energy=en.total/RYDBERG
-            return energy, force_itr, rho, l_wfn_kgrp
+            return en.total, force_itr, rho, l_wfn_kgrp
 
         #Initial configuration of the system
         en, force_coord, rho, wfn_in=compute_en_force(dftcomm, coords_cart_all, rho_start, wfn=wfn_init)
@@ -217,7 +218,7 @@ def Andersen_MD(dftcomm: DFTCommMod,
             coords_cart_all=coords_new
 
             ###Application of the Andersen Thermostat
-            kT=T_init*BOLTZMANN_RYD
+            kT=T_init*BOLTZMANN_HART
 
             del accelaration, coords_new, force_coord_new
 
@@ -228,7 +229,7 @@ def Andersen_MD(dftcomm: DFTCommMod,
                     b=np.random.rand()
                     if b <prob:
                         sigma=np.sqrt(kT/mass_all[atom])
-                        vel[atom]=np.random.normal(0, sigma, 3) ##This is in SI units
+                        vel[atom]=np.random.normal(0, sigma, 3)
             comm.Bcast(vel)
 
             ##Make the center of Mass stationary
@@ -245,14 +246,14 @@ def Andersen_MD(dftcomm: DFTCommMod,
             #Calculating the total energy and Temperature
             ke=0.5*np.sum(mass_all*vel.T**2)
             en_total=en_new+ke
-            T_new=2*ke/(3*tot_num*BOLTZMANN_RYD)
+            T_new=2*ke/(3*tot_num*BOLTZMANN_HART)
 
             time_step=int(time/dt)
-            Ryd_to_eV=27.211386245988/2
+            Hart_to_eV=1/ELECTRONVOLT
             time_array[time_step]=time
-            energy_array[time_step]=en_total*Ryd_to_eV
-            ke_array[time_step]=ke*Ryd_to_eV
-            pe_array[time_step]=en_new*Ryd_to_eV
+            energy_array[time_step]=en_total*Hart_to_eV
+            ke_array[time_step]=ke*Hart_to_eV
+            pe_array[time_step]=en_new*Hart_to_eV
             temperature_array[time_step]=T_new
             msd_array[time_step]=msd
 
@@ -262,9 +263,9 @@ def Andersen_MD(dftcomm: DFTCommMod,
             Rdist_array.append(rdist_in)
 
             if dftcomm.image_comm.rank==0:
-                print("The total energy of the system is", en_total*Ryd_to_eV, "eV")
-                print("The kinetic energy of the system is", ke*Ryd_to_eV, "eV")
-                print("The potential energy of the system is", en*Ryd_to_eV, "eV")
+                print("The total energy of the system is", en_total*Hart_to_eV, "eV")
+                print("The kinetic energy of the system is", ke*Hart_to_eV, "eV")
+                print("The potential energy of the system is", en_new*Hart_to_eV, "eV")
                 print("The temperature of the system is", T_new, "K")
                 print("The new coordinates are", coords_cart_all/reallat.alat)
                 print("The new MSD is", msd_array[time_step])

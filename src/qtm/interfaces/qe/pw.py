@@ -161,4 +161,38 @@ if __name__ == "__main__":
         else:
             print("SCF has NOT converged")
 
+    # -----Forces (enabled by 'tprnfor', as in QE)-----
+    if pwin.control.tprnfor:
+        from qtm.pot.force import force
+
+        # Forces are returned in Rydberg atomic units (Ry/Bohr), same as QE
+        force_total, force_norm = force(
+            dftcomm=dftcomm,
+            numbnd=numbnd,
+            wavefun=l_wfn_kgrp,
+            crystal=crystal,
+            gspc=gwfn,
+            rho=rho,
+            gamma_only=False,
+            verbosity=pwin.control.verbosity == "high",
+        )
+
+        if comm_world.rank == 0:
+            print()
+            print("     Forces acting on atoms (cartesian axes, Ry/au):")
+            print()
+            iat = 0
+            for ityp, atom_type in enumerate(crystal.l_atoms):
+                for _ in range(atom_type.numatoms):
+                    fx, fy, fz = force_total[iat]
+                    print(
+                        f"     atom {iat + 1:4d} type {ityp + 1:2d}   force = "
+                        f"{fx:14.8f}{fy:14.8f}{fz:14.8f}"
+                    )
+                    iat += 1
+            print()
+            print(f"     Total force = {force_norm:12.6f}")
+            print()
+
+    if comm_world.rank == 0:
         print(qtmlogger)

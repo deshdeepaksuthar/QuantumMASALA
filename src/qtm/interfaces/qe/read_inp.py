@@ -12,6 +12,7 @@ class Control(NamedTuple):
     max_seconds: float = 1e7
     disk_io: str = "low"
     pseudo_dir: str = "./"
+    tprnfor: bool = False
 
 
 class System(NamedTuple):
@@ -170,9 +171,9 @@ class PWscfIn(NamedTuple):
                                 typ_ = typ_.__args__[0]
                             # Fortran Booleans
                             if typ_ is bool:
-                                if val_ == ".true":
+                                if val_ in (".true.", ".true", ".t.", "true", "t"):
                                     val_ = True
-                                elif val_ == ".false":
+                                elif val_ in (".false.", ".false", ".f.", "false", "f"):
                                     val_ = False
                                 else:
                                     raise ValueError(f"Cannot parse '{val_}' to bool")

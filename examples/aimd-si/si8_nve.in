@@ -1,0 +1,38 @@
+! NVE MD of 8-atom cubic Si, atoms displaced from their sites and starting at rest:
+! deterministic, so pw.x and QuantumMASALA can be compared step by step.
+! Run with pw.x or with QuantumMASALA (src/qtm/interfaces/qe/pw.py); see run_md.sh.
+&control
+    calculation = 'md'
+    prefix = 'si8_nve'
+    pseudo_dir = './'
+    outdir = './tmp/'
+    nstep = 50
+    dt = 20.0              ! Rydberg atomic time units (~0.97 fs)
+    tprnfor = .true.
+/
+&system
+    ibrav = 1, celldm(1) = 10.2612, nat = 8, ntyp = 1,
+    ecutwfc = 25.0         ! ecutrho = 4*ecutwfc (default in both codes)
+    occupations = 'fixed'
+/
+&electrons
+    conv_thr = 1.0d-10
+    mixing_beta = 0.7
+/
+&ions
+    ion_dynamics = 'verlet'
+    ion_temperature = 'not_controlled'
+/
+ATOMIC_SPECIES
+Si  28.086  Si_ONCV_PBE-1.2.upf
+ATOMIC_POSITIONS bohr
+Si    0.0375286400   0.1191641403   0.0827057071
+Si    5.0481621570   5.0706498855   0.1120660336
+Si   -0.1484204086   5.2269685255   5.2197208286
+Si    5.1209804859  -0.0590902720   5.0641276836
+Si    2.4917608763   2.5488228918   2.5666644777
+Si    2.5813492056   7.8445500850   7.7836985758
+Si    7.7325537688   2.7119880443   7.6104926095
+Si    7.5939636102   7.7296618813   2.4284826024
+K_POINTS automatic
+2 2 2 0 0 0

@@ -13,6 +13,12 @@ class Control(NamedTuple):
     disk_io: str = "low"
     pseudo_dir: str = "./"
     tprnfor: bool = False
+    # ionic steps ('relax', 'md'); QE units: dt in Rydberg atomic time
+    # (= 2 Hartree time units), thresholds in Ry and Ry/Bohr
+    nstep: Optional[int] = None
+    dt: float = 20.0
+    etot_conv_thr: float = 1e-4
+    forc_conv_thr: float = 1e-3
 
 
 class System(NamedTuple):
@@ -64,7 +70,15 @@ class Electrons(NamedTuple):
 
 
 class Ions(NamedTuple):
-    pass
+    ion_dynamics: Optional[str] = None  # 'bfgs' for relax, 'verlet' for md
+    ion_temperature: str = "not_controlled"
+    tempw: float = 300.0
+    nraise: int = 1
+    trust_radius_max: float = 0.8
+    # Accepted for compatibility with QE inputs; not used: the previous
+    # step's density and wavefunctions are always the next starting guess.
+    pot_extrapolation: str = "atomic"
+    wfc_extrapolation: str = "none"
 
 
 class Cell(NamedTuple):
@@ -77,6 +91,21 @@ class FCP(NamedTuple):
 
 class RISM(NamedTuple):
     pass
+
+
+def _strip_comment(line: str) -> str:
+    """Drop a Fortran-style comment ('!' or '#' outside quotes) and surrounding
+    whitespace, as pw.x does."""
+    quote = None
+    for i, ch in enumerate(line):
+        if quote:
+            if ch == quote:
+                quote = None
+        elif ch in "'\"":
+            quote = ch
+        elif ch in "!#":
+            return line[:i].strip()
+    return line.strip()
 
 
 class PWscfIn(NamedTuple):
@@ -113,10 +142,9 @@ class PWscfIn(NamedTuple):
             if iline >= numlines:
                 return ""
 
+            line_ = _strip_comment(text[iline])
             if not case_sensitive_:
-                line_ = text[iline].lower().strip()
-            else:
-                line_ = text[iline].strip()
+                line_ = line_.lower()
             iline += 1
             return line_
 
@@ -140,8 +168,8 @@ class PWscfIn(NamedTuple):
                 data = {}
                 while True:
                     line = read_line().rstrip(",")
-                    # Discard Comments
-                    if line.lstrip()[0] in ["!", "#"]:
+                    # Skip blank and comment-only lines (comments are already stripped)
+                    if line == "":
                         continue
                     # Namelist ends when line starts with '/'
                     elif line.lstrip()[0] == "/":

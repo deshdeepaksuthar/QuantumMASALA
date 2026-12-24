@@ -56,7 +56,8 @@ RYDBERG = RYDBERG_HART
 
 ##Units used in Stresses
 AU_GPA= HARTREE_SI/BOHR_SI**3/1e9
-RY_KBAR=10*AU_GPA/2
+HA_KBAR=10*AU_GPA  #: Hartree/Bohr^3 in kbar
+RY_KBAR=HA_KBAR/2  #: Rydberg/Bohr^3 in kbar
 
 
 ##Units used in Molecular Dynamics

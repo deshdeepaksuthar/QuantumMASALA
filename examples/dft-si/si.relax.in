@@ -1,0 +1,25 @@
+&control
+    prefix='silicon',
+    calculation = 'relax'
+    pseudo_dir='./',
+    outdir='./tempdir/',
+/
+&system
+    ibrav=  2, celldm(1) =10.200, nat=  2, ntyp= 1,
+    ecutwfc = 25.0
+    occupations='fixed',
+/
+&electrons
+ conv_thr=1D-10,
+/
+&ions
+ ion_dynamics='bfgs'
+/
+ATOMIC_SPECIES
+  Si  28.086  Si_ONCV_PBE-1.2.upf
+ATOMIC_POSITIONS crystal
+Si 0.875 0.875 0.875
+Si 0.10 0.125 0.14
+
+K_POINTS automatic
+2 2 2 0 0 0

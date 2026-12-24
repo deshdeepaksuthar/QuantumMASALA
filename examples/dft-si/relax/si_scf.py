@@ -11,7 +11,7 @@ from qtm.dft import DFTCommMod, scf
 from qtm.io_utils.dft_printers import print_eigenvalues, print_scf_status, silent_printer
 
 from qtm.logger import qtmlogger
-from qtm.relax import relax
+from qtm.MD import ion_dynamics, BFGS
 
 # qtmconfig.fft_backend = "mkl_fft"
 
@@ -63,28 +63,19 @@ conv_thr = 1e-8 * RYDBERG
 diago_thr_init = 1e-2 * RYDBERG
 
 
-tot_num = np.sum([sp.numatoms for sp in crystal.l_atoms])
-constraint=np.ones(tot_num)
 smear_typ = 'gauss'
 e_temp = 1E-2 * RYDBERG
-out = relax(dftcomm=dftcomm,
-            constraint=constraint,
-            crystal=crystal,
-            kgrid=mpgrid_shape,
-            kshift=mpgrid_shift ,
-            ecut_wfn=ecut_wfn,
-            numbnd=numbnd,
-            is_spin=False,
-            is_noncolin=False,
-            use_symm=True,
-            symm_rho=True,
-            rho_start=None,
-            occ_typ='smear',
-            mix_beta=0.7,
-            conv_thr=conv_thr, diago_thr_init=diago_thr_init,
-            iter_printer=silent_printer)
-            # iter_printer=print_scf_status)
+res = ion_dynamics(dftcomm, crystal, BFGS(fmax=5e-4), 100,
+                   kpts, grho, gwfn, numbnd,
+                   is_spin=False, is_noncolin=False,
+                   symm_rho=True,
+                   occ_typ='smear',
+                   smear_typ=smear_typ,
+                   e_temp=e_temp,
+                   mix_beta=0.7,
+                   conv_thr=conv_thr, diago_thr_init=diago_thr_init,
+                   iter_printer=silent_printer)
 
-cryst_final, en_final=out
+cryst_final, en_final = res.crystal, res.energy_pot[-1]
 
 print("cryst_final", [sp.r_alat for sp in cryst_final.l_atoms])

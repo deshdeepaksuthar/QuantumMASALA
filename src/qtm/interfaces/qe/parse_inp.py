@@ -58,13 +58,77 @@ def gen_grid_shape(latvec: np.ndarray, ecutwfc: float):
     return tuple(n_new)
 
 
+def crystal_to_input_order(pwin: PWscfIn) -> np.ndarray:
+    """``idx[k]`` is the ATOMIC_POSITIONS line (0-based) of atom ``k`` of the
+    crystal built by ``parse_inp``, which groups atoms by species in the order
+    of ATOMIC_SPECIES. ``x_input[idx] = x_crystal`` restores the input order."""
+    rows = pwin.atomic_positions[1]
+    return np.array([i for label, *_ in pwin.atomic_species[1]
+                     for i, row in enumerate(rows) if row[0] == label])
+
+
+def fixed_components(pwin: PWscfIn) -> np.ndarray | None:
+    """The ``if_pos`` flags of card ATOMIC_POSITIONS as a (nat, 3) bool mask,
+    True where a coordinate is held fixed (if_pos = 0), with atoms in the
+    order of the crystal built by ``parse_inp`` (grouped by species in the
+    order of ATOMIC_SPECIES). None if no coordinate is fixed."""
+    rows = pwin.atomic_positions[1]
+    mask = []
+    for label, *_ in pwin.atomic_species[1]:
+        for row in rows:
+            if row[0] != label:
+                continue
+            flags = row[4:]
+            if len(flags) not in (0, 3):
+                raise ValueError(
+                    f"ATOMIC_POSITIONS line for '{label}' must have 0 or 3 if_pos "
+                    f"flags after the coordinates; got {len(flags)}"
+                )
+            try:
+                if_pos = [int(f) for f in flags] if flags else [1, 1, 1]
+            except ValueError:
+                raise ValueError(f"if_pos flags must be 0 or 1; got {flags}") from None
+            if any(f not in (0, 1) for f in if_pos):
+                raise ValueError(f"if_pos flags must be 0 or 1; got {flags}")
+            mask.append([f == 0 for f in if_pos])
+    mask = np.array(mask, dtype=bool)
+    return mask if mask.any() else None
+
+
 def parse_inp(pwin: PWscfIn):
     electrons = pwin.electrons
 
     # Validating Namelist 'CONTROL'
-    allowed = ["scf", "nscf", "bands"]
+    allowed = ["scf", "nscf", "bands", "relax", "md"]
     if pwin.control.calculation not in allowed:
         raise_err("calculation", pwin.control.calculation, allowed)
+
+    # Validating Namelist 'IONS' (used by 'relax' and 'md')
+    calculation = pwin.control.calculation
+    ions = pwin.ions
+    if calculation in ("relax", "md"):
+        if pwin.control.nstep is not None and pwin.control.nstep < 0:
+            raise_err("nstep", pwin.control.nstep, "any non-negative integer")
+        if calculation == "relax":
+            allowed = ["bfgs", "fire"]
+            default = "bfgs"
+        else:
+            allowed = ["verlet", "beeman"]
+            default = "verlet"
+            if pwin.control.dt <= 0:
+                raise_err("dt", pwin.control.dt, "any positive float")
+        if ions.ion_dynamics is not None and ions.ion_dynamics not in allowed:
+            raise_err("ion_dynamics", ions.ion_dynamics, allowed)
+        if ions.ion_dynamics is None:
+            pwin = pwin._replace(ions=ions._replace(ion_dynamics=default))
+        if calculation == "md":
+            allowed = ["not_controlled", "initial", "andersen"]
+            if ions.ion_temperature not in allowed:
+                raise_err("ion_temperature", ions.ion_temperature, allowed)
+            if ions.ion_temperature == "andersen" and ions.nraise <= 0:
+                raise_err("nraise", ions.nraise, "any positive integer")
+            if ions.ion_temperature != "not_controlled" and ions.tempw < 0:
+                raise_err("tempw", ions.tempw, "any non-negative float")
 
     allowed = ["high", "low"]
     if pwin.control.verbosity not in allowed:
@@ -145,9 +209,10 @@ def parse_inp(pwin: PWscfIn):
         l_sp[label] = [mass, ppdata, []]
 
     for iat in range(pwin.system.nat):
+        # columns 4-6, if present, are the if_pos flags (see fixed_components)
         label, coords = (
             pwin.atomic_positions[1][iat][0],
-            pwin.atomic_positions[1][iat][1:],
+            pwin.atomic_positions[1][iat][1:4],
         )
         if label not in l_sp:
             raise ValueError(f"species '{label}' not specified in 'ATOMIC_SPECIES'")
@@ -351,8 +416,11 @@ def parse_inp(pwin: PWscfIn):
                 f"invalid parameter list for generating k-points in 'automatic. Got {mpmesh_params}"
                 "Expected: 3 positive integers (grid shape) followed by 3 booleans (shifts)"
             )
+        # In MD the atoms leave the symmetric positions, so the k-points must
+        # not be reduced with the symmetry of the starting structure.
+        use_symm = not pwin.system.nosym and pwin.control.calculation != "md"
         kpts = gen_monkhorst_pack_grid(
-            cryst, grid_shape, shifts, not pwin.system.nosym, not pwin.system.noinv
+            cryst, grid_shape, shifts, use_symm, not pwin.system.noinv
         )
     else:
         kpts = [

@@ -12,7 +12,8 @@ from qtm.dft import DFTCommMod, scf
 from qtm.io_utils.dft_printers import print_eigenvalues, print_scf_status, silent_printer
 
 from qtm.logger import qtmlogger
-from qtm.MD import Andersen_MD
+from qtm.MD import ion_dynamics, VelocityVerlet, Andersen
+from qtm.utils import msd as get_msd, vacf as get_vacf, rdf
 
 # qtmconfig.fft_backend = "mkl_fft"
 
@@ -73,12 +74,15 @@ rmax = np.array([0.5, 0.5, 0.5])
 
 vel_init = None
 
-out = Andersen_MD(dftcomm, crystal, max_t, dt, T_init, vel_init,
-                  nu, kpts, grho, gwfn, ecut_wfn, numbnd,
-                  is_spin=False, is_noncolin=False,
+res = ion_dynamics(dftcomm, crystal, Andersen(dt=dt, temperature=T_init, nu=nu),
+                  steps, kpts, grho, gwfn, numbnd,
+                  is_spin=False, is_noncolin=False, vel_init=vel_init,
                   occ_typ='fixed',
-                  )
-coords, time_MD, temperature, energy, ke, pe, msd, vel, RDF_data = out
+)
+coords, vel = res.coords[-1], res.vel[-1]
+time_MD, temperature = res.time, res.temperature
+ke, pe, energy = res.energy_kin, res.energy_pot, res.energy_tot
+msd = get_msd(res.coords)
 # print(out)
 """
 datadir = "dat-andersen"
@@ -129,14 +133,14 @@ np.savetxt(f"{datadir}/temperature_big_{nu}.txt", temperature)
 np.savetxt(f"{datadir}/energy_big_{nu}.txt", energy)
 np.savetxt(f"{datadir}/msd_big_{nu}.txt", msd)
 
-tot_atom=coords.shape[1]
+tot_atom=coords.shape[0]
 with open(f"{datadir}/final_output_{nu}.txt", "w") as f:
     f.write(f"Final coordinates:\n")
     for i in range(tot_atom):
-         f.write(f"Atom {i+1}: {coords[:, i]}\n")
+         f.write(f"Atom {i+1}: {coords[i]}\n")
     f.write(f"Final velocities:\n")
     for i in range(tot_atom):
-        f.write(f"Atom {i+1}: {vel[:, i]}\n")
+        f.write(f"Atom {i+1}: {vel[i]}\n")
 
 
 print("SCF Routine has exited")

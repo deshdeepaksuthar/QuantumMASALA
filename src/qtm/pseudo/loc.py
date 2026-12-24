@@ -9,7 +9,7 @@ from qtm.gspace import GSpace
 from qtm.containers import get_FieldG, FieldGType
 from .upf import UPFv2Data
 
-from qtm.constants import PI, RYDBERG, ELECTRON_RYD
+from qtm.constants import PI
 
 from qtm.config import NDArray
 from qtm.msg_format import type_mismatch_msg
@@ -243,6 +243,8 @@ def _dsph2pw(r: NDArray, r_ab: NDArray, f_times_r2: NDArray, g: NDArray):
 
 
 def loc_generate_dpot(sp: BasisAtoms, grho: GSpace) -> FieldGType:
+    """Derivative of the local potential with respect to |G|^2 (per species,
+    without structure factor), in Hartree atomic units; used by the local stress."""
     _check_args(sp, grho)
 
     upfdata: UPFv2Data = sp.ppdata
@@ -270,11 +272,10 @@ def loc_generate_dpot(sp: BasisAtoms, grho: GSpace) -> FieldGType:
 
     f_times_r2 = np.empty((1, len(r)), dtype='f8')
     f_times_r2[0] = (vloc * r + valence* erf(r))*r
-    f_times_r2[0]/=RYDBERG
 
     f_g = _dsph2pw(r, r_ab, f_times_r2, g_norm)
     with np.errstate(divide='ignore'):
-        dv_ion.data[:] = 0.5*f_g[0]/g_norm + valence * ELECTRON_RYD**2 * np.exp(-g_norm2 / 4) * (1+g_norm2/4)/ g_norm2**2
+        dv_ion.data[:] = 0.5*f_g[0]/g_norm + valence * np.exp(-g_norm2 / 4) * (1+g_norm2/4)/ g_norm2**2
     if grho.has_g0:
         dv_ion.data[0] = 0
 

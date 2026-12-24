@@ -1,7 +1,6 @@
 import numpy as np
 from qtm.crystal import Crystal
 from qtm.pseudo.nloc import NonlocGenerator
-from qtm.constants import RYDBERG_HART, RY_KBAR
 from qtm.config import NDArray
 from qtm.dft import DFTCommMod
 from qtm.mpi import scatter_slice
@@ -13,6 +12,7 @@ def stress_nl(dftcomm:DFTCommMod,
                     numbnd:int,
                     wavefun:tuple,
                    ) -> NDArray:
+    """Nonlocal pseudopotential stress tensor, shape (3, 3), in Hartree/Bohr^3."""
     assert isinstance(numbnd, int)
     with dftcomm.kgrp_intra as comm:
         if dftcomm.pwgrp_intra is None: band_slice=scatter_slice(numbnd, comm.size, comm.rank)
@@ -56,7 +56,7 @@ def stress_nl(dftcomm:DFTCommMod,
                 dy_vkbz=dy_vkbz.data
                 dy_vkb=np.array([dy_vkbx, dy_vkby, dy_vkbz])
 
-                dij_sp=dij/RYDBERG_HART
+                dij_sp=dij
 
                 ## Calculation of the Diagonal Terms
                 betaPsi=np.conj(vkb)@evc_data
@@ -100,4 +100,4 @@ def stress_nl(dftcomm:DFTCommMod,
     stress_nl/=omega
     stress_nl=np.real(stress_nl)
     stress_nl=crystal.symm.symmetrize_matrix(stress_nl)
-    return stress_nl*RY_KBAR
+    return stress_nl

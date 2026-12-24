@@ -2,12 +2,13 @@ import numpy as np
 
 from qtm.gspace.gspc import GSpace
 from qtm.containers.field import FieldGType
-from qtm.constants import  ELECTRON_RYD, PI, RY_KBAR
+from qtm.constants import PI
 from qtm.dft import DFTCommMod
 
 def stress_hartree(dftcomm:DFTCommMod,
                 rho:FieldGType,
                gamma_only:bool=False):
+    """Hartree stress tensor, shape (3, 3), in Hartree/Bohr^3."""
 
     ## Extracting the g space characteristics
     gspc = rho.gspc
@@ -22,7 +23,7 @@ def stress_hartree(dftcomm:DFTCommMod,
     rho = rho[mask]
 
     ##Constants
-    _4pi = 4*PI*ELECTRON_RYD**2
+    _4pi = 4*PI
 
     g_tensor = 2*np.einsum("ij, ik->ijk", cart_g.T, cart_g.T)/(norm2.reshape(-1,1,1))-[np.eye(3)]*gnum
     g_tensor *= ((np.abs(rho)**2/norm2).reshape(-1,1,1))
@@ -32,4 +33,4 @@ def stress_hartree(dftcomm:DFTCommMod,
     stress_har *= -_4pi*fac
     if dftcomm.pwgrp_intra is not None:
         stress_har = dftcomm.pwgrp_intra.allreduce(stress_har)
-    return stress_har*RY_KBAR
+    return stress_har

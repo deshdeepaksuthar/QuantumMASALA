@@ -3,7 +3,7 @@ import numpy as np
 
 from qtm.crystal import Crystal
 from qtm.gspace import GSpace
-from qtm.constants import ELECTRON_RYD, PI, RY_KBAR
+from qtm.constants import PI
 from qtm.dft import DFTCommMod
 from qtm.pot.ewald_rvecs import transgen, rgen
 
@@ -15,21 +15,7 @@ def stress_ewald(
         crystal: Crystal,
         gspc: GSpace,
         gamma_only: bool = False) -> np.ndarray:
-    """This code implements ewald forces given the crystal structure and Gspace.
-
-        Input:
-        crystal: The crystal structure of the substance. Type crystal
-        gspc: The G space characteristics. Type GSpace
-
-
-        Note: Quantum Espresso uses alat units. Quantum MASALA uses cryst units.
-
-
-        Output:
-        An array of shape (3, numatom) depicting ewald forces acting on each atom.
-        numatom being the number of atoms in the crystal.
-
-        Primvec of Gspc.recilat: The columns represent the reciprocal lattice vectors"""
+    """Ewald (ion-ion) stress tensor, shape (3, 3), in Hartree/Bohr^3."""
     # getting the characteristic of the g_vectors:
     norm2=gspc.g_norm2
     mask=norm2>1e-10
@@ -73,14 +59,14 @@ def stress_ewald(
     rho_star2 = (np.abs(str_fac)/omega)**2
     g_quant=np.exp(-gg_nonzero / 4 / alpha) / gg_nonzero
     sewald =rho_star2*g_quant
-    sewald*=2*PI*fact*ELECTRON_RYD**2
+    sewald*=2*PI*fact
     g_tensor=2*np.einsum('ij, ik->ijk', gcart_nonzero.T, gcart_nonzero.T)
     g_tensor*=((gg_nonzero/(4*alpha)+1)/gg_nonzero*sewald).reshape(-1,1,1)
     S_L=-np.sum(g_tensor, axis=0)
     if dftcomm.pwgrp_intra!=None: S_L=dftcomm.pwgrp_intra.allreduce(S_L)
 
     total_charge=np.sum(valence_all)
-    s_self= PI/(2*alpha)*ELECTRON_RYD**2*(total_charge/omega)**2
+    s_self= PI/(2*alpha)*(total_charge/omega)**2
 
     sewald = np.sum(sewald)
     if dftcomm.pwgrp_intra!=None: sewald=dftcomm.pwgrp_intra.allreduce(sewald)
@@ -109,10 +95,10 @@ def stress_ewald(
             r, r_norm, vec_num = rgenerate
             rr=r_norm*alat
             r_tensor=np.einsum('ij, ik-> ijk', r.T, r.T)*alat**2
-            fact = -2*valence_all[atom1] * valence_all[atom2] /(2*omega) *(
+            fact = -valence_all[atom1] * valence_all[atom2] /(2*omega) *(
                             scipy.special.erfc(eta * rr) / rr + 2 * eta / np.sqrt(PI) * np.exp(-eta ** 2 * rr ** 2)) / rr ** 2 
             rr_nonzero=np.where(rr>1e-5)
             r_tensor[rr_nonzero]*=fact[rr_nonzero].reshape(-1,1,1)
             S_S-=np.sum(r_tensor, axis=0)
     Stress = S_S + S_L
-    return Stress*RY_KBAR
+    return Stress

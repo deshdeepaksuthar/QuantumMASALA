@@ -11,7 +11,8 @@ from qtm.gspace import GSpace
 from qtm.mpi import QTMComm
 from qtm.dft import DFTCommMod, scf
 from qtm.pot.force import force, force_ewald, force_local, force_nonloc
-from qtm.MD import Andersen_MD
+from qtm.MD import ion_dynamics, VelocityVerlet, Andersen
+from qtm.utils import msd as get_msd, vacf as get_vacf, rdf
 from qtm.utils import RDist
 
 from qtm.io_utils.dft_printers import print_scf_status
@@ -120,35 +121,43 @@ if dftcomm.image_comm.rank==0:
     print("\nnumbnd=", numbnd)
     print("\ninitialtemp=", T_init)
 
-rmax=np.array([0.5, 0.5, 0.5])
-r, g_r=RDist(crystal, r_cart_supercell, rmax, 1000)
-plt.figure()
-plt.plot(r, g_r)
-plt.xlabel('Distance (Bohr)')
-plt.ylabel('g(r)')
-plt.title('Radial Distribution Function')
-plt.legend(f"each time step represents {dt} atomic units")
-plt.savefig('RDF_initial.png')
+# rmax=np.array([0.5, 0.5, 0.5])
+# r, g_r=RDist(crystal, r_cart_supercell, rmax, 1000)
+# plt.figure()
+# plt.plot(r, g_r)
+# plt.xlabel('Distance (Bohr)')
+# plt.ylabel('g(r)')
+# plt.title('Radial Distribution Function')
+# plt.legend(f"each time step represents {dt} atomic units")
+# plt.savefig('RDF_initial.png')
 # -----Running SCF calculation-----
 
 from time import perf_counter
 
 initial_time=perf_counter()
 
-out = Andersen_MD(dftcomm, crystal, max_t, dt, T_init, vel_init, nu, kpts, grho, gwfn, ecut_wfn,
-          numbnd, is_spin=False, is_noncolin=False,
-          symm_rho=False, rho_start=None, occ_typ='smear',
-            smear_typ='gauss', e_temp=1E-2 * RYDBERG,
-          conv_thr=conv_thr, diago_thr_init=diago_thr_init,
-          iter_printer=print_scf_status)
+res = ion_dynamics(dftcomm, crystal, Andersen(dt=dt, temperature=T_init, nu=nu),
+                  steps, kpts, grho, gwfn, numbnd,
+                  is_spin=False, is_noncolin=False, vel_init=vel_init,
+                  symm_rho=False,
+                  rho_start=None,
+                  occ_typ='smear',
+                  smear_typ='gauss',
+                  e_temp=1E-2 * RYDBERG,
+                  conv_thr=conv_thr,
+                  diago_thr_init=diago_thr_init,
+                  iter_printer=print_scf_status,
+)
+coords, vel = res.coords[-1], res.vel[-1]
+time_MD, temperature = res.time, res.temperature
+ke, pe, energy = res.energy_kin, res.energy_pot, res.energy_tot
+msd = get_msd(res.coords)
 
-coords, time_MD, temperature, energy, ke, pe, msd, vel, RDF_data= out
-
-with open(f"andersen_{nu}.txt", "w") as f:
-    f.write("\nThe temperature is\n")
-    f.write(str(temperature))
-    f.write("\nThe energy is\n")
-    f.write(str(energy))
+# with open(f"andersen_{nu}.txt", "w") as f:
+#     f.write("\nThe temperature is\n")
+#     f.write(str(temperature))
+#     f.write("\nThe energy is\n")
+#     f.write(str(energy))
 
 final_time=perf_counter()
 print("The time taken is", final_time-initial_time)
@@ -156,50 +165,50 @@ print("Approx time per iteration", (final_time-initial_time)/steps)
 time_MD = time_MD * t_HART * 1e12  # time_MD is in Hartree atomic time units; convert to ps
 
 ##PLotting the Temperature
-plt.plot(time_MD, temperature)
-plt.xlabel('Time (ps)')
-plt.ylabel('Temperature')
-plt.title('Temperature vs Time')
-plt.legend(f"each time step represents {dt} atomic units")
-plt.savefig(f'Temperature_vs_Time_{nu}.png')
+# plt.plot(time_MD, temperature)
+# plt.xlabel('Time (ps)')
+# plt.ylabel('Temperature')
+# plt.title('Temperature vs Time')
+# plt.legend(f"each time step represents {dt} atomic units")
+# plt.savefig(f'Temperature_vs_Time_{nu}.png')
+#
+# ##Plotting the Energy
+# ##new plot
+# plt.figure()
+# plt.plot(time_MD, energy)
+# plt.plot(time_MD, ke)
+# plt.plot(time_MD, pe)
+# plt.xlabel('Time (ps)')
+# plt.ylabel('Energy')
+# plt.title('Energy vs Time')
+# plt.legend(f"each time step represents {dt} atomic units")
+# plt.savefig(f'Energy_vs_Time_{nu}.png')
+#
+# ##Plotting the MSD
+# plt.figure()
+# plt.plot(time_MD, msd)
+# plt.xlabel('Time (ps)')
+# plt.ylabel('MSD')
+# plt.title('Mean Square Displacement vs Time')
+# plt.legend(f"each time step represents {dt} atomic units")
+# plt.savefig(f'MSD_vs_Time_big_{nu}.png')
+#
+#
+# ##Saving as txt files
+# np.savetxt(f"time_big_{nu}.txt", time_MD)
+# np.savetxt(f"temperature_big_{nu}.txt", temperature)
+# np.savetxt(f"energy_big_{nu}.txt", energy)
+# np.savetxt(f"msd_big_{nu}.txt", msd)
 
-##Plotting the Energy
-##new plot
-plt.figure()
-plt.plot(time_MD, energy)
-plt.plot(time_MD, ke)
-plt.plot(time_MD, pe)
-plt.xlabel('Time (ps)')
-plt.ylabel('Energy')
-plt.title('Energy vs Time')
-plt.legend(f"each time step represents {dt} atomic units")
-plt.savefig(f'Energy_vs_Time_{nu}.png')
-
-##Plotting the MSD
-plt.figure()
-plt.plot(time_MD, msd)
-plt.xlabel('Time (ps)')
-plt.ylabel('MSD')
-plt.title('Mean Square Displacement vs Time')
-plt.legend(f"each time step represents {dt} atomic units")
-plt.savefig(f'MSD_vs_Time_big_{nu}.png')
-
-
-##Saving as txt files
-np.savetxt(f"time_big_{nu}.txt", time_MD)
-np.savetxt(f"temperature_big_{nu}.txt", temperature)
-np.savetxt(f"energy_big_{nu}.txt", energy)
-np.savetxt(f"msd_big_{nu}.txt", msd)
-
-tot_atom=coords.shape[1]
-with open(f"final_output_{nu}.txt", "w") as f:
-    f.write(f"Final coordinates:\n")
-    for i in range(tot_atom):
-         f.write(f"Atom {i+1}: {coords[:, i]}\n")
-    f.write(f"Final velocities:\n")
-    for i in range(tot_atom):
-        f.write(f"Atom {i+1}: {vel[:, i]}\n")
-
+# tot_atom=coords.shape[0]
+# with open(f"final_output_{nu}.txt", "w") as f:
+#     f.write(f"Final coordinates:\n")
+#     for i in range(tot_atom):
+#          f.write(f"Atom {i+1}: {coords[i]}\n")
+#     f.write(f"Final velocities:\n")
+#     for i in range(tot_atom):
+#         f.write(f"Atom {i+1}: {vel[i]}\n")
+#
 
 print("SCF Routine has exited")
 print(qtmlogger)

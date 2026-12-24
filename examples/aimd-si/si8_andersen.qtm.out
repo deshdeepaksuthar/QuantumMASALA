@@ -1,0 +1,1806 @@
+arg not found: in ; using default value: si8_andersen.in
+in: si8_andersen.in
+arg not found: npools ; using default value: 1
+npools: 1
+arg not found: ntg ; using default value: 1
+ntg: 1
+arg not found: nband ; using default value: 1
+nband: 1
+Parallelization info:
+npools: 1
+ntaskgroups: 1
+nbandgroups: 1
+pwgrp_size: 1
+DFTCommMod(image_comm.size=1, n_kgrp=1, n_bgrp=1, pwgrp_size=None)
+
+
+!    total energy              =      -62.97117777 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =    -0.03458701   -0.00834851   -0.03991754
+     atom    2 type  1   force =     0.00118685    0.00750718   -0.04473004
+     atom    3 type  1   force =     0.04952226    0.03560910   -0.04032267
+     atom    4 type  1   force =     0.00531873    0.02995009    0.01157106
+     atom    5 type  1   force =     0.00071136    0.02131124    0.05520893
+     atom    6 type  1   force =    -0.00799955   -0.03159227   -0.00191554
+     atom    7 type  1   force =    -0.03867540   -0.04937113    0.03826079
+     atom    8 type  1   force =     0.02452276   -0.00506571    0.02184501
+
+     Total force =     0.149644
+
+
+     Entering Dynamics:    iteration =     1
+                           time      =   0.0010 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si          0.0269583820        0.1242180205        0.0892275216
+Si          5.0450891075        5.0718923894        0.1076538400
+Si         -0.1454119944        5.2256691630        5.2144214208
+Si          5.1183906474       -0.0580244694        5.0695602339
+Si          2.4972796950        2.5533029897        2.5708603282
+Si          2.5942746466        7.8371937224        7.7827404028
+Si          7.7325991835        2.7126699793        7.6078240618
+Si          7.5886986676        7.7257933868        2.4256707093
+
+
+     kinetic energy (Ekin) =           0.01995091 Ry
+     temperature           =         300.00000000 K 
+
+     Ekin + Etot (const)   =         -62.95122686 Ry
+
+!    total energy              =      -62.97187462 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =    -0.02986265   -0.01005564   -0.04158244
+     atom    2 type  1   force =     0.00268993    0.00598870   -0.04442043
+     atom    3 type  1   force =     0.04943113    0.03619226   -0.03919057
+     atom    4 type  1   force =     0.00718261    0.02941774    0.00973161
+     atom    5 type  1   force =    -0.00129245    0.01941255    0.05357495
+     atom    6 type  1   force =    -0.01407653   -0.02823144    0.00009063
+     atom    7 type  1   force =    -0.03841066   -0.04886777    0.03848556
+     atom    8 type  1   force =     0.02433862   -0.00385639    0.02331070
+
+     Total force =     0.147575
+
+
+     Entering Dynamics:    iteration =     2
+                           time      =   0.0019 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si          0.0159215273        0.1291147838        0.0950996202
+Si          5.0420580875        5.0732284652        0.1025475876
+Si         -0.1416312305        5.2249352959        5.2085096697
+Si          5.1159130354       -0.0564990217        5.0751448383
+Si          2.5027783194        2.5580864042        2.5758932745
+Si          2.6069801451        7.8293962501        7.7817836458
+Si          7.7320444409        2.7125883670        7.6057568419
+Si          7.5838140102        7.7218646372        2.4232230403
+
+
+     kinetic energy (Ekin) =           0.02064695 Ry
+     temperature           =         310.46623551 K 
+
+     Ekin + Etot (const)   =         -62.95122767 Ry
+
+!    total energy              =      -62.97266868 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =    -0.02504289   -0.01154705   -0.04271766
+     atom    2 type  1   force =     0.00420729    0.00438166   -0.04367443
+     atom    3 type  1   force =     0.04886681    0.03632915   -0.03759396
+     atom    4 type  1   force =     0.00897728    0.02866843    0.00792929
+     atom    5 type  1   force =    -0.00332612    0.01741301    0.05144653
+     atom    6 type  1   force =    -0.01997586   -0.02473621    0.00180670
+     atom    7 type  1   force =    -0.03771974   -0.04788519    0.03821780
+     atom    8 type  1   force =     0.02401323   -0.00262380    0.02458572
+
+     Total force =     0.144761
+
+
+     Entering Dynamics:    iteration =     3
+                           time      =   0.0029 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si          0.0056869887        0.1336041363        0.0993724769
+Si          5.0402864109        5.0744060125        0.0958271440
+Si         -0.1454421723        5.2263579995        5.2085330431
+Si          5.1147692966       -0.0547526274        5.0799215472
+Si          2.5094185793        2.5629149018        2.5807982718
+Si          2.6205671310        7.8209852896        7.7799233294
+Si          7.7320939418        2.7115315690        7.6033549772
+Si          7.5804981592        7.7176679003        2.4202277287
+
+
+     kinetic energy (Ekin) =           0.02008447 Ry
+     temperature           =         302.00824801 K 
+
+     Ekin + Etot (const)   =         -62.95258421 Ry
+
+!    total energy              =      -62.97286131 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =    -0.01978820   -0.01276689   -0.04324653
+     atom    2 type  1   force =     0.00561877    0.00259984   -0.04241654
+     atom    3 type  1   force =     0.05054724    0.03653564   -0.03778021
+     atom    4 type  1   force =     0.01053940    0.02780854    0.00586031
+     atom    5 type  1   force =    -0.00622200    0.01601542    0.04969828
+     atom    6 type  1   force =    -0.02585274   -0.02112633    0.00334865
+     atom    7 type  1   force =    -0.03803824   -0.04786850    0.03888497
+     atom    8 type  1   force =     0.02319576   -0.00119772    0.02565107
+
+     Total force =     0.144351
+
+
+     Entering Dynamics:    iteration =     4
+                           time      =   0.0039 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0048567358        0.1378940092        0.1029696168
+Si          5.0386025261        5.0756241817        0.0884439520
+Si         -0.1484633254        5.2283515638        5.2079661097
+Si          5.1137902335       -0.0525717314        5.0847898221
+Si          2.5159616220        2.5679936366        2.5864797930
+Si          2.6337501740        7.8122442351        7.7781153348
+Si          7.7315491042        2.7097268372        7.6015606811
+Si          7.5775447365        7.7134524494        2.4176332089
+
+
+     kinetic energy (Ekin) =           0.02027716 Ry
+     temperature           =         304.90572376 K 
+
+     Ekin + Etot (const)   =         -62.95258415 Ry
+
+!    total energy              =      -62.97313021 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =    -0.01453153   -0.01380123   -0.04327589
+     atom    2 type  1   force =     0.00702491    0.00072591   -0.04069593
+     atom    3 type  1   force =     0.05174799    0.03628854   -0.03750049
+     atom    4 type  1   force =     0.01198836    0.02673265    0.00387864
+     atom    5 type  1   force =    -0.00909102    0.01458631    0.04750040
+     atom    6 type  1   force =    -0.03147564   -0.01740928    0.00456417
+     atom    7 type  1   force =    -0.03792686   -0.04736057    0.03904332
+     atom    8 type  1   force =     0.02226379    0.00023767    0.02648577
+
+     Total force =     0.143263
+
+
+     Entering Dynamics:    iteration =     5
+                           time      =   0.0048 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0144619102        0.1423448756        0.1055219601
+Si          5.0381940057        5.0772303277        0.0800562748
+Si         -0.1495103266        5.2312887625        5.2064446191
+Si          5.1141640875       -0.0495965095        5.0893500788
+Si          2.5142034071        2.5706638373        2.5954838438
+Si          2.6476070194        7.8036077993        7.7760100332
+Si          7.7315772703        2.7075587422        7.6000078065
+Si          7.5761047821        7.7096173465        2.4150839020
+
+
+     kinetic energy (Ekin) =           0.01975663 Ry
+     temperature           =         297.07861228 K 
+
+     Ekin + Etot (const)   =         -62.95337357 Ry
+
+!    total energy              =      -62.97365666 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =    -0.01016369   -0.01546933   -0.04354233
+     atom    2 type  1   force =     0.00725034   -0.00231882   -0.03743578
+     atom    3 type  1   force =     0.05190247    0.03583689   -0.03636601
+     atom    4 type  1   force =     0.01291405    0.02552562    0.00190327
+     atom    5 type  1   force =    -0.00906388    0.01450938    0.04424419
+     atom    6 type  1   force =    -0.03648459   -0.01360945    0.00547624
+     atom    7 type  1   force =    -0.03748988   -0.04618128    0.03872529
+     atom    8 type  1   force =     0.02113517    0.00170699    0.02699512
+
+     Total force =     0.140831
+
+
+     Entering Dynamics:    iteration =     6
+                           time      =   0.0058 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0242258898        0.1465540375        0.1073939649
+Si          5.0378987701        5.0788002426        0.0710836723
+Si         -0.1497463640        5.2347859040        5.2043549182
+Si          5.1147397205       -0.0462224557        5.0939400737
+Si          2.5123035713        2.5735607436        2.6051791996
+Si          2.6608938017        7.7947587191        7.7739902967
+Si          7.7310196659        2.7046690758        7.5990600054
+Si          7.5749950596        7.7058089149        2.4129563875
+
+
+     kinetic energy (Ekin) =           0.02028204 Ry
+     temperature           =         304.97905893 K 
+
+     Ekin + Etot (const)   =         -62.95337462 Ry
+
+!    total energy              =      -62.97424882 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =    -0.00581732   -0.01696927   -0.04332824
+     atom    2 type  1   force =     0.00748765   -0.00539052   -0.03376155
+     atom    3 type  1   force =     0.05157477    0.03495802   -0.03477449
+     atom    4 type  1   force =     0.01367177    0.02411047    0.00003628
+     atom    5 type  1   force =    -0.00901056    0.01434547    0.04060031
+     atom    6 type  1   force =    -0.04121342   -0.00970918    0.00604534
+     atom    7 type  1   force =    -0.03662075   -0.04451600    0.03791463
+     atom    8 type  1   force =     0.01992785    0.00317101    0.02726772
+
+     Total force =     0.137693
+
+
+     Entering Dynamics:    iteration =     7
+                           time      =   0.0068 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0319072390        0.1498125680        0.1067507887
+Si          5.0398940520        5.0796004414        0.0597453661
+Si         -0.1470030332        5.2381437657        5.1998836868
+Si          5.1177024963       -0.0431571721        5.0966924479
+Si          2.5124364724        2.5759963039        2.6136707381
+Si          2.6583219609        7.7905563688        7.7849323297
+Si          7.7320633958        2.7003983669        7.5968664238
+Si          7.5763702299        7.7013645391        2.4094167371
+
+
+     kinetic energy (Ekin) =           0.01681910 Ry
+     temperature           =         252.90724476 K 
+
+     Ekin + Etot (const)   =         -62.95742972 Ry
+
+!    total energy              =      -62.97566647 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =    -0.00336530   -0.01688247   -0.04103540
+     atom    2 type  1   force =     0.00697003   -0.00788281   -0.02987952
+     atom    3 type  1   force =     0.05054357    0.03381469   -0.03238144
+     atom    4 type  1   force =     0.01230881    0.02075603    0.00041018
+     atom    5 type  1   force =    -0.00835428    0.01424351    0.03684313
+     atom    6 type  1   force =    -0.04107320   -0.00637930    0.00241321
+     atom    7 type  1   force =    -0.03554699   -0.04212717    0.03609908
+     atom    8 type  1   force =     0.01851735    0.00445753    0.02753076
+
+     Total force =     0.130915
+
+
+     Entering Dynamics:    iteration =     8
+                           time      =   0.0077 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0396411701        0.1528073139        0.1054664441
+Si          5.0419982390        5.0802774732        0.0479401996
+Si         -0.1434699709        5.2420299739        5.1949065030
+Si          5.1208575944       -0.0397675804        5.0994512311
+Si          2.5124388399        2.5786544156        2.6227379417
+Si          2.6551083612        7.7862543435        7.7959120686
+Si          7.7325517124        2.6954694310        7.5952368819
+Si          7.5780347293        7.6969898111        2.4063072483
+
+
+     kinetic energy (Ekin) =           0.01823327 Ry
+     temperature           =         274.17193710 K 
+
+     Ekin + Etot (const)   =         -62.95743321 Ry
+
+!    total energy              =      -62.97713992 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =    -0.00088103   -0.01674577   -0.03841881
+     atom    2 type  1   force =     0.00645156   -0.01031419   -0.02570853
+     atom    3 type  1   force =     0.04907300    0.03230933   -0.02959598
+     atom    4 type  1   force =     0.01080984    0.01726578    0.00083511
+     atom    5 type  1   force =    -0.00764695    0.01403195    0.03279111
+     atom    6 type  1   force =    -0.04073157   -0.00296788   -0.00132995
+     atom    7 type  1   force =    -0.03409239   -0.03930862    0.03385875
+     atom    8 type  1   force =     0.01701753    0.00572941    0.02756829
+
+     Total force =     0.123476
+
+
+     Entering Dynamics:    iteration =     9
+                           time      =   0.0087 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0473888671        0.1555404112        0.1035818147
+Si          5.0442032302        5.0807933483        0.0357333433
+Si         -0.1391701548        5.2464210076        5.1894668891
+Si          5.1241815936       -0.0361082152        5.1022230628
+Si          2.5123217257        2.5815317731        2.6323174985
+Si          2.6512583404        7.7819059456        7.8068710274
+Si          7.7325073435        2.6899263072        7.5941363749
+Si          7.5799651237        7.6927046038        2.4036285075
+
+
+     kinetic energy (Ekin) =           0.01970313 Ry
+     temperature           =         296.27415349 K 
+
+     Ekin + Etot (const)   =         -62.95743679 Ry
+
+!    total energy              =      -62.97861093 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =     0.00160268   -0.01657556   -0.03553325
+     atom    2 type  1   force =     0.00594637   -0.01265295   -0.02130287
+     atom    3 type  1   force =     0.04717710    0.03047321   -0.02643779
+     atom    4 type  1   force =     0.00921470    0.01367949    0.00131547
+     atom    5 type  1   force =    -0.00690504    0.01371132    0.02846313
+     atom    6 type  1   force =    -0.04019731    0.00047999   -0.00513140
+     atom    7 type  1   force =    -0.03228288   -0.03608857    0.03125252
+     atom    8 type  1   force =     0.01544437    0.00697309    0.02737420
+
+     Total force =     0.115595
+
+
+     Entering Dynamics:    iteration =    10
+                           time      =   0.0097 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0545688202        0.1590539821        0.0996134607
+Si          5.0427022152        5.0738352843        0.0338933165
+Si         -0.1335905052        5.2523276408        5.1820856651
+Si          5.1281922728       -0.0311956483        5.1034869224
+Si          2.5126394242        2.5856628294        2.6408132590
+Si          2.6473229486        7.7786045103        7.8162212833
+Si          7.7325012646        2.6848587709        7.5919956551
+Si          7.5826795351        7.6895678122        2.3998489561
+
+
+     kinetic energy (Ekin) =           0.01729046 Ry
+     temperature           =         259.99508908 K 
+
+     Ekin + Etot (const)   =         -62.96132047 Ry
+
+!    total energy              =      -62.97988191 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =     0.00407944   -0.01643648   -0.03281331
+     atom    2 type  1   force =     0.00666479   -0.01216098   -0.02031223
+     atom    3 type  1   force =     0.04488054    0.02867282   -0.02281947
+     atom    4 type  1   force =     0.00762877    0.00996452    0.00194009
+     atom    5 type  1   force =    -0.00763058    0.01167643    0.02560410
+     atom    6 type  1   force =    -0.03856999    0.00270234   -0.00771559
+     atom    7 type  1   force =    -0.03068338   -0.03236492    0.02901838
+     atom    8 type  1   force =     0.01363040    0.00794626    0.02709803
+
+     Total force =     0.108193
+
+
+     Entering Dynamics:    iteration =    11
+                           time      =   0.0106 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0500268027        0.1575995575        0.1030542394
+Si          5.0396398745        5.0673602335        0.0306042255
+Si         -0.1289750692        5.2593553058        5.1732162020
+Si          5.1306566883       -0.0254543625        5.1036494051
+Si          2.5111724353        2.5906493529        2.6485773871
+Si          2.6411194484        7.7760183240        7.8243192944
+Si          7.7303503038        2.6799585660        7.5891766502
+Si          7.5839414569        7.6872282047        2.3953611146
+
+
+     kinetic energy (Ekin) =           0.01692617 Ry
+     temperature           =         254.51717201 K 
+
+     Ekin + Etot (const)   =         -62.96295575 Ry
+
+!    total energy              =      -62.98098775 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =     0.00280878   -0.01531017   -0.03265670
+     atom    2 type  1   force =     0.00745351   -0.01163522   -0.01945742
+     atom    3 type  1   force =     0.04174163    0.02660313   -0.01881870
+     atom    4 type  1   force =     0.00612541    0.00643451    0.00278523
+     atom    5 type  1   force =    -0.00685567    0.01054753    0.02379602
+     atom    6 type  1   force =    -0.03605299    0.00425405   -0.01050351
+     atom    7 type  1   force =    -0.02721996   -0.02969254    0.02807281
+     atom    8 type  1   force =     0.01199930    0.00879871    0.02678226
+
+     Total force =     0.101347
+
+
+     Entering Dynamics:    iteration =    12
+                           time      =   0.0116 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0469060803        0.1570496429        0.1053472008
+Si          5.0352288115        5.0618471130        0.0263735530
+Si         -0.1251726119        5.2679423661        5.1634151371
+Si          5.1317516301       -0.0184688112        5.1032178423
+Si          2.5081331465        2.5969444068        2.6560757583
+Si          2.6328874471        7.7746423340        7.8316156267
+Si          7.7380303091        2.6665883273        7.5912592245
+Si          7.5839256832        7.6861698028        2.3906541756
+
+
+     kinetic energy (Ekin) =           0.02533278 Ry
+     temperature           =         380.92667014 K 
+
+     Ekin + Etot (const)   =         -62.95565497 Ry
+
+!    total energy              =      -62.98213276 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =     0.00291183   -0.01550171   -0.03089916
+     atom    2 type  1   force =     0.00911410   -0.01189771   -0.01904515
+     atom    3 type  1   force =     0.03820864    0.02399773   -0.01424493
+     atom    4 type  1   force =     0.00511537    0.00302804    0.00404049
+     atom    5 type  1   force =    -0.00582564    0.00969530    0.02180276
+     atom    6 type  1   force =    -0.03310826    0.00561746   -0.01343717
+     atom    7 type  1   force =    -0.02627401   -0.02447710    0.02545650
+     atom    8 type  1   force =     0.00985797    0.00953799    0.02632665
+
+     Total force =     0.093870
+
+
+     Entering Dynamics:    iteration =    13
+                           time      =   0.0126 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0427224331        0.1564555287        0.1070895614
+Si          5.0319775823        5.0563461045        0.0217774958
+Si         -0.1197557255        5.2771023961        5.1533236899
+Si          5.1258045011       -0.0128220234        5.1033240723
+Si          2.5060202617        2.6035889583        2.6638469838
+Si          2.6251555652        7.7735521263        7.8386341978
+Si          7.7463172175        2.6530336505        7.5936717418
+Si          7.5850813660        7.6854584407        2.3862907755
+
+
+     kinetic energy (Ekin) =           0.02709316 Ry
+     temperature           =         407.39723219 K 
+
+     Ekin + Etot (const)   =         -62.95503961 Ry
+
+!    total energy              =      -62.98312002 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =     0.00286630   -0.01553907   -0.02883788
+     atom    2 type  1   force =     0.01099473   -0.01205725   -0.01844449
+     atom    3 type  1   force =     0.03435451    0.02125580   -0.00952352
+     atom    4 type  1   force =     0.00624872    0.00006685    0.00507298
+     atom    5 type  1   force =    -0.00521784    0.00903964    0.01925821
+     atom    6 type  1   force =    -0.03063638    0.00634518   -0.01575675
+     atom    7 type  1   force =    -0.02579127   -0.01960464    0.02218152
+     atom    8 type  1   force =     0.00718122    0.01049349    0.02604993
+
+     Total force =     0.086972
+
+
+     Entering Dynamics:    iteration =    14
+                           time      =   0.0135 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0378126999        0.1556106041        0.1079517938
+Si          5.0295794439        5.0506486883        0.0164637045
+Si         -0.1131207574        5.2865865269        5.1426538966
+Si          5.1206363077       -0.0071822071        5.1030800233
+Si          2.5045071502        2.6103667360        2.6714895708
+Si          2.6176262978        7.7725530446        7.8449770301
+Si          7.7548824441        2.6391646398        7.5960012968
+Si          7.5815801487        7.6849671492        2.3853412024
+
+
+     kinetic energy (Ekin) =           0.02790074 Ry
+     temperature           =         419.54082300 K 
+
+     Ekin + Etot (const)   =         -62.95521927 Ry
+
+!    total energy              =      -62.98402050 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =     0.00218485   -0.01599782   -0.02603377
+     atom    2 type  1   force =     0.01253289   -0.01221970   -0.01775529
+     atom    3 type  1   force =     0.03013688    0.01851850   -0.00476762
+     atom    4 type  1   force =     0.00678328   -0.00242067    0.00666221
+     atom    5 type  1   force =    -0.00459929    0.00827011    0.01636130
+     atom    6 type  1   force =    -0.02805003    0.00696022   -0.01797756
+     atom    7 type  1   force =    -0.02498834   -0.01463009    0.01877364
+     atom    8 type  1   force =     0.00599975    0.01151944    0.02473710
+
+     Total force =     0.080109
+
+
+     Entering Dynamics:    iteration =    15
+                           time      =   0.0145 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0334720447        0.1555995487        0.1101100859
+Si          5.0267739132        5.0458441734        0.0125753222
+Si         -0.1066181235        5.2974438361        5.1336124416
+Si          5.1149708857       -0.0004963821        5.1046429009
+Si          2.5071446865        2.6096869136        2.6674679806
+Si          2.6090555397        7.7727465459        7.8527417986
+Si          7.7624540180        2.6261508685        7.6003270166
+Si          7.5775694602        7.6857396775        2.3864809718
+
+
+     kinetic energy (Ekin) =           0.02570246 Ry
+     temperature           =         386.48544694 K 
+
+     Ekin + Etot (const)   =         -62.95831804 Ry
+
+!    total energy              =      -62.98445426 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =     0.00050218   -0.01750853   -0.02431500
+     atom    2 type  1   force =     0.01465233   -0.01181893   -0.01783388
+     atom    3 type  1   force =     0.02722430    0.01429764   -0.00150731
+     atom    4 type  1   force =     0.00736668   -0.00502786    0.00795559
+     atom    5 type  1   force =    -0.00506079    0.00982730    0.01715706
+     atom    6 type  1   force =    -0.02542290    0.00730170   -0.02028323
+     atom    7 type  1   force =    -0.02409105   -0.00935031    0.01507514
+     atom    8 type  1   force =     0.00482924    0.01227898    0.02375164
+
+     Total force =     0.076302
+
+
+     Entering Dynamics:    iteration =    16
+                           time      =   0.0155 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0291235430        0.1553149267        0.1118884619
+Si          5.0241973218        5.0408549906        0.0084082897
+Si         -0.0996901163        5.3085245426        5.1245474352
+Si          5.1094205662        0.0061108838        5.1063300827
+Si          2.5097031493        2.6091606404        2.6637144654
+Si          2.6000875549        7.7730541346        7.8601896465
+Si          7.7696491751        2.6129910010        7.6048882820
+Si          7.5736342274        7.6867040620        2.3879918549
+
+
+     kinetic energy (Ekin) =           0.02613549 Ry
+     temperature           =         392.99690771 K 
+
+     Ekin + Etot (const)   =         -62.95831877 Ry
+
+!    total energy              =      -62.98473367 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =    -0.00119140   -0.01889548   -0.02239334
+     atom    2 type  1   force =     0.01664177   -0.01126813   -0.01779484
+     atom    3 type  1   force =     0.02426766    0.01006505    0.00169723
+     atom    4 type  1   force =     0.00788667   -0.00754595    0.00923005
+     atom    5 type  1   force =    -0.00548511    0.01128116    0.01779746
+     atom    6 type  1   force =    -0.02263563    0.00751479   -0.02248437
+     atom    7 type  1   force =    -0.02314003   -0.00409822    0.01130852
+     atom    8 type  1   force =     0.00365608    0.01294679    0.02263930
+
+     Total force =     0.073485
+
+
+     Entering Dynamics:    iteration =    17
+                           time      =   0.0164 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0247936567        0.1547350673        0.1133169472
+Si          5.0218807540        5.0356897458        0.0039632171
+Si         -0.0923829327        5.3197625131        5.1155089477
+Si          5.1039934741        0.0126002461        5.1081614819
+Si          2.5121759085        2.6088106326        2.6602390312
+Si          2.5907658936        7.7734791400        7.8672861813
+Si          7.7764827747        2.5997670997        7.6096262403
+Si          7.5697561199        7.6878707371        2.3898564716
+
+
+     kinetic energy (Ekin) =           0.02641456 Ry
+     temperature           =         397.19325369 K 
+
+     Ekin + Etot (const)   =         -62.95831911 Ry
+
+!    total energy              =      -62.98485028 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =    -0.00288684   -0.02013071   -0.02028725
+     atom    2 type  1   force =     0.01849413   -0.01056516   -0.01765817
+     atom    3 type  1   force =     0.02128674    0.00587492    0.00480491
+     atom    4 type  1   force =     0.00835085   -0.00996327    0.01047553
+     atom    5 type  1   force =    -0.00586871    0.01261423    0.01828312
+     atom    6 type  1   force =    -0.01969222    0.00758399   -0.02456454
+     atom    7 type  1   force =    -0.02216555    0.00108279    0.00752356
+     atom    8 type  1   force =     0.00248160    0.01350321    0.02142285
+
+     Total force =     0.071785
+
+
+     Entering Dynamics:    iteration =    18
+                           time      =   0.0174 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0189741419        0.1545998193        0.1124090092
+Si          5.0213878873        5.0311185719       -0.0027772002
+Si         -0.0954862919        5.3257782353        5.1206816144
+Si          5.1002315966        0.0196930835        5.1081371189
+Si          2.5160917052        2.6094168681        2.6550298266
+Si          2.5826712808        7.7747817924        7.8719794612
+Si          7.7845047776        2.5873192657        7.6124623126
+Si          7.5674515216        7.6900075454        2.3900363755
+
+
+     kinetic energy (Ekin) =           0.01952793 Ry
+     temperature           =         293.63966064 K 
+
+     Ekin + Etot (const)   =         -62.96532235 Ry
+
+!    total energy              =      -62.98463120 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =    -0.00406278   -0.02126089   -0.01782358
+     atom    2 type  1   force =     0.01998373   -0.00951606   -0.01721935
+     atom    3 type  1   force =     0.02143185    0.00378596    0.00337335
+     atom    4 type  1   force =     0.00856390   -0.01233514    0.01104028
+     atom    5 type  1   force =    -0.00744318    0.01475942    0.01995147
+     atom    6 type  1   force =    -0.01690837    0.00729575   -0.02626758
+     atom    7 type  1   force =    -0.02325721    0.00395306    0.00601451
+     atom    8 type  1   force =     0.00169206    0.01331791    0.02093089
+
+     Total force =     0.072914
+
+
+     Entering Dynamics:    iteration =    19
+                           time      =   0.0184 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0132181071        0.1541323750        0.1112225821
+Si          5.0212072617        5.0263987118       -0.0097866656
+Si         -0.0982547836        5.3318531121        5.1259069890
+Si          5.0966035282        0.0265931874        5.1082852576
+Si          2.5198912040        2.6102537161        2.6501323591
+Si          2.5743124787        7.7761984392        7.8762623163
+Si          7.7921633921        2.5749331972        7.6153923602
+Si          7.5651733612        7.6923524430        2.3905433196
+
+
+     kinetic energy (Ekin) =           0.01930936 Ry
+     temperature           =         290.35310268 K 
+
+     Ekin + Etot (const)   =         -62.96532184 Ry
+
+!    total energy              =      -62.98434903 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =    -0.00522712   -0.02221796   -0.01519832
+     atom    2 type  1   force =     0.02130704   -0.00833819   -0.01667721
+     atom    3 type  1   force =     0.02138715    0.00168491    0.00196576
+     atom    4 type  1   force =     0.00870695   -0.01458202    0.01155328
+     atom    5 type  1   force =    -0.00893046    0.01673762    0.02142853
+     atom    6 type  1   force =    -0.01397452    0.00686911   -0.02784744
+     atom    7 type  1   force =    -0.02421242    0.00682563    0.00442378
+     atom    8 type  1   force =     0.00094339    0.01302090    0.02035161
+
+     Total force =     0.074254
+
+
+     Entering Dynamics:    iteration =    20
+                           time      =   0.0194 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0075437447        0.1533177802        0.1097986847
+Si          5.0213595536        5.0215485694       -0.0170567084
+Si         -0.1006891062        5.3379543154        5.1311630781
+Si          5.0931115037        0.0332654506        5.1086139136
+Si          2.5235511664        2.6113520854        2.6455697072
+Si          2.5657353280        7.7777224140        7.8801100618
+Si          7.7994436934        2.5626537777        7.6183915285
+Si          7.5629099410        7.6949007890        2.3913682528
+
+
+     kinetic energy (Ekin) =           0.01902781 Ry
+     temperature           =         286.11945908 K 
+
+     Ekin + Etot (const)   =         -62.96532121 Ry
+
+!    total energy              =      -62.98400991 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =    -0.00636872   -0.02298596   -0.01242971
+     atom    2 type  1   force =     0.02245142   -0.00704865   -0.01604196
+     atom    3 type  1   force =     0.02115555   -0.00041427    0.00059025
+     atom    4 type  1   force =     0.00877492   -0.01667822    0.01200105
+     atom    5 type  1   force =    -0.01031673    0.01853959    0.02270554
+     atom    6 type  1   force =    -0.01091486    0.00630269   -0.02929244
+     atom    7 type  1   force =    -0.02501435    0.00966536    0.00276770
+     atom    8 type  1   force =     0.00023278    0.01261947    0.01969957
+
+     Total force =     0.075753
+
+
+     Entering Dynamics:    iteration =    21
+                           time      =   0.0203 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0019688921        0.1521440353        0.1081805760
+Si          5.0218626436        5.0165882935       -0.0245774031
+Si         -0.1027928784        5.3440490457        5.1364283898
+Si          5.0897565852        0.0396771206        5.1091300831
+Si          2.5270499324        2.6127401314        2.6413618241
+Si          2.5569876352        7.7793448670        7.8835001199
+Si          7.8063331512        2.5505253770        7.6214339413
+Si          7.5606501580        7.6976463112        2.3925009872
+
+
+     kinetic energy (Ekin) =           0.01868940 Ry
+     temperature           =         281.03078566 K 
+
+     Ekin + Etot (const)   =         -62.96532051 Ry
+
+!    total energy              =      -62.98362073 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =    -0.00748994   -0.02355290   -0.00953111
+     atom    2 type  1   force =     0.02341103   -0.00565040   -0.01531294
+     atom    3 type  1   force =     0.02074413   -0.00250840   -0.00076988
+     atom    4 type  1   force =     0.00876747   -0.01861903    0.01238238
+     atom    5 type  1   force =    -0.01160156    0.02015806    0.02379082
+     atom    6 type  1   force =    -0.00772429    0.00559681   -0.03060349
+     atom    7 type  1   force =    -0.02567760    0.01247064    0.00106456
+     atom    8 type  1   force =    -0.00042924    0.01210522    0.01897965
+
+     Total force =     0.077380
+
+
+     Entering Dynamics:    iteration =    22
+                           time      =   0.0213 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0094757530        0.1500770552        0.1021171350
+Si          5.0245836232        5.0116147639       -0.0317235858
+Si         -0.1027204306        5.3501796151        5.1422954453
+Si          5.0883907542        0.0458729050        5.1104534974
+Si          2.5322195245        2.6145181747        2.6381394399
+Si          2.5499713502        7.7811298011        7.8870257787
+Si          7.8146735005        2.5386668596        7.6251067607
+Si          7.5602357662        7.7006560071        2.3945440471
+
+
+     kinetic energy (Ekin) =           0.02048620 Ry
+     temperature           =         308.04912066 K 
+
+     Ekin + Etot (const)   =         -62.96313453 Ry
+
+!    total energy              =      -62.98332369 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =    -0.00398203   -0.02357597   -0.00464421
+     atom    2 type  1   force =     0.02402001   -0.00417042   -0.01436897
+     atom    3 type  1   force =     0.02069593   -0.00456650   -0.00220417
+     atom    4 type  1   force =     0.00849338   -0.02039542    0.01253400
+     atom    5 type  1   force =    -0.01441947    0.02030987    0.02328622
+     atom    6 type  1   force =    -0.00523122    0.00532050   -0.03129119
+     atom    7 type  1   force =    -0.02762320    0.01623695   -0.00197613
+     atom    8 type  1   force =    -0.00195339    0.01084100    0.01866446
+
+     Total force =     0.078683
+
+
+     Entering Dynamics:    iteration =    23
+                           time      =   0.0223 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0161349549        0.1500150145        0.0984661241
+Si          5.0285897870        5.0089493809       -0.0366092852
+Si         -0.1049823298        5.3485336804        5.1414126290
+Si          5.0843560829        0.0452153190        5.1037782149
+Si          2.5380736930        2.6189868633        2.6377658922
+Si          2.5437832058        7.7853711751        7.8925475151
+Si          7.8234921210        2.5294353491        7.6312336984
+Si          7.5607007302        7.7062083994        2.3993637298
+
+
+     kinetic energy (Ekin) =           0.01841737 Ry
+     temperature           =         276.94029289 K 
+
+     Ekin + Etot (const)   =         -62.96490632 Ry
+
+!    total energy              =      -62.98291969 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =    -0.00042917   -0.02330654    0.00004779
+     atom    2 type  1   force =     0.02455151   -0.00239406   -0.01363589
+     atom    3 type  1   force =     0.02154491   -0.00434884   -0.00105621
+     atom    4 type  1   force =     0.00923249   -0.01993121    0.01584644
+     atom    5 type  1   force =    -0.01693111    0.01961778    0.02135980
+     atom    6 type  1   force =    -0.00388678    0.00360451   -0.03321036
+     atom    7 type  1   force =    -0.03106715    0.01825127   -0.00635553
+     atom    8 type  1   force =    -0.00301470    0.00850709    0.01700397
+
+     Total force =     0.080769
+
+
+     Entering Dynamics:    iteration =    24
+                           time      =   0.0232 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0228008624        0.1495888146        0.0948158600
+Si          5.0329795622        5.0062465913       -0.0417080422
+Si         -0.1069075948        5.3468197961        5.1405133096
+Si          5.0804656669        0.0442463125        5.0973505293
+Si          2.5436633169        2.6237620752        2.6377260864
+Si          2.5375343315        7.7896688688        7.8975503475
+Si          7.8318253246        2.5204890104        7.6372613324
+Si          7.5611185903        7.7118937129        2.4044490953
+
+
+     kinetic energy (Ekin) =           0.01801397 Ry
+     temperature           =         270.87438995 K 
+
+     Ekin + Etot (const)   =         -62.96490572 Ry
+
+!    total energy              =      -62.98240351 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =     0.00312579   -0.02296069    0.00475785
+     atom    2 type  1   force =     0.02487197   -0.00056262   -0.01282550
+     atom    3 type  1   force =     0.02223156   -0.00411368    0.00009265
+     atom    4 type  1   force =     0.00984185   -0.01932716    0.01905265
+     atom    5 type  1   force =    -0.01926174    0.01881816    0.01933145
+     atom    6 type  1   force =    -0.00246839    0.00180123   -0.03495029
+     atom    7 type  1   force =    -0.03436023    0.02025301   -0.01074143
+     atom    8 type  1   force =    -0.00398081    0.00609175    0.01528262
+
+     Total force =     0.083726
+
+
+     Entering Dynamics:    iteration =    25
+                           time      =   0.0242 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0294179303        0.1488038594        0.0912399362
+Si          5.0377579561        5.0035350109       -0.0470071946
+Si         -0.1084854970        5.3450416365        5.1396154378
+Si          5.0767290276        0.0429753237        5.0912205367
+Si          2.5489519807        2.6288313164        2.6379883299
+Si          2.5312468892        7.7939947062        7.9020070899
+Si          7.8396216578        2.5118591201        7.6431211342
+Si          7.5614742512        7.7176742085        2.4097732483
+
+
+     kinetic energy (Ekin) =           0.01749880 Ry
+     temperature           =         263.12780399 K 
+
+     Ekin + Etot (const)   =         -62.96490471 Ry
+
+!    total energy              =      -62.98178859 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =     0.00664641   -0.02253739    0.00943325
+     atom    2 type  1   force =     0.02496718    0.00130885   -0.01194211
+     atom    3 type  1   force =     0.02275265   -0.00386114    0.00122423
+     atom    4 type  1   force =     0.01030827   -0.01858497    0.02212297
+     atom    5 type  1   force =    -0.02137471    0.01792109    0.01722907
+     atom    6 type  1   force =    -0.00097649   -0.00007253   -0.03650356
+     atom    7 type  1   force =    -0.03747660    0.02222090   -0.01508978
+     atom    8 type  1   force =    -0.00484671    0.00360520    0.01352593
+
+     Total force =     0.087394
+
+
+     Entering Dynamics:    iteration =    26
+                           time      =   0.0252 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0356703459        0.1459948227        0.0881704720
+Si          5.0431872598        4.9991719408       -0.0521338723
+Si         -0.1115335204        5.3549067283        5.1362232223
+Si          5.0734142562        0.0397420089        5.0857952778
+Si          2.5541674735        2.6325086303        2.6388788409
+Si          2.5252049931        7.7966474702        7.9062525403
+Si          7.8470932318        2.5019044861        7.6491042292
+Si          7.5620149871        7.7218390944        2.4156678081
+
+
+     kinetic energy (Ekin) =           0.02104969 Ry
+     temperature           =         316.52215450 K 
+
+     Ekin + Etot (const)   =         -62.96073890 Ry
+
+!    total energy              =      -62.98096414 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =     0.01011459   -0.02187607    0.01398233
+     atom    2 type  1   force =     0.02479951    0.00276102   -0.01100114
+     atom    3 type  1   force =     0.02363783   -0.00711975    0.00350690
+     atom    4 type  1   force =     0.01057322   -0.01751936    0.02515165
+     atom    5 type  1   force =    -0.02379737    0.01769577    0.01546460
+     atom    6 type  1   force =     0.00088277   -0.00141233   -0.03759503
+     atom    7 type  1   force =    -0.03963867    0.02523600   -0.02022381
+     atom    8 type  1   force =    -0.00657188    0.00223471    0.01071449
+
+     Total force =     0.092238
+
+
+     Entering Dynamics:    iteration =    27
+                           time      =   0.0261 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0379750254        0.1405252073        0.0976853264
+Si          5.0484626646        4.9951832639       -0.0591989897
+Si         -0.1147535937        5.3649918286        5.1311192516
+Si          5.0697233034        0.0365662113        5.0789964578
+Si          2.5584697525        2.6367936893        2.6382444329
+Si          2.5186355047        7.7996094198        7.9081440276
+Si          7.8534040755        2.4926754114        7.6530047823
+Si          7.5619116535        7.7263701500        2.4199632296
+
+
+     kinetic energy (Ekin) =           0.02265789 Ry
+     temperature           =         340.70460997 K 
+
+     Ekin + Etot (const)   =         -62.95830624 Ry
+
+!    total energy              =      -62.98036853 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =     0.01170819   -0.01999381    0.01386039
+     atom    2 type  1   force =     0.02436690    0.00422348   -0.01050329
+     atom    3 type  1   force =     0.02425201   -0.01035979    0.00594093
+     atom    4 type  1   force =     0.01065826   -0.01616423    0.02823995
+     atom    5 type  1   force =    -0.02489644    0.01815343    0.01485423
+     atom    6 type  1   force =     0.00250084   -0.00253388   -0.03791893
+     atom    7 type  1   force =    -0.03989614    0.02651899   -0.02324682
+     atom    8 type  1   force =    -0.00869361    0.00015580    0.00877354
+
+     Total force =     0.094670
+
+
+     Entering Dynamics:    iteration =    28
+                           time      =   0.0271 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0409258738        0.1380829267        0.0959658136
+Si          5.0542372402        4.9907834732       -0.0647923712
+Si         -0.1174762913        5.3744379549        5.1277439539
+Si          5.0663173272        0.0326607466        5.0742747278
+Si          2.5625014744        2.6408852866        2.6394779662
+Si          2.5122235350        7.8020546734        7.9110788881
+Si          7.8592099953        2.4833835850        7.6581779568
+Si          7.5617909282        7.7304265353        2.4260315830
+
+
+     kinetic energy (Ekin) =           0.01799176 Ry
+     temperature           =         270.54041916 K 
+
+     Ekin + Etot (const)   =         -62.96237677 Ry
+
+!    total energy              =      -62.97946929 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =     0.01383259   -0.01933847    0.01764899
+     atom    2 type  1   force =     0.02376941    0.00571176   -0.00946468
+     atom    3 type  1   force =     0.02478980   -0.01349224    0.00813206
+     atom    4 type  1   force =     0.01063483   -0.01485125    0.03091880
+     atom    5 type  1   force =    -0.02639203    0.01801662    0.01334180
+     atom    6 type  1   force =     0.00456287   -0.00401900   -0.03869266
+     atom    7 type  1   force =    -0.04128072    0.02899823   -0.02766506
+     atom    8 type  1   force =    -0.00991675   -0.00102564    0.00578074
+
+     Total force =     0.099462
+
+
+     Entering Dynamics:    iteration =    29
+                           time      =   0.0281 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0436605913        0.1353384871        0.0945220622
+Si          5.0603832071        4.9864729273       -0.0705336360
+Si         -0.1198116541        5.3836732682        5.1244957178
+Si          5.0630775178        0.0285232347        5.0700360967
+Si          2.5661208271        2.6452583894        2.6409199620
+Si          2.5058828592        7.8044371310        7.9134091851
+Si          7.8643709135        2.4745448490        7.6629188714
+Si          7.5615152559        7.7344668951        2.4321902591
+
+
+     kinetic energy (Ekin) =           0.01709444 Ry
+     temperature           =         257.04750552 K 
+
+     Ekin + Etot (const)   =         -62.96237485 Ry
+
+!    total energy              =      -62.97854119 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =     0.01577844   -0.01854843    0.02122078
+     atom    2 type  1   force =     0.02294501    0.00719750   -0.00836625
+     atom    3 type  1   force =     0.02520304   -0.01653244    0.01021678
+     atom    4 type  1   force =     0.01044184   -0.01340158    0.03336767
+     atom    5 type  1   force =    -0.02760080    0.01776000    0.01181654
+     atom    6 type  1   force =     0.00665079   -0.00552871   -0.03926224
+     atom    7 type  1   force =    -0.04241222    0.03127220   -0.03180452
+     atom    8 type  1   force =    -0.01100610   -0.00221854    0.00281124
+
+     Total force =     0.104221
+
+
+     Entering Dynamics:    iteration =    30
+                           time      =   0.0290 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0443587070        0.1316346398        0.0920208400
+Si          5.0630224277        4.9770024797       -0.0733008510
+Si         -0.1199631578        5.3919806732        5.1200180758
+Si          5.0617909270        0.0235067336        5.0649297871
+Si          2.5710989914        2.6492393952        2.6411575480
+Si          2.5014361678        7.8060636111        7.9137369783
+Si          7.8619940027        2.4754846510        7.6723923205
+Si          7.5628576835        7.7378029981        2.4370038196
+
+
+     kinetic energy (Ekin) =           0.01510580 Ry
+     temperature           =         227.14456339 K 
+
+     Ekin + Etot (const)   =         -62.96343538 Ry
+
+!    total energy              =      -62.97785916 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =     0.01655090   -0.01671532    0.02350707
+     atom    2 type  1   force =     0.02231156    0.01126575   -0.00755546
+     atom    3 type  1   force =     0.02508759   -0.01931079    0.01255069
+     atom    4 type  1   force =     0.01053573   -0.01140893    0.03599665
+     atom    5 type  1   force =    -0.02970580    0.01606747    0.01152088
+     atom    6 type  1   force =     0.00870309   -0.00714786   -0.03960108
+     atom    7 type  1   force =    -0.04140840    0.03093335   -0.03621330
+     atom    8 type  1   force =    -0.01207468   -0.00368367   -0.00020546
+
+     Total force =     0.107681
+
+
+     Entering Dynamics:    iteration =    31
+                           time      =   0.0300 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0447256216        0.1276049687        0.0910089022
+Si          5.0660828582        4.9676434057       -0.0750641261
+Si         -0.1196500768        5.3999217007        5.1168585276
+Si          5.0607415516        0.0182473198        5.0615079086
+Si          2.5756856067        2.6534068004        2.6426971371
+Si          2.4971980573        7.8075137567        7.9145680061
+Si          7.8584619157        2.4773603362        7.6734460010
+Si          7.5640840442        7.7410168935        2.4429361619
+
+
+     kinetic energy (Ekin) =           0.01155798 Ry
+     temperature           =         173.79621157 K 
+
+     Ekin + Etot (const)   =         -62.96630118 Ry
+
+!    total energy              =      -62.97754564 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =     0.01627862   -0.01390426    0.02446279
+     atom    2 type  1   force =     0.02177091    0.01501337   -0.00717533
+     atom    3 type  1   force =     0.02518331   -0.02146622    0.01413497
+     atom    4 type  1   force =     0.01001768   -0.00961419    0.03778472
+     atom    5 type  1   force =    -0.03150461    0.01428186    0.01111618
+     atom    6 type  1   force =     0.01073676   -0.00879092   -0.03942787
+     atom    7 type  1   force =    -0.03951494    0.02961903   -0.03765630
+     atom    8 type  1   force =    -0.01296771   -0.00513866   -0.00323916
+
+     Total force =     0.108866
+
+
+     Entering Dynamics:    iteration =    32
+                           time      =   0.0310 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0448381867        0.1233580467        0.0903791897
+Si          5.0694834540        4.9585189120       -0.0769395141
+Si         -0.1189435125        5.4075273237        5.1139198349
+Si          5.0598487001        0.0128376865        5.0586764074
+Si          2.5797799698        2.6577973562        2.6444104139
+Si          2.4931277061        7.8088265462        7.9147829827
+Si          7.8543124170        2.4796988117        7.6739113108
+Si          7.5651077874        7.7441504986        2.4488178931
+
+
+     kinetic energy (Ekin) =           0.01124516 Ry
+     temperature           =         169.09234099 K 
+
+     Ekin + Etot (const)   =         -62.96630048 Ry
+
+!    total energy              =      -62.97727036 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =     0.01578028   -0.01095442    0.02510457
+     atom    2 type  1   force =     0.02099323    0.01870346   -0.00672027
+     atom    3 type  1   force =     0.02510870   -0.02349606    0.01555889
+     atom    4 type  1   force =     0.00935338   -0.00769590    0.03930080
+     atom    5 type  1   force =    -0.03301049    0.01240303    0.01073152
+     atom    6 type  1   force =     0.01274796   -0.01039466   -0.03904397
+     atom    7 type  1   force =    -0.03727548    0.02801510   -0.03876530
+     atom    8 type  1   force =    -0.01369758   -0.00658054   -0.00616623
+
+     Total force =     0.109775
+
+
+     Entering Dynamics:    iteration =    33
+                           time      =   0.0319 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0447041887        0.1189399645        0.0901417300
+Si          5.0732120641        4.9496866554       -0.0789199047
+Si         -0.1178446308        5.4147658262        5.1112242461
+Si          5.0591019930        0.0073078066        5.0564589720
+Si          2.5833585519        2.6623817065        2.6462913681
+Si          2.4892565387        7.8099769216        7.9143879065
+Si          7.8495804978        2.4824750165        7.6737709219
+Si          7.5659175092        7.7471812843        2.4546032784
+
+
+     kinetic energy (Ekin) =           0.01097069 Ry
+     temperature           =         164.96515976 K 
+
+     Ekin + Etot (const)   =         -62.96629968 Ry
+
+!    total energy              =      -62.97703951 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =     0.01507738   -0.00789225    0.02542371
+     atom    2 type  1   force =     0.01998235    0.02228953   -0.00617927
+     atom    3 type  1   force =     0.02486408   -0.02537858    0.01681961
+     atom    4 type  1   force =     0.00854279   -0.00565613    0.04053760
+     atom    5 type  1   force =    -0.03420217    0.01044693    0.01034850
+     atom    6 type  1   force =     0.01470188   -0.01194062   -0.03844366
+     atom    7 type  1   force =    -0.03471277    0.02612966   -0.03954171
+     atom    8 type  1   force =    -0.01425354   -0.00799854   -0.00896477
+
+     Total force =     0.110387
+
+
+     Entering Dynamics:    iteration =    34
+                           time      =   0.0329 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0434117085        0.1162452137        0.0924079771
+Si          5.0781757955        4.9430493133       -0.0788903777
+Si         -0.1154343520        5.4234544403        5.1108979271
+Si          5.0594116667        0.0035361969        5.0569813943
+Si          2.5869088764        2.6629420842        2.6457546239
+Si          2.4865379865        7.8127873737        7.9154986248
+Si          7.8452291017        2.4875061370        7.6751191706
+Si          7.5604609689        7.7431944227        2.4501891782
+
+
+     kinetic energy (Ekin) =           0.01021991 Ry
+     temperature           =         153.67586161 K 
+
+     Ekin + Etot (const)   =         -62.96681960 Ry
+
+!    total energy              =      -62.97705548 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =     0.01328178   -0.00583773    0.02476428
+     atom    2 type  1   force =     0.01738543    0.02422722   -0.00690685
+     atom    3 type  1   force =     0.02400690   -0.02708662    0.01646176
+     atom    4 type  1   force =     0.00833552   -0.00460338    0.04048348
+     atom    5 type  1   force =    -0.03504556    0.00978183    0.01143015
+     atom    6 type  1   force =     0.01656085   -0.01329025   -0.03784990
+     atom    7 type  1   force =    -0.03164665    0.02406343   -0.04024649
+     atom    8 type  1   force =    -0.01287827   -0.00725450   -0.00813644
+
+     Total force =     0.109061
+
+
+     Entering Dynamics:    iteration =    35
+                           time      =   0.0339 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0423804497        0.1127135162        0.0951492670
+Si          5.0829424241        4.9360447821       -0.0788806617
+Si         -0.1131177172        5.4309740988        5.1109169259
+Si          5.0593828349       -0.0010530732        5.0582244680
+Si          2.5894428762        2.6629095672        2.6454845798
+Si          2.4836094476        7.8146444351        7.9161060541
+Si          7.8399144880        2.4921675093        7.6759266841
+Si          7.5580844312        7.7443143462        2.4450312010
+
+
+     kinetic energy (Ekin) =           0.00896408 Ry
+     temperature           =         134.79208202 K 
+
+     Ekin + Etot (const)   =         -62.96809140 Ry
+
+!    total energy              =      -62.97706460 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =     0.01203598   -0.00302124    0.02326758
+     atom    2 type  1   force =     0.01507166    0.02656344   -0.00716005
+     atom    3 type  1   force =     0.02285322   -0.02835992    0.01575218
+     atom    4 type  1   force =     0.00801526   -0.00329045    0.04018651
+     atom    5 type  1   force =    -0.03554080    0.00915515    0.01253513
+     atom    6 type  1   force =     0.01834247   -0.01473977   -0.03706552
+     atom    7 type  1   force =    -0.02842589    0.02184411   -0.04066012
+     atom    8 type  1   force =    -0.01235189   -0.00815132   -0.00685571
+
+     Total force =     0.107611
+
+
+     Entering Dynamics:    iteration =    36
+                           time      =   0.0348 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0411611316        0.1091346125        0.0982541073
+Si          5.0879445438        4.9294552983       -0.0789828199
+Si         -0.1104440062        5.4380506402        5.1111820488
+Si          5.0594792397       -0.0056937557        5.0600954464
+Si          2.5914215594        2.6630200972        2.6454103942
+Si          2.4809675054        7.8162711912        7.9161343435
+Si          7.8341557264        2.4971701907        7.6760988930
+Si          7.5555148982        7.7453069072        2.4397661050
+
+
+     kinetic energy (Ekin) =           0.00897265 Ry
+     temperature           =         134.92096759 K 
+
+     Ekin + Etot (const)   =         -62.96809195 Ry
+
+!    total energy              =      -62.97714496 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =     0.01069360   -0.00018814    0.02151515
+     atom    2 type  1   force =     0.01258408    0.02877023   -0.00728446
+     atom    3 type  1   force =     0.02152107   -0.02946668    0.01487204
+     atom    4 type  1   force =     0.00761021   -0.00192046    0.03960828
+     atom    5 type  1   force =    -0.03574272    0.00848198    0.01359296
+     atom    6 type  1   force =     0.02000840   -0.01607687   -0.03607050
+     atom    7 type  1   force =    -0.02496707    0.01942377   -0.04080024
+     atom    8 type  1   force =    -0.01170757   -0.00902382   -0.00543323
+
+     Total force =     0.105863
+
+
+     Entering Dynamics:    iteration =    37
+                           time      =   0.0358 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0397747285        0.1055527690        0.1016951168
+Si          5.0931432867        4.9233153426       -0.0791987961
+Si         -0.1074340336        5.4446667718        5.1116795438
+Si          5.0596945521       -0.0103644450        5.0625852948
+Si          2.5928417712        2.6632631562        2.6455485953
+Si          2.4786381896        7.8176467500        7.9155990400
+Si          7.8280068604        2.5024763640        7.6756336078
+Si          7.5527624372        7.7461584733        2.4344161160
+
+
+     kinetic energy (Ekin) =           0.00905232 Ry
+     temperature           =         136.11888792 K 
+
+     Ekin + Etot (const)   =         -62.96809264 Ry
+
+!    total energy              =      -62.97728486 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =     0.00928069    0.00262706    0.01953250
+     atom    2 type  1   force =     0.00993841    0.03082255   -0.00727637
+     atom    3 type  1   force =     0.02002870   -0.03042296    0.01382997
+     atom    4 type  1   force =     0.00712958   -0.00049826    0.03875518
+     atom    5 type  1   force =    -0.03565982    0.00776979    0.01459470
+     atom    6 type  1   force =     0.02153964   -0.01727967   -0.03486647
+     atom    7 type  1   force =    -0.02130529    0.01683519   -0.04069038
+     atom    8 type  1   force =    -0.01095191   -0.00985371   -0.00387913
+
+     Total force =     0.103902
+
+
+     Entering Dynamics:    iteration =    38
+                           time      =   0.0368 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0393095691        0.1045940453        0.1018365408
+Si          5.0894148146        4.9193753118       -0.0819447214
+Si         -0.1017127972        5.4500120602        5.1121347410
+Si          5.0581784146       -0.0153658638        5.0729936565
+Si          2.5961031269        2.6628321245        2.6456564473
+Si          2.4790437456        7.8179568264        7.9142605683
+Si          7.8239234243        2.5072500915        7.6742741571
+Si          7.5522371754        7.7460605858        2.4287471286
+
+
+     kinetic energy (Ekin) =           0.01012066 Ry
+     temperature           =         152.18347104 K 
+
+     Ekin + Etot (const)   =         -62.96716419 Ry
+
+!    total energy              =      -62.97764032 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =     0.00878980    0.00421906    0.01868022
+     atom    2 type  1   force =     0.01038617    0.03204979   -0.00690971
+     atom    3 type  1   force =     0.01832384   -0.03121844    0.01232956
+     atom    4 type  1   force =     0.00814285    0.00059444    0.03542848
+     atom    5 type  1   force =    -0.03616400    0.00646046    0.01607796
+     atom    6 type  1   force =     0.02106883   -0.01757178   -0.03331157
+     atom    7 type  1   force =    -0.01905978    0.01561873   -0.04019888
+     atom    8 type  1   force =    -0.01148772   -0.01015227   -0.00209606
+
+     Total force =     0.101706
+
+
+     Entering Dynamics:    iteration =    39
+                           time      =   0.0377 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0403140684        0.1042858360        0.1019984268
+Si          5.0842416266        4.9165206439       -0.0850700214
+Si         -0.0973122524        5.4554541603        5.1125111726
+Si          5.0551825098       -0.0197734021        5.0836841677
+Si          2.5971924314        2.6630866286        2.6457441016
+Si          2.4781714998        7.8185769406        7.9121301992
+Si          7.8307911651        2.5081757102        7.6741864930
+Si          7.5499254232        7.7463886642        2.4227739788
+
+
+     kinetic energy (Ekin) =           0.01066725 Ry
+     temperature           =         160.40247963 K 
+
+     Ekin + Etot (const)   =         -62.96697307 Ry
+
+!    total energy              =      -62.97766339 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =     0.00971087    0.00437656    0.01905315
+     atom    2 type  1   force =     0.01182120    0.03213229   -0.00730069
+     atom    3 type  1   force =     0.01695760   -0.03175881    0.01058048
+     atom    4 type  1   force =     0.00976304    0.00203323    0.03231529
+     atom    5 type  1   force =    -0.03619521    0.00531854    0.01750347
+     atom    6 type  1   force =     0.02061001   -0.01775092   -0.03159029
+     atom    7 type  1   force =    -0.02033432    0.01607785   -0.04038907
+     atom    8 type  1   force =    -0.01233318   -0.01042873   -0.00017233
+
+     Total force =     0.100998
+
+
+     Entering Dynamics:    iteration =    40
+                           time      =   0.0387 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0411668376        0.1040460093        0.1024580136
+Si          5.0792531421        4.9141680355       -0.0883093928
+Si         -0.0926467492        5.4604000367        5.1130529216
+Si          5.0523391502       -0.0241491717        5.0948795977
+Si          2.5977161944        2.6634242336        2.6461052435
+Si          2.4776212804        7.8189197009        7.9095062393
+Si          7.8373411870        2.5093525414        7.6734677592
+Si          7.5474209679        7.7465537961        2.4167981363
+
+
+     kinetic energy (Ekin) =           0.01069006 Ry
+     temperature           =         160.74543684 K 
+
+     Ekin + Etot (const)   =         -62.96697333 Ry
+
+!    total energy              =      -62.97776123 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =     0.01053245    0.00449293    0.01918586
+     atom    2 type  1   force =     0.01313043    0.03201902   -0.00761568
+     atom    3 type  1   force =     0.01545653   -0.03216656    0.00871241
+     atom    4 type  1   force =     0.01133428    0.00351895    0.02895979
+     atom    5 type  1   force =    -0.03594575    0.00418505    0.01883420
+     atom    6 type  1   force =     0.02000661   -0.01782196   -0.02963009
+     atom    7 type  1   force =    -0.02146751    0.01641971   -0.04027474
+     atom    8 type  1   force =    -0.01304704   -0.01064714    0.00182826
+
+     Total force =     0.099917
+
+
+     Entering Dynamics:    iteration =    41
+                           time      =   0.0397 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0427210546        0.1036992975        0.1055563859
+Si          5.0736038028        4.9121386305       -0.0893287468
+Si         -0.0823274689        5.4638177667        5.1159935287
+Si          5.0494567014       -0.0263818905        5.0902307240
+Si          2.5968122989        2.6636501428        2.6490996760
+Si          2.4765176450        7.8188069113        7.9087583270
+Si          7.8426897696        2.5106088405        7.6744587529
+Si          7.5438466411        7.7463754829        2.4131898706
+
+
+     kinetic energy (Ekin) =           0.00906025 Ry
+     temperature           =         136.23820094 K 
+
+     Ekin + Etot (const)   =         -62.96870097 Ry
+
+!    total energy              =      -62.97753247 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =     0.01091511    0.00450535    0.01878154
+     atom    2 type  1   force =     0.01433095    0.03174043   -0.00809685
+     atom    3 type  1   force =     0.01222453   -0.03219875    0.00705876
+     atom    4 type  1   force =     0.01270176    0.00419456    0.03056643
+     atom    5 type  1   force =    -0.03609537    0.00397181    0.01825840
+     atom    6 type  1   force =     0.02069859   -0.01653504   -0.02855185
+     atom    7 type  1   force =    -0.02270277    0.01639809   -0.04104940
+     atom    8 type  1   force =    -0.01207280   -0.01207644    0.00303296
+
+     Total force =     0.100295
+
+
+     Entering Dynamics:    iteration =    42
+                           time      =   0.0406 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0441047255        0.1034229808        0.1089482152
+Si          5.0681783811        4.9106051622       -0.0904746121
+Si         -0.0718171833        5.4667323989        5.1190444273
+Si          5.0467727146       -0.0285490703        5.0860594435
+Si          2.5953444217        2.6639381106        2.6523793916
+Si          2.4757374201        7.8184357655        7.9075642989
+Si          7.8476836267        2.5121213559        7.6748083595
+Si          7.5400836796        7.7460084781        2.4096289943
+
+
+     kinetic energy (Ekin) =           0.00883173 Ry
+     temperature           =         132.80192904 K 
+
+     Ekin + Etot (const)   =         -62.96870074 Ry
+
+!    total energy              =      -62.97738410 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =     0.01117953    0.00448183    0.01814746
+     atom    2 type  1   force =     0.01538377    0.03126652   -0.00847800
+     atom    3 type  1   force =     0.00888471   -0.03212488    0.00531459
+     atom    4 type  1   force =     0.01396183    0.00486454    0.03194413
+     atom    5 type  1   force =    -0.03594960    0.00376744    0.01757514
+     atom    6 type  1   force =     0.02128568   -0.01511646   -0.02727457
+     atom    7 type  1   force =    -0.02375444    0.01626497   -0.04149963
+     atom    8 type  1   force =    -0.01099146   -0.01340397    0.00427090
+
+     Total force =     0.100247
+
+
+     Entering Dynamics:    iteration =    43
+                           time      =   0.0416 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0453137190        0.1032166915        0.1126235943
+Si          5.0629933273        4.9095602258       -0.0917529442
+Si         -0.0611680762        5.4691450875        5.1221783650
+Si          5.0443068781       -0.0306402428        5.0823872826
+Si          2.5933148407        2.6642849439        2.6559337146
+Si          2.4752897788        7.8178284286        7.9059441122
+Si          7.8523063263        2.5138880076        7.6745095442
+Si          7.5361489792        7.7454320396        2.4061348497
+
+
+     kinetic energy (Ekin) =           0.00868340 Ry
+     temperature           =         130.57151040 K 
+
+     Ekin + Etot (const)   =         -62.96870069 Ry
+
+!    total energy              =      -62.97731597 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =     0.01132168    0.00442458    0.01728550
+     atom    2 type  1   force =     0.01628193    0.03060207   -0.00875629
+     atom    3 type  1   force =     0.00546103   -0.03194694    0.00350315
+     atom    4 type  1   force =     0.01510894    0.00552984    0.03308764
+     atom    5 type  1   force =    -0.03550619    0.00356742    0.01678527
+     atom    6 type  1   force =     0.02176526   -0.01357870   -0.02581048
+     atom    7 type  1   force =    -0.02462028    0.01601377   -0.04162502
+     atom    8 type  1   force =    -0.00981238   -0.01461204    0.00553021
+
+     Total force =     0.099781
+
+
+     Entering Dynamics:    iteration =    44
+                           time      =   0.0426 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0475791724        0.1035997319        0.1165771942
+Si          5.0568293163        4.9095136360       -0.0931599522
+Si         -0.0516670002        5.4715788093        5.1253751775
+Si          5.0491127395       -0.0351232450        5.0785625236
+Si          2.5910950101        2.6640445701        2.6603710543
+Si          2.4739488561        7.8175291244        7.9039287817
+Si          7.8553109814        2.5164250672        7.6735684868
+Si          7.5308276044        7.7451474879        2.4027352523
+
+
+     kinetic energy (Ekin) =           0.00996315 Ry
+     temperature           =         149.81487619 K 
+
+     Ekin + Etot (const)   =         -62.96735283 Ry
+
+!    total energy              =      -62.97735786 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =     0.01152189    0.00446519    0.01622705
+     atom    2 type  1   force =     0.01676159    0.02967711   -0.00893916
+     atom    3 type  1   force =     0.00219454   -0.03183898    0.00156696
+     atom    4 type  1   force =     0.01406203    0.00708353    0.03441677
+     atom    5 type  1   force =    -0.03439855    0.00298083    0.01628829
+     atom    6 type  1   force =     0.02256061   -0.01181304   -0.02443945
+     atom    7 type  1   force =    -0.02495346    0.01582981   -0.04121492
+     atom    8 type  1   force =    -0.00774865   -0.01638446    0.00609444
+
+     Total force =     0.098751
+
+
+     Entering Dynamics:    iteration =    45
+                           time      =   0.0435 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0496645989        0.1040525399        0.1207843379
+Si          5.0509272012        4.9099307440       -0.0947066324
+Si         -0.0421316350        5.4735150546        5.1285964735
+Si          5.0541383166       -0.0394955687        5.0752755185
+Si          2.5883377104        2.6638507710        2.6650628947
+Si          2.4729604375        7.8170452442        7.9015315908
+Si          7.8579257447        2.5192094638        7.6719834561
+Si          7.5253851587        7.7446069330        2.3994308792
+
+
+     kinetic energy (Ekin) =           0.01000478 Ry
+     temperature           =         150.44088014 K 
+
+     Ekin + Etot (const)   =         -62.96735309 Ry
+
+!    total energy              =      -62.97746562 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =     0.01161639    0.00445969    0.01496075
+     atom    2 type  1   force =     0.01708430    0.02858216   -0.00900430
+     atom    3 type  1   force =    -0.00111407   -0.03162538   -0.00040517
+     atom    4 type  1   force =     0.01287898    0.00864430    0.03553397
+     atom    5 type  1   force =    -0.03299958    0.00239826    0.01567619
+     atom    6 type  1   force =     0.02324530   -0.00995190   -0.02291007
+     atom    7 type  1   force =    -0.02511404    0.01552165   -0.04050445
+     atom    8 type  1   force =    -0.00559728   -0.01802877    0.00665307
+
+     Total force =     0.097422
+
+
+     Entering Dynamics:    iteration =    46
+                           time      =   0.0445 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0515685221        0.1045750294        0.1252252398
+Si          5.0452920242        4.9107944415       -0.0963940027
+Si         -0.0326136769        5.4749571608        5.1318114389
+Si          5.0593651248       -0.0437328274        5.0725437233
+Si          2.5850648001        2.6636944442        2.6699996719
+Si          2.4723352212        7.8164058679        7.8987764354
+Si          7.8601481070        2.5222363825        7.6697655530
+Si          7.5198552569        7.7437846829        2.3962304587
+
+
+     kinetic energy (Ekin) =           0.01011212 Ry
+     temperature           =         152.05496673 K 
+
+     Ekin + Etot (const)   =         -62.96735350 Ry
+
+!    total energy              =      -62.97763082 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =     0.01155401    0.00443584    0.01349804
+     atom    2 type  1   force =     0.01726830    0.02730593   -0.00896756
+     atom    3 type  1   force =    -0.00444098   -0.03132753   -0.00237096
+     atom    4 type  1   force =     0.01163081    0.01020777    0.03642415
+     atom    5 type  1   force =    -0.03132238    0.00180754    0.01495915
+     atom    6 type  1   force =     0.02381143   -0.00801192   -0.02122652
+     atom    7 type  1   force =    -0.02510403    0.01509078   -0.03949401
+     atom    8 type  1   force =    -0.00339716   -0.01950840    0.00717770
+
+     Total force =     0.095832
+
+
+     Entering Dynamics:    iteration =    47
+                           time      =   0.0455 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0532919167        0.1051668279        0.1298770454
+Si          5.0399266603        4.9120847876       -0.0982214889
+Si         -0.0231651080        5.4759097817        5.1349893585
+Si          5.0647736616       -0.0478105921        5.0703810468
+Si          2.5813024850        2.6635663597        2.6751701823
+Si          2.4720820528        7.8156413073        7.8956896207
+Si          7.8619782249        2.5254990910        7.6669305653
+Si          7.5142722753        7.7426576186        2.3931421881
+
+
+     kinetic energy (Ekin) =           0.01027682 Ry
+     temperature           =         154.53150610 K 
+
+     Ekin + Etot (const)   =         -62.96735401 Ry
+
+!    total energy              =      -62.97784369 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =     0.01137417    0.00437269    0.01185101
+     atom    2 type  1   force =     0.01730807    0.02587319   -0.00882027
+     atom    3 type  1   force =    -0.00776371   -0.03092625   -0.00432638
+     atom    4 type  1   force =     0.01029320    0.01175167    0.03709270
+     atom    5 type  1   force =    -0.02938086    0.00122360    0.01413212
+     atom    6 type  1   force =     0.02426082   -0.00600885   -0.01941931
+     atom    7 type  1   force =    -0.02493521    0.01453727   -0.03819775
+     atom    8 type  1   force =    -0.00115650   -0.02082332    0.00768789
+
+     Total force =     0.094040
+
+
+     Entering Dynamics:    iteration =    48
+                           time      =   0.0464 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0562305643        0.1060465395        0.1342414966
+Si          5.0334387592        4.9139989870       -0.1006593133
+Si         -0.0152308170        5.4765987783        5.1376271559
+Si          5.0689500555       -0.0514851488        5.0683254114
+Si          2.5756881293        2.6636769844        2.6800889802
+Si          2.4708149823        7.8150024507        7.8918268604
+Si          7.8620257643        2.5292085317        7.6630262233
+Si          7.5184220260        7.7396680589        2.3934817038
+
+
+     kinetic energy (Ekin) =           0.00987701 Ry
+     temperature           =         148.51974412 K 
+
+     Ekin + Etot (const)   =         -62.96796667 Ry
+
+!    total energy              =      -62.97815708 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =     0.01161897    0.00462258    0.00977496
+     atom    2 type  1   force =     0.01798233    0.02483937   -0.00798387
+     atom    3 type  1   force =    -0.01002454   -0.03118560   -0.00528512
+     atom    4 type  1   force =     0.00956638    0.01267252    0.03698630
+     atom    5 type  1   force =    -0.02703318    0.00065510    0.01304904
+     atom    6 type  1   force =     0.02474827   -0.00383970   -0.01744686
+     atom    7 type  1   force =    -0.02497790    0.01385661   -0.03658177
+     atom    8 type  1   force =    -0.00188034   -0.02162088    0.00748731
+
+     Total force =     0.092149
+
+
+     Entering Dynamics:    iteration =    49
+                           time      =   0.0474 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0589876682        0.1069984779        0.1387586793
+Si          5.0272318277        4.9163012958       -0.1032218838
+Si         -0.0074531570        5.4768005071        5.1401823747
+Si          5.0732759218       -0.0549617004        5.0668476782
+Si          2.5696513865        2.6637978450        2.6852116662
+Si          2.4699345976        7.8143035996        7.8876914970
+Si          7.8616830299        2.5331344786        7.6585502998
+Si          7.5225423968        7.7363406780        2.3939382069
+
+
+     kinetic energy (Ekin) =           0.01018984 Ry
+     temperature           =         153.22368622 K 
+
+     Ekin + Etot (const)   =         -62.96796724 Ry
+
+!    total energy              =      -62.97851731 Ry
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =     0.01173432    0.00484988    0.00754472
+     atom    2 type  1   force =     0.01853406    0.02365437   -0.00705136
+     atom    3 type  1   force =    -0.01227053   -0.03131604   -0.00621902
+     atom    4 type  1   force =     0.00880029    0.01355061    0.03664575
+     atom    5 type  1   force =    -0.02444919    0.00007771    0.01185894
+     atom    6 type  1   force =     0.02510666   -0.00163530   -0.01537547
+     atom    7 type  1   force =    -0.02487741    0.01307135   -0.03470455
+     atom    8 type  1   force =    -0.00257820   -0.02225259    0.00730098
+
+     Total force =     0.090011
+
+
+     Entering Dynamics:    iteration =    50
+                           time      =   0.0484 pico-seconds
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0615614262        0.1080261945        0.1433937464
+Si          5.0213144866        4.9189731985       -0.1058946300
+Si          0.0001327789        5.4765129303        5.1426404227
+Si          5.0777392906       -0.0582265269        5.0659425261
+Si          2.5632326310        2.6639199198        2.6905196454
+Si          2.4694464985        7.8135791974        7.8833158955
+Si          7.8609515919        2.5372646624        7.6535321259
+Si          7.5266224839        7.7326656058        2.3945087862
+
+
+     kinetic energy (Ekin) =           0.01054950 Ry
+     temperature           =         158.63181446 K 
+
+     Ekin + Etot (const)   =         -62.96796781 Ry
+
+     The maximum number of steps has been reached.
+
+     End of molecular dynamics calculation
+
+Begin final coordinates
+
+ATOMIC_POSITIONS (bohr)
+Si         -0.0615614262        0.1080261945        0.1433937464
+Si          5.0213144866        4.9189731985       -0.1058946300
+Si          0.0001327789        5.4765129303        5.1426404227
+Si          5.0777392906       -0.0582265269        5.0659425261
+Si          2.5632326310        2.6639199198        2.6905196454
+Si          2.4694464985        7.8135791974        7.8833158955
+Si          7.8609515919        2.5372646624        7.6535321259
+Si          7.5266224839        7.7326656058        2.3945087862
+End final coordinates
+
+                          TIMERS                           
+-----------------------------------------------------------
+|            LABEL             |  CALL  |  TIME  | STATUS  |
+-----------------------------------------------------------
+|           scf:scf            |      51|  398.89| STOPPED |
+|     rho_generate_atomic      |       1|    0.19| STOPPED |
+|         loc_generate         |      51|    9.60| STOPPED |
+|          nloc:init           |     102|    9.90| STOPPED |
+|          xc_compute          |     575|   18.52| STOPPED |
+|       nloc:gen_vkb_dij       |     816|    2.76| STOPPED |
+|           davidson           |    4600|  307.24| STOPPED |
+|    davidson:compute_hpsi     |   20644|  257.53| STOPPED |
+|         KSHam:h_psi          |   20644|  256.19| STOPPED |
+|     davidson:update_red      |   20644|    7.29| STOPPED |
+|     davidson:expand_psi      |   16044|  206.41| STOPPED |
+|     davidson:apply_g_psi     |   16044|   20.11| STOPPED |
+|         force:force          |      51|    8.39| STOPPED |
+|         force:ewald          |      51|    0.18| STOPPED |
+|         force:local          |      51|    0.84| STOPPED |
+|        force:nonlocal        |      51|    7.35| STOPPED |
+-----------------------------------------------------------
+
+

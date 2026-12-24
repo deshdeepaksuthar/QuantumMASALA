@@ -1,6 +1,5 @@
 import numpy as np
 from qtm.crystal import Crystal
-from qtm.constants import ELECTRON_RYD, RY_KBAR
 from qtm.dft import DFTCommMod
 from qtm.mpi import scatter_slice
 
@@ -10,14 +9,13 @@ def stress_kinetic(dftcomm:DFTCommMod,
                    numbnd:int,
                    crystal:Crystal, # probably not needed
                    wfn_k_group:tuple):
+    """Kinetic stress tensor, shape (3, 3), in Hartree/Bohr^3."""
     with dftcomm.kgrp_intra as comm:
         if dftcomm.pwgrp_intra is None:
             band_slice = scatter_slice(numbnd, comm.size, comm.rank)
         else:
             band_slice = np.arange(numbnd)
     omega = crystal.reallat.cellvol
-    me_HART = 1.0
-    hcut_HART = 1.0
     kin_stress = np.zeros((3,3))
     for k_wfn in wfn_k_group:
         for wfn in k_wfn:
@@ -30,7 +28,7 @@ def stress_kinetic(dftcomm:DFTCommMod,
             gk_tensor *= quant.reshape(-1,1,1)
             kin_stress_k = np.sum(gk_tensor, axis=0)*k_weight
             kin_stress += kin_stress_k
-    kin_stress *= ELECTRON_RYD**2*hcut_HART**2/me_HART/omega
+    kin_stress /= omega   # hbar^2/m_e = 1
     if dftcomm.image_comm is not None:
         kin_stress = dftcomm.image_comm.allreduce(kin_stress)
-    return kin_stress*RY_KBAR
+    return kin_stress

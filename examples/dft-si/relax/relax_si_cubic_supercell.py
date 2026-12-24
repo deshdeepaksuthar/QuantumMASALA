@@ -7,7 +7,7 @@ from qtm.kpts import gen_monkhorst_pack_grid
 from qtm.gspace import GSpace
 from qtm.mpi import QTMComm
 from qtm.dft import DFTCommMod, scf
-from qtm.relax import relax
+from qtm.MD import ion_dynamics, BFGS
 
 from qtm.io_utils.dft_printers import print_scf_status
 
@@ -15,8 +15,6 @@ from qtm import qtmconfig
 from qtm.logger import qtmlogger
 # qtmconfig.fft_backend = 'mkl_fft'
 
-from qtm.pot.force import force, force_ewald, force_local, force_nonloc
-from qtm.pot.stress import stress, stress_ewald, stress_local, stress_kinetic, stress_har, stress_nonloc, stress_xc
 
 
 from mpi4py.MPI import COMM_WORLD
@@ -78,9 +76,6 @@ numbnd = int(2*tot_num)+extra_band # Ensure adequate # of bands if system is not
 conv_thr = 1E-8 * RYDBERG
 diago_thr_init = 1E-4 * RYDBERG
 
-##Constraint
-constraint=np.ones(tot_num)
-#constraint[0]=0
 
 
 occ = 'smear'
@@ -91,26 +86,17 @@ e_temp = 1E-2 * RYDBERG
 '''smear_typ=smear_typ,
             e_temp=e_temp,'''
 
-out = relax(dftcomm=dftcomm,
-            constraint=constraint,
-            crystal=crystal_super,
-            kgrid=mpgrid_shape,
-            kshift=mpgrid_shift ,
-            ecut_wfn=ecut_wfn,
-            numbnd=numbnd,
-            is_spin=False,
-            is_noncolin=False,
-            use_symm=True,
-            is_time_reversal=True,
-            symm_rho=True,
-            rho_start=None,
-            occ_typ='smear',
-            smear_typ=smear_typ,
-            e_temp=e_temp,
-            mix_beta=0.3,
-            conv_thr=conv_thr, diago_thr_init=diago_thr_init,
-            iter_printer=print_scf_status)
+res = ion_dynamics(dftcomm, crystal_super, BFGS(fmax=5e-4), 100,
+                   kpts, grho, gwfn, numbnd,
+                   is_spin=False, is_noncolin=False,
+                   symm_rho=True,
+                   occ_typ='smear',
+                   smear_typ=smear_typ,
+                   e_temp=e_temp,
+                   mix_beta=0.3,
+                   conv_thr=conv_thr, diago_thr_init=diago_thr_init,
+                   iter_printer=print_scf_status)
 
-cryst_final, en_final=out
+cryst_final, en_final = res.crystal, res.energy_pot[-1]
 
 print("cryst_final", [sp.r_alat for sp in cryst_final.l_atoms])

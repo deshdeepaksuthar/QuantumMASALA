@@ -36,7 +36,8 @@ from qtm.gspace import GSpace
 from qtm.mpi import QTMComm
 from qtm.dft import DFTCommMod, scf
 from qtm.pot.force import force, force_ewald, force_local, force_nonloc
-from qtm.MD import NVE_MD
+from qtm.MD import ion_dynamics, VelocityVerlet, Andersen
+from qtm.utils import msd as get_msd, vacf as get_vacf, rdf
 from qtm.utils import RDist
 
 from qtm.io_utils.dft_printers import print_scf_status
@@ -158,14 +159,22 @@ from time import perf_counter
 
 initial_time=perf_counter()
 
-out = NVE_MD(dftcomm, crystal, max_t, dt, T_init, vel_init, kpts, grho, gwfn, ecut_wfn,
-          numbnd, is_spin=False, is_noncolin=False,
-          symm_rho=False, rho_start=None, occ_typ='smear',
-            smear_typ='gauss', e_temp=1E-2 * RYDBERG,
-          conv_thr=conv_thr, diago_thr_init=diago_thr_init,
-          iter_printer=print_scf_status)
-
-coords, time_MD, temperature, energy, msd, vacf, vel, RDF_data= out
+res = ion_dynamics(dftcomm, crystal, VelocityVerlet(dt=dt, temperature=T_init),
+                  steps, kpts, grho, gwfn, numbnd,
+                  is_spin=False, is_noncolin=False, vel_init=vel_init,
+                  symm_rho=False,
+                  rho_start=None,
+                  occ_typ='smear',
+                  smear_typ='gauss',
+                  e_temp=1E-2 * RYDBERG,
+                  conv_thr=conv_thr,
+                  diago_thr_init=diago_thr_init,
+                  iter_printer=print_scf_status,
+)
+coords, vel = res.coords[-1], res.vel[-1]
+time_MD, temperature, energy = res.time, res.temperature, res.energy_tot
+msd, vacf = get_msd(res.coords), get_vacf(res.vel)
+RDF_data = rdf(crystal, res.coords, rmax, 1000)
 
 
 time_MD = time_MD * t_HART * 1e12  # time_MD is in Hartree atomic time units; convert to ps
@@ -223,9 +232,9 @@ plt.savefig('VACF_vs_Time_big.png')
 
 
 ##Plotting the RDF
-r_in, RDF_mean, RDF_std, RDF_array=RDF_data
+r_in, RDF_mean, RDF_std=RDF_data
 plt.figure()
-plt.fill_between(RDF_mean, RDF_mean - RDF_std, RDF_mean + RDF_std, alpha=0.2, label='Error Range')
+plt.fill_between(r_in, RDF_mean - RDF_std, RDF_mean + RDF_std, alpha=0.2, label='Error Range')
 plt.xlabel('Distance (Bohr)')
 plt.ylabel('g(r)')
 plt.title('Radial Distribution Function with Error Bars')
@@ -237,16 +246,16 @@ plt.savefig('RDF_with_error_bars_big.png')
 np.savetxt(f"time_big_nve.txt", time_MD)
 np.savetxt(f"temperature_big_nve.txt", temperature)
 np.savetxt(f"energy_big_nve.txt", energy)
-tot_atom=coords.shape[1]
+tot_atom=coords.shape[0]
 np.savetxt(f"msd_big_nve.txt", msd)
 np.savetxt(f"vacf_big_nve.txt", vacf)
 with open(f"final_output_nve.txt", "w") as f:
     f.write(f"Final coordinates:\n")
     for i in range(tot_atom):
-         f.write(f"Atom {i+1}: {coords[:, i]}\n")
+         f.write(f"Atom {i+1}: {coords[i]}\n")
     f.write(f"Final velocities:\n")
     for i in range(tot_atom):
-        f.write(f"Atom {i+1}: {vel[:, i]}\n")
+        f.write(f"Atom {i+1}: {vel[i]}\n")
 
 print("SCF Routine has exited")
 print(qtmlogger)

@@ -5,7 +5,6 @@ from qtm.crystal import Crystal
 from qtm.gspace import GSpace
 from qtm.containers.field import FieldGType
 from qtm.pseudo.loc import loc_generate_dpot, loc_generate_pot_rhocore
-from qtm.constants import RYDBERG, RY_KBAR
 
 from qtm.dft import DFTCommMod
 
@@ -14,7 +13,7 @@ def stress_l(dftcomm:DFTCommMod,
                  crystal:Crystal,
                  rho:FieldGType,
                  gamma_only:bool=False):
-    ## This routine calculates te stress caused by the local pseudopotential
+    """Local pseudopotential stress tensor, shape (3, 3), in Hartree/Bohr^3."""
     #setting up the characteristics of the crystal
     gspc = rho.gspc
     l_atoms = crystal.l_atoms
@@ -53,9 +52,9 @@ def stress_l(dftcomm:DFTCommMod,
     spart=2*dv_loc*np.real(np.exp(-1j*gtau)*np.conjugate(rho))
     loc_stress_dv=np.einsum("ijk, il -> iljk", g_tensor, spart.T)
     loc_stress_dv=np.sum(loc_stress_dv, axis=(0,1))
-    loc_stress_v=np.eye(3)*np.sum(v_loc*np.real(np.exp(-1j*gtau)*np.conjugate(rho)))/RYDBERG
+    loc_stress_v=np.eye(3)*np.sum(v_loc*np.real(np.exp(-1j*gtau)*np.conjugate(rho)))
     loc_stress= loc_stress_v + loc_stress_dv
     if dftcomm.pwgrp_intra is not None:
         loc_stress = dftcomm.pwgrp_intra.allreduce(loc_stress)
     loc_stress*=fact
-    return loc_stress*RY_KBAR
+    return loc_stress

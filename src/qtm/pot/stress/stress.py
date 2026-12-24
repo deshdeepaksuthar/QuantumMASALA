@@ -8,7 +8,7 @@ from qtm.dft import DFTCommMod
 
 
 from . import stress_ewald, stress_l, stress_kinetic, stress_hartree, stress_nl, stress_xc
-from qtm.constants import RY_KBAR
+from qtm.constants import HA_KBAR, RYDBERG_HART
 
 #Ewald input, crystal, GSpace, gamma_only(optional)
 #Hartree input rho, gspace, gamma_only(optional)
@@ -25,8 +25,14 @@ def stress(dftcomm: DFTCommMod,
            wfn_k_group: tuple,
            gamma_only: bool=False,
            verbose: bool=False,
-           unit: str = 'Ry/bohr**3'
+           unit: str = 'Ha/bohr**3'
            )->NDArray:
+    """Total stress tensor (3, 3) and pressure (trace/3).
+
+    Computed in Hartree/Bohr^3; ``unit`` selects the returned units:
+    'Ha/bohr**3' (default), 'Ry/bohr**3' or 'kbar'."""
+    if unit not in ('Ha/bohr**3', 'Ry/bohr**3', 'kbar'):
+        raise ValueError("unit should be one of 'Ha/bohr**3', 'Ry/bohr**3' or 'kbar'")
 
     ##summation of all the stresses
 
@@ -74,10 +80,8 @@ def stress(dftcomm: DFTCommMod,
             print("stress after symmetrization", stress_total)
 
     if unit == 'Ry/bohr**3':
-        stress_total = stress_total/RY_KBAR
-    elif unit== 'kbar':
-        stress_total = stress_total
-    else:
-        raise ValueError('unit should be either `Ry/bohr**3` or `kbar`')
+        stress_total = stress_total/RYDBERG_HART
+    elif unit == 'kbar':
+        stress_total = stress_total*HA_KBAR
     total_presure=np.trace(stress_total)/3
     return stress_total, total_presure

@@ -1,4 +1,4 @@
-"""Shared building blocks for the MD integrators (NVE, NVE_BEEMAN, Andersen, LAMMPS-coupled NVE)."""
+"""Shared building blocks for the ion-dynamics drivers, Ehrenfest and LAMMPS-coupled MD."""
 from __future__ import annotations
 
 from dataclasses import dataclass

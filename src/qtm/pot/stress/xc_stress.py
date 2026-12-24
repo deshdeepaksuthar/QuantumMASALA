@@ -9,7 +9,6 @@ from qtm.pseudo import loc_generate_pot_rhocore
 from qtm.pot import xc
 from qtm.pot.xc import set_threshold, _get_sigma
 from qtm.pot.utils import fieldg_grad
-from qtm.constants import RY_KBAR, RYDBERG
 from qtm.config import NDArray, CUPY_INSTALLED
 from qtm.dft import DFTCommMod
 
@@ -18,7 +17,7 @@ def stress_xc(dftcomm: DFTCommMod,
               crystal: Crystal,
               rho: FieldGType,
               ) -> NDArray:
-    """Calculates the stress caused by the exchange-correlation potential (in kbar).
+    """Exchange-correlation stress tensor, shape (3, 3), in Hartree/Bohr^3.
 
     The LibXC functional is read from the pseudopotentials of ``crystal``.
     """
@@ -69,6 +68,6 @@ def stress_xc(dftcomm: DFTCommMod,
     diag_xc = (diag_xc_r-en_xc)
     stress_xc = np.eye(3)*diag_xc
     stress_xc /= omega
-    stress_xc += np.real(GGA_stress)/(RYDBERG*size_r)
-    stress_xc /= RYDBERG
-    return stress_xc*RY_KBAR
+    # d|grad rho|^2/d(strain) = 2 grad rho (x) grad rho; size_r turns the grid sum into a cell average
+    stress_xc += 2*np.real(GGA_stress)/size_r
+    return stress_xc

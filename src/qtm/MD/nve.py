@@ -4,7 +4,7 @@ import gc
 from qtm.constants import RYDBERG, BOLTZMANN_RYD, M_NUC_RYD
 from qtm.crystal import BasisAtoms, Crystal
 from qtm.dft import DFTCommMod, scf
-from qtm.MD.rdist import RDist
+from qtm.utils.rdist import RDist
 
 from qtm import qtmconfig
 

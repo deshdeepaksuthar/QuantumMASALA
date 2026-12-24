@@ -19,7 +19,7 @@ from qtm.containers import FieldGType, get_FieldG
 from qtm.dft import DFTCommMod, DFTConfig, KSWfn, scf
 
 from qtm.pot.force import force
-from qtm.MD.rdist import RDist
+from qtm.utils.rdist import RDist
 from qtm.MD.common import EnergyData, IterPrinter, WfnInit, comm_world
 
 ## Max_t is the maximum time that can be elapsed, dt is the time steps, and the T_init is the initial temperature of the system.

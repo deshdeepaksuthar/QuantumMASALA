@@ -36,7 +36,8 @@ from qtm.gspace import GSpace
 from qtm.mpi import QTMComm
 from qtm.dft import DFTCommMod, scf
 from qtm.pot.force import force, force_ewald, force_local, force_nonloc
-from qtm.MD import NVE_MD, RDist
+from qtm.MD import NVE_MD
+from qtm.utils import RDist
 
 from qtm.io_utils.dft_printers import print_scf_status
 

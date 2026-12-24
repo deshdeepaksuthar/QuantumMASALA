@@ -12,7 +12,8 @@ from qtm.dft import DFTCommMod, scf
 from qtm.io_utils.dft_printers import print_eigenvalues, print_scf_status, silent_printer
 
 from qtm.logger import qtmlogger
-from qtm.MD import Andersen_MD, RDist
+from qtm.MD import Andersen_MD
+from qtm.utils import RDist
 
 # qtmconfig.fft_backend = "mkl_fft"
 
